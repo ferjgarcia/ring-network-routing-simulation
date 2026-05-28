@@ -61,6 +61,9 @@ void App::handleMessage(cMessage *msg) {
         pkt->setSource(this->getParentModule()->getIndex());
         pkt->setDestination(par("destination"));
 
+        // Increment the hop count
+        pkt->setHopCount(pkt->getHopCount() + 1);
+
         // send to net layer
         send(pkt, "toNet$o");
 
@@ -75,6 +78,7 @@ void App::handleMessage(cMessage *msg) {
         simtime_t delay = simTime() - msg->getCreationTime();
         delayStats.collect(delay);
         delayVector.record(delay);
+
         // delete msg
         delete (msg);
     }

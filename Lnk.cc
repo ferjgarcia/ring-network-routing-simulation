@@ -65,6 +65,7 @@ void Lnk::handleMessage(cMessage *msg) {
                 scheduleAt(simTime() + 0, endServiceEvent);
             }
         } else {
+
             //msg is from out, send to net
             send(msg, "toNet$o");
         }
