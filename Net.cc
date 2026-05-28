@@ -63,4 +63,3 @@ void Net::handleMessage(cMessage *msg) {
 
 // Some references for later: 
 //  https://omnet-manual.com/how-to-calculate-network-routing-hop-count-in-omnet/ ----- Hop Count
-//  https://omnet-manual.com/how-to-calculate-network-end-to-end-delay-in-omnet/ ----- End to End delay

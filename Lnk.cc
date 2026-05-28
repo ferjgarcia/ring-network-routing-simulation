@@ -13,6 +13,7 @@ private:
     cMessage *endServiceEvent;
     simtime_t serviceTime;
     cOutVector bufferSizeVector;
+    simtime_t busyTime; // Para la utliizacion de los recursos de nodos
 public:
     Lnk();
     virtual ~Lnk();
@@ -37,9 +38,11 @@ Lnk::~Lnk() {
 void Lnk::initialize() {
     endServiceEvent = new cMessage("endService");
     bufferSizeVector.setName("Buffer Size");
+    simtime_t busyTime = 0;
 }
 
 void Lnk::finish() {
+    recordScalar("Link Use", busyTime / simTime());
 }
 
 void Lnk::handleMessage(cMessage *msg) {
@@ -52,6 +55,7 @@ void Lnk::handleMessage(cMessage *msg) {
             // send
             send(pkt, "toOut$o");
             serviceTime = pkt->getDuration();
+            busyTime += serviceTime;
             scheduleAt(simTime() + serviceTime, endServiceEvent);
         }
     } else { // msg is a packet
