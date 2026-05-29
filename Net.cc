@@ -9,6 +9,8 @@ using namespace omnetpp;
 
 class Net: public cSimpleModule {
 private:
+    cOutVector hopCountVector;  // para graficar evolución
+    cStdDev hopCountStats;      // para promedio y count
 
 public:
     Net();
@@ -30,9 +32,13 @@ Net::~Net() {
 }
 
 void Net::initialize() {
+    hopCountVector.setName("Hop Count");
+    hopCountStats.setName("Hop Count Stats");
 }
 
 void Net::finish() {
+    recordScalar("Hop Count Mean", hopCountStats.getMean());
+    recordScalar("Hop Count Total Packets", hopCountStats.getCount());
 }
 
 void Net::handleMessage(cMessage *msg) {
@@ -42,8 +48,11 @@ void Net::handleMessage(cMessage *msg) {
 
     // If this node is the final destination, send to App
     if (pkt->getDestination() == this->getParentModule()->getIndex()) {
+
+        EV << "Llegó paquete a destino, hops: " << pkt->getHopCount() << endl;
         // Record the hop count
-        recordScalar("Hop Count", pkt->getHopCount());
+        hopCountVector.record(pkt->getHopCount());
+        hopCountStats.collect(pkt->getHopCount());
 
         send(msg, "toApp$o");
     }
