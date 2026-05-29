@@ -48,8 +48,6 @@ void Net::handleMessage(cMessage *msg) {
 
     // If this node is the final destination, send to App
     if (pkt->getDestination() == this->getParentModule()->getIndex()) {
-
-        EV << "Llegó paquete a destino, hops: " << pkt->getHopCount() << endl;
         // Record the hop count
         hopCountVector.record(pkt->getHopCount());
         hopCountStats.collect(pkt->getHopCount());
