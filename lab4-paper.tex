@@ -194,14 +194,37 @@ topología en anillo simétrica con un total de 8 nodos independientes
 
 \subsection{Topología y configuración de tráfico}
 
-\textit{[Describa nodos, enlaces full-duplex, fuentes de tráfico y parámetros
-como \texttt{packetByteSize}, \texttt{interArrivalTime}, destinos, etc.]}
+El entorno experimental se estructuró en dos escenarios de carga bien 
+diferenciados dentro de una topología simétrica en anillo compuesta por 8 nodos 
+(\texttt{node[0]} a \texttt{node[7]}). Las conexiones físicas emplean canales 
+\textit{full-duplex} con un ancho de banda homogéneo de 1~Mbps y un retardo de 
+propagación de 2~$\mu$s. En ambos casos de estudio, el \texttt{node[5]} se fijó 
+de manera exclusiva como el nodo receptor común para todas las transferencias de
+ la red.
 
-\guia{%
-  Incluya una tabla resumen de la configuración por escenario (Caso~1, Caso~2,
-  comparación). Indique tiempo de simulación, semilla (\texttt{seed-set}), tasa
-  de generación y tamaño de paquete. Esto permite reproducir sus experimentos.
-}
+El \textbf{Caso 1} (definido bajo la sección \texttt{[General]}) representa un 
+patrón de tráfico asimétrico y concentrado, donde únicamente los nodos 
+\texttt{node[0]} y \texttt{node[2]} actúan como fuentes emisoras activas. Cada 
+una de ellas genera paquetes con un tamaño constante de 125\,000~Bytes
+ (\texttt{packetByteSize}) y una tasa de inyección gobernada por una 
+ distribución exponencial con un tiempo medio de inter-arribo de 1 segundo 
+ ($\text{iat} = 1.0$). Por otro lado, el \textbf{Caso 2} 
+ (\texttt{[Config Caso2]}) modela un escenario de alta demanda distribuida en el
+  cual la totalidad de los nodos restantes del sistema 
+  (\texttt{node[0,1,2,3,4,6,7]}) transmiten de forma concurrente hacia el 
+  destino común. Para este último escenario, se realiza un análisis de 
+  sensibilidad barriendo el parámetro de inter-arribo exponencial en un rango 
+  discreto de valores: $\text{iat} \in \{1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0\}$ 
+  segundos. 
+
+Cabe destacar una implicancia física fundamental derivada de estos parámetros: 
+un paquete de 125\,000~Bytes equivale exactamente a un megabit de información 
+($125\,000 \times 8 = 1\,000\,000$~bits). Al ser transmitido a través de un 
+canal de 1~Mbps ($1\,000\,000$~bps), el tiempo neto de servicio que requiere 
+la capa de enlace para despachar cada paquete hacia el medio físico es de 
+exactamente 1 segundo ($serviceTime = 1.0\text{ s}$). Los parámetros 
+cuantitativos requeridos para la reproducibilidad matemática de estos 
+experimentos se consolidan en la Tabla~\ref{tab:config}.
 
 \begin{table}[!ht]
   \centering
