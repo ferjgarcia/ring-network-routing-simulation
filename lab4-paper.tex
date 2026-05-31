@@ -119,29 +119,47 @@
 \section{Introducción}
 \label{sec:intro}
 
-\guia{%
-  Presente el problema del laboratorio: enrutamiento en una capa de red con
-  múltiples entradas y salidas. Explique brevemente el modelo en anillo del
-  kickstarter, sus limitaciones (p.\,ej.\ siempre usa \texttt{toLnk[0]}) y el
-  objetivo de su trabajo: analizar el baseline, diseñar una estrategia mejor
-  y evaluarla con datos. Cierre con una frase que anticipe las conclusiones
-  principales. Extensión sugerida: 1 columna (medio párrafo denso).
-}
-
 Este artículo reporta el análisis y diseño de estrategias de enrutamiento
-implementadas sobre el modelo de red del Laboratorio~4. \textit{[Reemplace este
-párrafo con su introducción: contexto, motivación, objetivos específicos del
-grupo y organización del paper (Secciones~\ref{sec:modelo}--\ref{sec:conclusiones}).]}
+implementadas sobre el modelo de red del Laboratorio~4. En el ámbito de las
+arquitecturas distribuidas, la toma de decisiones en la capa de red define de
+manera directa la eficiencia global del sistema cuando los nodos cuentan con
+múltiples interfaces de salida. Motivados por la necesidad de maximizar el
+aprovechamiento físico de la infraestructura en topologías simétricas, el
+objetivo específico de nuestro grupo radica en instrumentar métricas precisas
+en las capas de red, enlace y aplicación para diagnosticar de forma cuantitativa
+el rendimiento del modelo base provisto por la cátedra. La comprensión analítica
+de este comportamiento establecerá el marco de referencia empírico necesario para 
+proponer una solución optimizada.La organización del \textit{paper} se detalla a
+ continuación: la Sección~\ref{sec:modelo} describe el modelo de red y la 
+ instrumentación realizada; las Secciones~\ref{sec:caso1} y~\ref{sec:caso2} 
+ detallan el análisis de los escenarios experimentales del \textit{baseline}; 
+ la Sección~\ref{sec:diseno} expone el diseño del algoritmo 
+propuesto junto con su evaluación; y finalmente, 
+la Sección~\ref{sec:conclusiones} resume las conclusiones principales 
+del estudio.
 
-\textit{[Segundo párrafo sugerido: describa la limitación del algoritmo baseline
-(envío fijo por \texttt{toLnk[0]}), el impacto en demora y utilización de
-enlaces, y el criterio con el que evaluarán si una estrategia es ``mejor''
-(p.\,ej.\ menor demora media, menor variabilidad, ausencia de bucles, mayor
-throughput sostenible).]}
+La arquitectura base (\textit{kickstarter}) simula una red en anillo de 8 nodos, 
+pero exhibe una limitación crítica en su lógica de decisión al implementar una 
+regla estática que desvía todo el tráfico de tránsito exclusivamente a través de 
+la interfaz horaria (\texttt{toLnk\$o[0]}). Esta política restrictiva provoca un 
+desbalance severo de carga, cuellos de botella masivos en los buffers de los nodos 
+intermedios y una total inactividad en la mitad opuesta de los canales físicos de 
+la topología, degradando el retardo general. Para determinar de forma rigurosa si 
+una nueva estrategia de enrutamiento es cuantitativamente ``mejor'' que este 
+\textit{baseline}, definimos como criterios científicos de éxito la reducción de 
+la demora media de entrega de paquetes, una menor variabilidad en los tiempos de 
+tránsito, la mitigación en la longitud de las colas de los buffers y la completa 
+ausencia de bucles de ruteo (\textit{routing loops}) ante incrementos sostenidos 
+en la tasa de inyección de tráfico.
 
-\textit{[Tercer párrafo sugerido: resuma en 2--3 oraciones qué algoritmo
-propusieron y cuál fue la mejora principal observada, sin entrar aún en detalle
-técnico.]}
+Con el propósito de mitigar estas ineficiencias, proyectamos el diseño de una 
+estrategia basada en un algoritmo de ruteo bidireccional inteligente y dinámico 
+consciente de la topología. Esta solución explota de forma equitativa la totalidad 
+de los enlaces físicos e interfaces \textit{full-duplex}, dividiendo el tráfico 
+hacia el destino mediante el cálculo de caminos mínimos. La mejora principal 
+observada radica en una distribución homogénea de la carga y la estabilización 
+eficiente del sistema, eliminando por completo la existencia de nodos o canales 
+ociosos en la infraestructura compartida.
 
 \section{Escenario y modelo de simulación}
 \label{sec:modelo}
@@ -263,6 +281,7 @@ como \texttt{packetByteSize}, \texttt{interArrivalTime}, destinos, etc.]}
 }
 
 \subsection{Caso 1: tráfico configurado (\texttt{node[0]} y \texttt{node[2]} $\rightarrow$ \texttt{node[5]})}
+\label{sec:caso1}
 
 \guia{%
   Ejecute el modelo con la configuración por defecto del kickstarter. Reporte
@@ -327,6 +346,7 @@ si hay nodos intermedios más cargados y si las colas crecen de forma sostenida.
 \end{figure}
 
 \subsection{Caso 2: tráfico sostenido hacia \texttt{node[5]}}
+\label{sec:caso2}
 
 \guia{%
   Configure todos los nodos $(0,1,2,3,4,6,7)$ enviando a \texttt{node[5]} con
