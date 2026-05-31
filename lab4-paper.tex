@@ -192,7 +192,7 @@ topología en anillo simétrica con un total de 8 nodos independientes
   dedicadas, denominadas \texttt{lnk[0]} (asociada al sentido horario) y 
   \texttt{lnk[1]} (asociada al sentido antihorario). Los canales de comunicación
    físicos poseen una capacidad de transferencia de 1~Mbps y un retardo de 
-   propagación de 2~$\mu$s.
+   propagación de 100~$\mu$s.
 
 \subsection{Topología y configuración de tráfico}
 
@@ -200,7 +200,7 @@ El entorno experimental se estructuró en dos escenarios de carga bien
 diferenciados dentro de una topología simétrica en anillo compuesta por 8 nodos 
 (\texttt{node[0]} a \texttt{node[7]}). Las conexiones físicas emplean canales 
 \textit{full-duplex} con un ancho de banda homogéneo de 1~Mbps y un retardo de 
-propagación de 2~$\mu$s. En ambos casos de estudio, el \texttt{node[5]} se fijó 
+propagación de 100~$\mu$s. En ambos casos de estudio, el \texttt{node[5]} se fijó 
 de manera exclusiva como el nodo receptor común para todas las transferencias de
  la red.
 
@@ -327,13 +327,12 @@ exclusivamente por \texttt{lnk[0]}, un único sentido del anillo concentra la
 totalidad del tráfico.
 
 Esto obliga a que ambos flujos compartan un mismo segmento físico:
-\texttt{node[2]} transmite recorriendo la trayectoria
-$\texttt{node[2]} \to \texttt{3} \to \texttt{4} \to \texttt{5}$ (3~saltos),
-mientras que \texttt{node[0]} inyecta sus paquetes por la trayectoria de mayor
-longitud $\texttt{node[0]} \to \texttt{1} \to \texttt{2} \to \texttt{3}
-\to \texttt{4} \to \texttt{5}$ (5~saltos). Ambas rutas comparten el segmento
-$\texttt{node[3]} \to \texttt{4} \to \texttt{5}$, donde se acumula la tasa
-combinada de ambas fuentes: 2~paq/s sobre un enlace con capacidad de 1~paq/s,
+\texttt{node[0]} transmite recorriendo la trayectoria corta node $[0]\rightarrow7\rightarrow6\rightarrow5$ (4 saltos registrados), mien-
+tras que node [2] inyecta sus paquetes por la trayec-
+toria de mayor longitud node $[2]\rightarrow1\rightarrow0\rightarrow7\rightarrow
+6\rightarrow5$ (6 saltos registrados). Ambas rutas comparten el segmento
+$node[0]\rightarrow7\rightarrow6\rightarrow5$, donde se acumula la tasa combi-
+nada de ambas fuentes: 2~paq/s sobre un enlace con capacidad de 1~paq/s,
 convirtiéndose en el cuello de botella principal del sistema.
 
 \paragraph{Métricas obtenidas.}
@@ -345,10 +344,12 @@ ocupación de buffer en cada \texttt{lnk[0].queue} y utilización de enlace en c
   \centering
   \includegraphics[width=\linewidth]{figuras/caso1_hop_count.pdf}
   \caption{Distribución del conteo de saltos en \texttt{node[5]}, Caso~1.
-           Los 106~paquetes con 4~saltos provienen de \texttt{node[2]};
-           los 90~con 6~saltos, de \texttt{node[0]}.}
+           Los 106~paquetes con 4~saltos provienen de \texttt{node[0]};
+           los 90~con 6~saltos, de \texttt{node[2]}.}
   \label{fig:caso1-hops}
 \end{figure}
+
+
 
 \paragraph{Uso de los recursos de la red.}
 El buffer del nodo cuello de botella creció de forma lineal y sin cota,
@@ -405,12 +406,12 @@ superar los 100~s al final de la simulación.
 
 \paragraph{Posibilidad de mejora.}
 La causa del comportamiento es estructural: el algoritmo fuerza ambos flujos
-por el mismo segmento del anillo sin considerar la carga existente. La ruta
-alternativa en sentido inverso para \texttt{node[0]} sería de solo 3~saltos
-($\texttt{0} \to \texttt{7} \to \texttt{6} \to \texttt{5}$), sobre un tramo
-completamente disjunto del utilizado por \texttt{node[2]}. Enrutar
-\texttt{node[0]} por esa dirección separa los flujos, elimina el cuello de
-botella y deja la red en régimen estable, aprovechando además los recursos
+por el mismo segmento del anillo sin considerar la carga existente. La ruta alternativa en sentido horario
+para node [2] sería de menor longitud $(2\rightarrow3\rightarrow4\rightarrow5)$,
+sobre un tramo completamente disjunto del utilizado
+por node [0]. Enrutar node [2] por esa dirección sep-
+ara los flujos, elimina el cuello de botella y deja la red
+en régimen estable, aprovechando además los recursos
 actualmente ociosos.
 
 \FloatBarrier
