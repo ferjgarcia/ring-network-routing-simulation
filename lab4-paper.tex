@@ -349,7 +349,15 @@ ocupación de buffer en cada \texttt{lnk[0].queue} y utilización de enlace en c
   \label{fig:caso1-hops}
 \end{figure}
 
+\textbf{Análisis analítico del Hop Count:} 
+Un aspecto metodológico relevante es la discrepancia entre la distancia topológica pura y los valores de 4 y 6 saltos registrados en la simulación (Fig. 2). Teóricamente, la trayectoria corta desde \texttt{node[0]} hasta el destino atraviesa exactamente 3 canales físicos ($0\rightarrow7\rightarrow6\rightarrow5$), mientras que la trayectoria larga de \texttt{node[2]} recorre 5 canales ($2\rightarrow1\rightarrow0\rightarrow7\rightarrow6\rightarrow5$). 
 
+Este desfasaje de $+1$ en la métrica reportada constituye un artefacto de la instrumentación en el código base provisto:
+\begin{itemize}
+    \item Al generarse el paquete en la capa de aplicación (\texttt{App.cc}), el contador se inicializa con un incremento preventivo: \texttt{pkt->setHopCount(pkt->getHopCount() + 1)}.
+    \item Al descender a la capa de red del nodo origen (\texttt{Net.cc}), dado que el destino no es el propio nodo, el mensaje es procesado por la lógica de tránsito general, sufriendo un segundo incremento de $+1$ antes de ser despachado por la interfaz de salida.
+\end{itemize}
+Esta doble contabilización en el nodo de origen (en las capas de aplicación y de red secuencialmente) explica por qué el vector de estadísticas consolidado en el receptor final refleja de forma sistemática la cantidad de saltos físicos más uno ($3+1=4$ y $5+1=6$), validando la coherencia analítica del entorno experimental.
 
 \paragraph{Uso de los recursos de la red.}
 El buffer del nodo cuello de botella creció de forma lineal y sin cota,
