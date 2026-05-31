@@ -164,13 +164,33 @@ ociosos en la infraestructura compartida.
 \section{Escenario y modelo de simulación}
 \label{sec:modelo}
 
-\guia{%
-  Describa la topología (anillo de 8 nodos, interfaces \texttt{lnk[0]} y
-  \texttt{lnk[1]}), las capas (\texttt{app}, \texttt{net}, \texttt{lnk}) y los
-  parámetros relevantes del \texttt{omnetpp.ini}. Incluya al menos una figura
-  (diagrama de topología o captura del modelo en el IDE). Referencie figuras y
-  tablas en el texto: ``como muestra la Fig.~\ref{fig:topologia}''.
-}
+Para evaluar el impacto de las políticas de enrutamiento, el sistema distribuido
+ se modeló abstrayendo el comportamiento de los protocolos en tres capas 
+ principales acopladas dentro de cada nodo: aplicación (\texttt{app}), red 
+ (\texttt{net}) y enlace (\texttt{lnk}). La capa de aplicación actúa como origen
+  y destino del tráfico, simulando la generación de mensajes mediante procesos 
+  de Poisson. La capa de red implementa la lógica de decisión de reenvío objeto 
+  de estudio, interactuando directamente con la capa de enlace. Esta última 
+  administra los buffers de almacenamiento intermedio mediante colas de tipo 
+  FIFO (\textit{First-In, First-Out}) y regula el acceso al medio de transmisión
+   físico computando la duración de cada paquete en base a su tamaño.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figuras/topologia-anillo-8-nodos.png}
+  \caption{Topología en anillo de 8 nodos exportada desde la interfaz gráfica 
+            del entorno de simulación OMNeT++.}
+  \label{fig:topologia}
+\end{figure}
+
+Como se ilustra en la Fig.~\ref{fig:topologia}, la red se compone de una 
+topología en anillo simétrica con un total de 8 nodos independientes 
+(identificados del \texttt{node[0]} al \texttt{node[7]}). Cada nodo se encuentra
+ interconectado con sus vecinos inmediatos utilizando dos interfaces full-duplex
+  dedicadas, denominadas \texttt{lnk[0]} (asociada al sentido horario) y 
+  \texttt{lnk[1]} (asociada al sentido antihorario). Los canales de comunicación
+   físicos poseen una capacidad de transferencia de 1~Mbps y un retardo de 
+   propagación de 2~$\mu$s.
 
 \subsection{Topología y configuración de tráfico}
 
@@ -203,42 +223,6 @@ como \texttt{packetByteSize}, \texttt{interArrivalTime}, destinos, etc.]}
   \end{tabular}%
   }
 \end{table}
-
-\begin{figure}[!t]
-  \centering
-  % Opción A: figura generada por ustedes (descomente y ajuste la ruta)
-  % \includegraphics[width=\linewidth]{figuras/topologia-anillo.pdf}
-  %
-  % Opción B: placeholder vectorial mientras no tengan la figura final
-  \begin{tikzpicture}[
-    ring node/.style={
-      circle, draw=gray!70!black, thick, fill=blue!5,
-      minimum size=7mm, inner sep=0pt,
-      font=\scriptsize\bfseries
-    },
-    fwd link/.style={
-      ->, >=Stealth, thick, draw=gray!55!black,
-      shorten >=1.8mm, shorten <=1.8mm
-    },
-  ]
-    \def\radius{1.45}
-    % Nodos equiespaciados sobre un círculo (0 arriba, sentido antihorario)
-    \foreach \i in {0,1,2,3,4,5,6,7} {
-      \pgfmathsetmacro{\nodeangle}{90 + 45*\i}
-      \node[ring node] (n\i) at (\nodeangle:\radius) {\i};
-    }
-    % Círculo guía (opcional, refuerza la topología en anillo)
-    \draw[gray!30, dashed, line width=0.4pt] (0,0) circle (\radius);
-    % Enlaces dirigidos entre vecinos consecutivos
-    \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/0} {
-      \draw[fwd link] (n\i) -- (n\j);
-      \draw[fwd link] (n\j) -- (n\i);
-    }
-  \end{tikzpicture}
-  \caption{Topología en anillo de 8 nodos (ejemplo). Reemplace por su figura
-  exportada desde OMNeT++ o por un diagrama propio.}
-  \label{fig:topologia}
-\end{figure}
 
 \subsection{Métricas registradas}
 
