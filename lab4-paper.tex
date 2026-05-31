@@ -228,7 +228,7 @@ experimentos se consolidan en la Tabla~\ref{tab:config}.
 
 \begin{table}[!ht]
   \centering
-  \caption{Configuración experimental por escenario (plantilla).}
+  \caption{Configuración experimental por escenario.}
   \label{tab:config}
   \coltablesetup
   \resizebox{\columnwidth}{!}{%
@@ -236,15 +236,18 @@ experimentos se consolidan en la Tabla~\ref{tab:config}.
     \toprule
     \textbf{Parámetro} & \textbf{Caso 1} & \textbf{Caso 2} & \textbf{Comp.} \\
     \midrule
-    Fuentes activas & \texttt{n[0]}, \texttt{n[2]} & 7 $\to$ \texttt{n[5]} & 1 y 2 \\
-    Destino & \texttt{n[5]} & \texttt{n[5]} & idem \\
-    \texttt{packetByteSize} & \textit{[val.]} & \textit{[val.]} & \textit{[val.]} \\
-    \texttt{interArrivalTime} & \textit{[val.]} & \textit{[rango]} & \textit{[val.]} \\
-    T. simulación (s) & \textit{[val.]} & \textit{[val.]} & \textit{[val.]} \\
-    Semilla & \textit{[val.]} & \textit{[val.]} & \textit{[val.]} \\
+    Fuentes activas & \texttt{node[0]}, \texttt{node[2]} & Todos menos \texttt{node[5]} & Casos 1 y 2 \\
+    Destino & \texttt{node[5]} & \texttt{node[5]} & \texttt{node[5]} \\
+    \texttt{packetByteSize} & 125\,000 B & 125\,000 B & 125\,000 B \\
+    \texttt{interArrivalTime} & \texttt{exponential(1s)} & \texttt{exponential(iat)} & Ambos \\
+    T. simulación (s) & 200 s & 200 s & 200 s \\
+    Semilla & Por defecto (0) & Por defecto (0) & Por defecto (0) \\
     \bottomrule
   \end{tabular}%
   }
+  \begin{flushleft}
+    \footnotesize *Donde $\text{iat} \in \{1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0\}$ segundos representa el rango discreto utilizado para el estudio de sensibilidad en el Caso 2.
+  \end{flushleft}
 \end{table}
 
 \subsection{Métricas registradas}
