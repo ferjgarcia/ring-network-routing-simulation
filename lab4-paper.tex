@@ -80,12 +80,28 @@
 
   \begin{abstract}
   \noindent
-  Write a concise abstract in English (150--250 words). Summarize the simulated
-  network scenarios, the routing algorithm you designed, the main performance
-  metrics (delay, hop count, buffer/link utilization, stability), and the key
-  findings when comparing your solution against the kickstarter baseline.
-  Mention whether routing loops were observed and, if applicable, how your
-  algorithm generalizes to arbitrary topologies.
+  This paper presents the preliminary results obtained from the evaluation of a 
+  baseline network infrastructure in an 8-node ring topology using the OMNeT++ 
+  simulation framework. At this stage of the project, our objective is to 
+  analyze the behavior of the kickstarter implementation provided by the course
+   staff and establish a reference point for future improvements. To this end, 
+   we instrumented the network, link, and application layers in order to collect
+    performance data under different traffic conditions.
+
+  Two traffic scenarios were simulated: one involving concurrent communication 
+  streams between selected nodes and another based on sustained packet 
+  generation from multiple sources with varying traffic rates. The analysis 
+  focuses on key network metrics, including packet delay, hop count, link 
+  utilization, buffer occupancy, and overall network stability.
+
+  The results reveal important limitations of the baseline routing strategy, 
+  which relies on a static unidirectional forwarding policy. Under increasing 
+  traffic loads, the network exhibits uneven resource utilization and signs of 
+  congestion that affect overall performance. No routing loops were observed 
+  during the simulations due to the deterministic nature of the forwarding 
+  mechanism. These findings provide a foundation for the design and evaluation 
+  of more efficient routing solutions in subsequent stages of the project.
+
   \end{abstract}
 
   \begin{IEEEkeywords}
