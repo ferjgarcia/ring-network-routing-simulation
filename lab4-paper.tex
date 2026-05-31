@@ -285,6 +285,15 @@ detalladas utilizando señales (\texttt{simsignal\_t}) recolectadas como vectore
 \section{Tarea de análisis: evaluación del kickstarter}
 \label{sec:analisis}
 
+Las siguientes subsecciones presentan el análisis del comportamiento
+del \textit{kickstarter} bajo los dos escenarios de tráfico propuestos.
+En ambos casos el algoritmo de red reenvía todo paquete en tránsito
+exclusivamente por la interfaz \texttt{lnk[0]}, que conecta cada nodo
+con su vecino de índice inmediatamente inferior (módulo~8), circulando
+en sentido antihorario a lo largo del anillo.
+
+% 
+
 % \guia{%
 %   Esta sección responde la \textbf{Tarea de Análisis} del enunciado. Presente
 %   los Casos~1 y~2 por separado. Cada caso debe incluir: (i)~configuración
@@ -312,27 +321,77 @@ Fig.~\ref{fig:caso1-demora}, se demuestra de forma contundente cómo la polític
 de enrutamiento estática del \textit{kickstarter} afecta al sistema. Debido a 
 que el módulo de red reenvía todo paquete en tránsito exclusivamente por la 
 interfaz \texttt{toLnk\$o[0]}, un único sentido del anillo concentra la 
-totalidad del tráfico de la red (sentido horario). Esto obliga a que los flujos 
-compartan un mismo segmento físico: el \texttt{node[2]} transmite recorriendo 
-la trayectoria $\texttt{node[2]} \to 
-\texttt{1} \to \texttt{0} \to \texttt{7} \to \texttt{6} \to \texttt{5}$ 
-(5 saltos), mientras que el \texttt{node[0]} inyecta sus paquetes en el trayecto
- $\texttt{node[0]} \to \texttt{7} \to \texttt{6} \to \texttt{5}$ (3 saltos).
+totalidad del tráfico de la red (sentido horario). 
 
-Como consecuencia de este diseño, existen nodos intermedios críticamente más 
-cargados que otros, siendo el \texttt{node[0]} el cuello de botella principal 
-del sistema.
+Esto obliga a que ambos flujos compartan un mismo segmento físico:
+\texttt{node[2]} transmite recorriendo la trayectoria
+$\texttt{node[2]} \to \texttt{1} \to \texttt{0} \to \texttt{7}
+\to \texttt{6} \to \texttt{5}$ (5~saltos), mientras que
+\texttt{node[0]} inyecta sus paquetes en el trayecto
+$\texttt{node[0]} \to \texttt{7} \to \texttt{6} \to \texttt{5}$
+(3~saltos).
+Ambas rutas convergen en \texttt{node[0]}, que acumula una tasa de
+llegada media de 2~paq/s sobre un enlace con capacidad de 1~paq/s,
+convirtiéndose en el cuello de botella principal del sistema.
 
-Bajo estas condiciones de saturación, las colas de los buffers intermedios 
-crecen de forma sostenida y monótonamente lineal a lo largo de los 200~segundos 
-de simulación, acumulando paquetes indefinidamente. Este comportamiento 
-inestable se refleja de forma directa en la métrica de demora extremo a extremo
- (\textit{delay}) registrada en el receptor \texttt{node[5]} 
- (Fig.~\ref{fig:caso1-demora}), donde el tiempo de tránsito escala 
- linealmente a medida que el buffer del \texttt{node[0]} se satura. 
- En contraposición, el sentido antihorario del anillo permanece subutilizado. 
- Este rendimiento se puede mejorar explotando la bidireccionalidad de la 
- topología mediante un algoritmo dinámico que balancee la carga.
+
+\paragraph{¿Qué métricas se obtienen?}
+Se registraron cuatro métricas durante los 200~s de simulación:
+demora E2E en \texttt{node[5].app}, hop count en
+\texttt{node[5].net}, ocupación de buffer en cada \texttt{lnk[0]}
+y utilización de enlace en cada \texttt{lnk}.
+Los valores consolidados se presentan en la Tabla~\ref{tab:caso1}.
+La demora media fue de 51.16~s, con un máximo de 105.56~s y una
+desviación estándar de 28.38~s, lo que evidencia alta variabilidad
+consecuente con el régimen inestable.
+El hop count registró dos valores únicos —4 y 6 saltos— confirmando
+que ambos flujos siguen rutas de longitud diferente sin mezclarse
+(Fig.~\ref{fig:caso1-hops}).
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/caso1_hop_count.pdf}
+  \caption{Distribución de hop count en \texttt{node[5]}, Caso~1.
+           Los 106 paquetes con 4~saltos provienen de \texttt{node[0]};
+           los 90 con 6~saltos, de \texttt{node[2]}.}
+  \label{fig:caso1-hops}
+\texttt{node[5]})}
+\label{sec:caso1}
+% ----------------------------------------------------------------
+
+Apoyándonos en la Tabla~\ref{tab:caso1} y en las curvas de las
+Figs.~\ref{fig:caso1-buffer} y~\ref{fig:caso1-demora}, se demuestra
+cómo la política de enrutamiento estática del \textit{kickstarter}
+afecta al sistema.
+Debido a que el módulo de red reenvía todo paquete en tránsito
+exclusivamente por \texttt{lnk[0]}, un único sentido del anillo
+concentra la totalidad del tráfico.
+Esto obliga a que ambos flujos compartan un mismo segmento físico:
+\texttt{node[2]} transmite recorriendo la trayectoria
+$\texttt{node[2]} \to \texttt{1} \to \texttt{0} \to \texttt{7}
+\to \texttt{6} \to \texttt{5}$ (5~saltos), mientras que
+\texttt{node[0]} inyecta sus paquetes en el trayecto
+$\texttt{node[0]} \to \texttt{7} \to \texttt{6} \to \texttt{5}$
+(3~saltos).
+Ambas rutas convergen en \texttt{node[0]}, que acumula una tasa de
+llegada media de 2~paq/s sobre un enlace con capacidad de 1~paq/s,
+convirtiéndose en el cuello de botella principal del sistema.
+
+\end{figure}
+
+\paragraph{¿Cómo es el uso de los recursos de la red?}
+El buffer de \texttt{node[0]} creció de forma lineal y sin cota,
+alcanzando un máximo de 190~paquetes y un promedio de 92.92~paquetes
+a lo largo de los 200~s (Fig.~\ref{fig:caso1-buffer}).
+Por el contrario, los buffers de \texttt{node[1]}, \texttt{node[6]}
+y \texttt{node[7]} se mantuvieron acotados (máximo de 1~paquete),
+ya que únicamente reenvían tráfico en tránsito a razón de 1~paq/s.
+Los nodos \texttt{node[3]} y \texttt{node[4]} no participaron en
+ningún flujo: sus buffers permanecieron vacíos durante toda la
+simulación.
+Todos los enlaces en sentido horario (\texttt{lnk[1]}) permanecieron
+completamente ociosos.
+
 % \guia{%
 %   Ejemplo de afirmación bien respaldada: ``La demora media fue 0.82\,s
 %   (Tabla~\ref{tab:caso1}), un 35\% mayor en el flujo desde \texttt{node[0]} por
@@ -340,9 +399,33 @@ inestable se refleja de forma directa en la métrica de demora extremo a extremo
 %   vagas como ``la red anduvo bien'' sin citar datos.
 % }
 
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/caso1_buffer_todos.pdf}
+  \caption{Ocupación del buffer de salida (\texttt{lnk[0]}) por nodo,
+           Caso~1. Solo \texttt{node[0]} crece sin cota
+           (máx.\ 190~pkts); el resto permanece acotado en 1~pkt.}
+  \label{fig:caso1-buffer}
+\end{figure}
+
+Este comportamiento inestable se refleja directamente en la demora
+E2E registrada en \texttt{node[5]} (Fig.~\ref{fig:caso1-demora}):
+el tiempo de tránsito crece sostenidamente desde valores cercanos a
+1~s al inicio hasta superar los 100~s al final de la simulación.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/caso1_delay_node5.pdf}
+  \caption{Retardo E2E en \texttt{node[5]}, Caso~1
+           (media: 51.16~s, máx: 105.56~s).
+           El crecimiento sostenido refleja la acumulación indefinida
+           en el buffer de \texttt{node[0]}.}
+  \label{fig:caso1-demora}
+\end{figure}
+
 \begin{table}[!ht]
   \centering
-  \caption{Resultados del Caso~1 (baseline kickstarter). Reemplace los valores.}
+  \caption{Resultados del Caso~1 — baseline \textit{kickstarter}.}
   \label{tab:caso1}
   \coltablesetup
   \resizebox{\columnwidth}{!}{%
@@ -350,40 +433,26 @@ inestable se refleja de forma directa en la métrica de demora extremo a extremo
     \toprule
     \textbf{Métrica} & \textbf{Prom.} & \textbf{Máx.} & \textbf{Desv.} \\
     \midrule
-    Demora (s)        & 0.00 & 0.00 & 0.00 \\
-    Saltos            & 0.0  & 0    & 0.0  \\
-    Ocupación buffer  & 0.0  & 0    & 0.0  \\
-    Util. enlace (\%) & 0.0  & 0.0  & 0.0  \\
+    Demora E2E (s)          & 51.16  & 105.56 & 28.38 \\
+    Saltos / paquete        & 4.92   & 6      & 1.00  \\
+    Buffer \texttt{node[0]} (pkts) & 92.92 & 190   & 54.88 \\
+    Buffer resto de nodos (pkts)   & $\leq$1 & 1  & --    \\
     \bottomrule
   \end{tabular}%
   }
 \end{table}
 
-\begin{figure}[!t]
-  \centering
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=\linewidth,
-      height=4.2cm,
-      ybar,
-      bar width=8pt,
-      ymin=0,
-      symbolic x coords={Demora,Saltos,Buffer,Enlace},
-      xtick=data,
-      x tick label style={font=\scriptsize, rotate=25, anchor=east},
-      ylabel={Valor norm.},
-      title={\scriptsize Ejemplo: comparación de métricas (Caso 1)},
-      legend style={font=\scriptsize, at={(0.5,1.05)}, anchor=south, legend columns=-1},
-    ]
-      \addplot coordinates {(Demora,0.42) (Saltos,0.55) (Buffer,0.31) (Enlace,0.48)};
-      \addplot coordinates {(Demora,0.35) (Saltos,0.50) (Buffer,0.28) (Enlace,0.40)};
-      \legend{Fuente 0, Fuente 2}
-    \end{axis}
-  \end{tikzpicture}
-  \caption{Ejemplo de gráfico de barras. Exporte datos desde OMNeT++ (Scalar
-  Export / Python / R) y genere gráficos similares con valores reales.}
-  \label{fig:caso1-demora}
-\end{figure}
+\paragraph{¿Se puede mejorar?}
+Sí. La causa es estructural: el algoritmo fuerza ambos flujos por
+el mismo segmento del anillo sin considerar la carga existente.
+La ruta alternativa de \texttt{node[2]} en sentido horario sería de
+solo 3~saltos ($\texttt{2} \to \texttt{3} \to \texttt{4} \to
+\texttt{5}$), sobre un tramo completamente disjunto del utilizado
+por \texttt{node[0]}.
+Enrutar \texttt{node[2]} por esa dirección separa los flujos, elimina
+el cuello de botella y deja la red en régimen estable, aprovechando
+además los recursos actualmente ociosos.
+
 
 \subsection{Caso 2: tráfico sostenido hacia \texttt{node[5]}}
 \label{sec:caso2}
