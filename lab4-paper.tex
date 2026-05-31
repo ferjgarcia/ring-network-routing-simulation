@@ -252,28 +252,32 @@ experimentos se consolidan en la Tabla~\ref{tab:config}.
 
 \subsection{Métricas registradas}
 
-\guia{%
-  Liste \textbf{todas} las estadísticas que instrumentaron en el modelo:
-  demora extremo a extremo, saltos por paquete, ocupación de buffers, tasa de
-  utilización de enlaces, paquetes descartados, etc. Explique \emph{cómo} se
-  midió cada métrica (módulo, vector, escalar, intervalo de muestreo).
-}
+Para evaluar cuantitativamente el comportamiento del sistema y contrastar el 
+desempeño de los algoritmos de enrutamiento, se instrumentaron estadísticas 
+detalladas utilizando señales (\texttt{simsignal\_t}) recolectadas como vectores
+ de tiempo (\textit{vectors}) a lo largo de los 200 segundos de simulación.
+  La recolección de datos abarca tres dimensiones fundamentales del rendimiento 
+  de la red: la experiencia de la capa de aplicación del usuario final
+   (calidad de servicio), la eficiencia del enrutamiento lógico y el nivel de 
+   estrés físico en los buffers de comunicación de la infraestructura. 
+   La descripción de cada métrica, su localización modular y sus unidades 
+   de medida se consolidan en la Tabla~\ref{tab:metricas}.
 
 \begin{table}[!ht]
   \centering
-  \caption{Métricas instrumentadas en el simulador (ejemplo de formato).}
+  \caption{Métricas instrumentadas en el simulador.}
   \label{tab:metricas}
   \coltablesetup
   \resizebox{\columnwidth}{!}{%
   \begin{tabular}{@{}lcc@{}}
     \toprule
-    \textbf{Métrica} & \textbf{Módulo} & \textbf{Unid.} \\
+    \textbf{Métrica} & \textbf{Módulo (Capa)} & \textbf{Unid.} \\
     \midrule
-    Demora E2E          & \textit{[compl.]} & s \\
-    Saltos / paquete    & \textit{[compl.]} & adim. \\
-    Ocupación buffer    & \textit{[compl.]} & pkts \\
-    Utilización enlace  & \textit{[compl.]} & \% \\
-  \bottomrule
+    Demora E2E          & \texttt{app} (Aplicación) & s \\
+    Saltos / paquete    & \texttt{net} (Red)        & adim. \\
+    Ocupación buffer    & \texttt{lnk.queue} (Enlace) & pkts \\
+    Utilización enlace  & \texttt{lnk} (Enlace)      & \% \\
+    \bottomrule
   \end{tabular}%
   }
 \end{table}
@@ -281,34 +285,60 @@ experimentos se consolidan en la Tabla~\ref{tab:config}.
 \section{Tarea de análisis: evaluación del kickstarter}
 \label{sec:analisis}
 
-\guia{%
-  Esta sección responde la \textbf{Tarea de Análisis} del enunciado. Presente
-  los Casos~1 y~2 por separado. Cada caso debe incluir: (i)~configuración
-  experimental, (ii)~tabla o gráfico con resultados, (iii)~interpretación
-  basada en datos y (iv)~respuesta explícita a las preguntas del enunciado.
-  \textbf{No} afirme mejoras o saturación sin mostrar números, curvas o
-  barras comparativas.
-}
+% \guia{%
+%   Esta sección responde la \textbf{Tarea de Análisis} del enunciado. Presente
+%   los Casos~1 y~2 por separado. Cada caso debe incluir: (i)~configuración
+%   experimental, (ii)~tabla o gráfico con resultados, (iii)~interpretación
+%   basada en datos y (iv)~respuesta explícita a las preguntas del enunciado.
+%   \textbf{No} afirme mejoras o saturación sin mostrar números, curvas o
+%   barras comparativas.
+% }
 
 \subsection{Caso 1: tráfico configurado (\texttt{node[0]} y \texttt{node[2]} $\rightarrow$ \texttt{node[5]})}
 \label{sec:caso1}
 
-\guia{%
-  Ejecute el modelo con la configuración por defecto del kickstarter. Reporte
-  demoras, saltos, uso de buffers y enlaces. Responda: ¿qué métricas obtienen?
-  ¿cómo se usan los recursos? ¿se puede mejorar y por qué?
-}
+% \guia{%
+%   Ejecute el modelo con la configuración por defecto del kickstarter. Reporte
+%   demoras, saltos, uso de buffers y enlaces. Responda: ¿qué métricas obtienen?
+%   ¿cómo se usan los recursos? ¿se puede mejorar y por qué?
+% }
 
-\textit{[Análisis narrativo apoyado en Tabla~\ref{tab:caso1} y
-Fig.~\ref{fig:caso1-demora}. Describa si un sentido del anillo concentra tráfico,
-si hay nodos intermedios más cargados y si las colas crecen de forma sostenida.]}
+% \textit{[Análisis narrativo apoyado en Tabla~\ref{tab:caso1} y
+% Fig.~\ref{fig:caso1-demora}. Describa si un sentido del anillo concentra tráfico,
+% si hay nodos intermedios más cargados y si las colas crecen de forma sostenida.]}
 
-\guia{%
-  Ejemplo de afirmación bien respaldada: ``La demora media fue 0.82\,s
-  (Tabla~\ref{tab:caso1}), un 35\% mayor en el flujo desde \texttt{node[0]} por
-  la mayor distancia en saltos (Fig.~\ref{fig:caso1-demora}).'' Evite frases
-  vagas como ``la red anduvo bien'' sin citar datos.
-}
+Apoyadonos en la Tabla~\ref{tab:caso1} y en las curvas de la 
+Fig.~\ref{fig:caso1-demora}, se demuestra de forma contundente cómo la política 
+de enrutamiento estática del \textit{kickstarter} afecta al sistema. Debido a 
+que el módulo de red reenvía todo paquete en tránsito exclusivamente por la 
+interfaz \texttt{toLnk\$o[0]}, un único sentido del anillo concentra la 
+totalidad del tráfico de la red (sentido horario). Esto obliga a que los flujos 
+compartan un mismo segmento físico: el \texttt{node[2]} transmite recorriendo 
+la trayectoria $\texttt{node[2]} \to 
+\texttt{1} \to \texttt{0} \to \texttt{7} \to \texttt{6} \to \texttt{5}$ 
+(5 saltos), mientras que el \texttt{node[0]} inyecta sus paquetes en el trayecto
+ $\texttt{node[0]} \to \texttt{7} \to \texttt{6} \to \texttt{5}$ (3 saltos).
+
+Como consecuencia de este diseño, existen nodos intermedios críticamente más 
+cargados que otros, siendo el \texttt{node[0]} el cuello de botella principal 
+del sistema.
+
+Bajo estas condiciones de saturación, las colas de los buffers intermedios 
+crecen de forma sostenida y monótonamente lineal a lo largo de los 200~segundos 
+de simulación, acumulando paquetes indefinidamente. Este comportamiento 
+inestable se refleja de forma directa en la métrica de demora extremo a extremo
+ (\textit{delay}) registrada en el receptor \texttt{node[5]} 
+ (Fig.~\ref{fig:caso1-demora}), donde el tiempo de tránsito escala 
+ linealmente a medida que el buffer del \texttt{node[0]} se satura. 
+ En contraposición, el sentido antihorario del anillo permanece subutilizado. 
+ Este rendimiento se puede mejorar explotando la bidireccionalidad de la 
+ topología mediante un algoritmo dinámico que balancee la carga.
+% \guia{%
+%   Ejemplo de afirmación bien respaldada: ``La demora media fue 0.82\,s
+%   (Tabla~\ref{tab:caso1}), un 35\% mayor en el flujo desde \texttt{node[0]} por
+%   la mayor distancia en saltos (Fig.~\ref{fig:caso1-demora}).'' Evite frases
+%   vagas como ``la red anduvo bien'' sin citar datos.
+% }
 
 \begin{table}[!ht]
   \centering
