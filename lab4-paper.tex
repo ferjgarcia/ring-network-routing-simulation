@@ -327,12 +327,12 @@ exclusivamente por \texttt{lnk[0]}, un único sentido del anillo concentra la
 totalidad del tráfico.
 
 Esto obliga a que ambos flujos compartan un mismo segmento físico:
-\texttt{node[0]} transmite recorriendo la trayectoria corta node $[0]\rightarrow7\rightarrow6\rightarrow5$ (4 saltos registrados), mien-
-tras que node [2] inyecta sus paquetes por la trayec-
-toria de mayor longitud node $[2]\rightarrow1\rightarrow0\rightarrow7\rightarrow
+\texttt{node[0]} transmite recorriendo la trayectoria corta node $[0]\rightarrow7\rightarrow6\rightarrow5$ (4 saltos registrados), 
+mientras que node [2] inyecta sus paquetes por la trayectoria
+ de mayor longitud node $[2]\rightarrow1\rightarrow0\rightarrow7\rightarrow
 6\rightarrow5$ (6 saltos registrados). Ambas rutas comparten el segmento
-$node[0]\rightarrow7\rightarrow6\rightarrow5$, donde se acumula la tasa combi-
-nada de ambas fuentes: 2~paq/s sobre un enlace con capacidad de 1~paq/s,
+$node[0]\rightarrow7\rightarrow6\rightarrow5$, donde se acumula la tasa combinada
+de ambas fuentes: 2~paq/s sobre un enlace con capacidad de 1~paq/s,
 convirtiéndose en el cuello de botella principal del sistema.
 
 \paragraph{Métricas obtenidas.}
