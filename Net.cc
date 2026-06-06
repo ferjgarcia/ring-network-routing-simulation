@@ -40,7 +40,7 @@ void Net::initialize() {
     hopCountStats.setName("Hop Count Stats");
 
     //inicializamos la tabla de ruteo
-    for (int i = 0; i < 8; i++) tablaRuteo[i] = -1;
+    for (int i = 0; i < 2; i++) tablaRuteo[i] = -1;
 
     Packet *hello0 = new Packet("Hello");
     
@@ -54,6 +54,7 @@ void Net::initialize() {
 
     //ahora para la interfaz 1
     Packet *hello1 = new Packet("Hello");
+
     hello1->setIsHello(true);
     hello1->setHelloOrigen(getParentModule()->getIndex());
     hello1->setDestination(5);
@@ -88,8 +89,8 @@ void Net::handleMessage(cMessage *msg) {
             send(echo, "toLnk$o", interfaz);
             delete pkt;
         }
-        else {
-            pkt->setHopCount(pkt->getHopCount()+1);
+        else {  // Si no somos el destino del Hello
+            pkt->setHopCount(pkt->getHopCount() + 1);
             int interfaz_que_vino = pkt->arrivedOn("toLnk$i", 0) ? 0 : 1;
             //si tenemos que el nodo 0 le llega por la interfaz 1 => va a mandar a la interfaz 0, es decir, flujo horario.
             // si tenemos que el nodo 0 le llega por la interfaz 0 => va a mandar por la interfaz 1, es decir, flujo antihorario.
@@ -97,10 +98,11 @@ void Net::handleMessage(cMessage *msg) {
             send(pkt, "toLnk$o", interfaz_de_salida);
         }
     }
-    else if (pkt->getIsEcho()){   // Si el paquete es el echo
+    else if (pkt->getIsEcho()){   // Si el paquete es el ECHO
         if (pkt->getDestination() == this->getParentModule()->getIndex()){// Si somos el destino final del echo de vuelta
             int interfaz_que_vino = pkt->arrivedOn("toLnk$i", 0) ? 0 : 1;
-            tablaRuteo[pkt->getHelloDestino()] = interfaz_que_vino;
+            tablaRuteo[interfaz_que_vino] = pkt->getHopCount();
+
             // Record the hop count
             hopCountVector.record(pkt->getHopCount());  // Guardo las estadísticas del hop count de echo
             hopCountStats.collect(pkt->getHopCount());
@@ -114,22 +116,36 @@ void Net::handleMessage(cMessage *msg) {
             send(pkt, "toLnk$o", interfaz_de_salida);
         }
     }
-    else {
-        // We send to link interface #0, which is the
-        // one connected to the clockwise side of the ring
-        // Is this the best choice? are there others?
+    else {  // No es ECHO ni HELLO
         if (pkt->getDestination() == this->getParentModule()->getIndex()) {
             // el destino, mando a App
             send(pkt, "toApp$o");
         }
         else { // si no somos el destino
             pkt->setHopCount(pkt->getHopCount()+1);
-            int interfaz = tablaRuteo[pkt->getDestination()];
-            if ( interfaz == -1){ //tabla vacia, tenemos el nodo original sin enviar a nadie
+            bool where = pkt->arrivedOn("toApp$i");
+            int interfaz0 = tablaRuteo[0];
+            int interfaz1 = tablaRuteo[1];
+            if ( interfaz0 == -1 && interfaz1 != -1){ // Casos de errores en que no se haya completado la tabla
+                send(pkt, "toLnk$o", 1);
+            }
+            else if ( interfaz0 != -1 && interfaz1 == -1){  // Casos de errores en que no se haya completado la tabla
                 send(pkt, "toLnk$o", 0);
             }
-            else { //usu la interfaz aprendida
-                send(pkt, "toLnk$o", interfaz);
+            else { // Si es más corto el camino por izquierda, uso ese, sino el otro
+                if (interfaz0 > interfaz1){
+                    send(pkt, "toLnk$o", 1);
+                }
+                else if (interfaz1 > interfaz0){
+                    send(pkt, "toLnk$o", 0);
+                }
+                else if (interfaz0 != -1 && interfaz1 != -1 && interfaz0 == interfaz1){ // Si tabla no vacía y las entradas iguales 
+                    int to = 0;
+                    if (!where){    // Si vino de lnk, calculamos su próximo avance
+                        to = pkt->arrivedOn("toLnk$i", 0) ? 0 : 1;  
+                    }   // Si no vino de lnk, significa que vino de App(es uno nuevo), entonces lo envío por la compuerta 1.
+                    send(pkt, "toLnk$o", 1 - to);
+                }
             }
 
         }
