@@ -31,9 +31,30 @@ Net::Net() {
 Net::~Net() {
 }
 
+//Idea propuesta, utilizar ambas interfaces, es decir que el nodo[0] va a mandar un mensaje hello por la interfaz 0 y por la interfaz 1
+// Cual elige?, la que tenga menor cantidad de saltos hacia el nodo destino que es el nodo[5]. 
+
 void Net::initialize() {
     hopCountVector.setName("Hop Count");
     hopCountStats.setName("Hop Count Stats");
+    Packet *hello0 = new Packet("Hello");
+    
+    hello0->setIsHello(true);
+    hello0->setHelloOrigen(getParentModule()->getIndex());
+    hello0->setDestination(5);
+    hello0->setHopCount(0);
+
+    //hacemos un send para saber cual llega primero, fijandonos en la cantidad de saltos
+    send(hello0, "tolnk$o", 0);
+
+    //ahora para la interfaz 1
+    Packet *hello1 = new Packet("Hello");
+    hello1->setIsHello(true);
+    hello1->setHelloOrigen(getParentModule()->getIndex());
+    hello1->setDestination(5);
+    hello1->setHopCount(0);
+
+    send(hello1, "toLnk$o", 1);
 }
 
 void Net::finish() {
@@ -47,12 +68,19 @@ void Net::handleMessage(cMessage *msg) {
     Packet *pkt = (Packet *) msg;
 
     // If this node is the final destination, send to App
-    if (pkt->getDestination() == this->getParentModule()->getIndex()) {
-        // Record the hop count
-        hopCountVector.record(pkt->getHopCount());
-        hopCountStats.collect(pkt->getHopCount());
+    if (pkt->IsHello()) {
+        if (pkt->getDestination() == this->getParentModule()->getIndex()) {
+            // Record the hop count
+            hopCountVector.record(pkt->getHopCount());
+            hopCountStats.collect(pkt->getHopCount());
+            
+            Packet *echo = new Packet("Echo");
+            echo->setIsEcho(true);
+            echo->setIsHello(false);
+             
 
-        send(msg, "toApp$o");
+            send(msg, "toApp$o");
+        }
     }
     // If not, forward the packet to some else... to who?
     else {
