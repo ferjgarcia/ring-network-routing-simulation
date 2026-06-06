@@ -11,6 +11,7 @@ class Net: public cSimpleModule {
 private:
     cOutVector hopCountVector;  // para graficar evolución
     cStdDev hopCountStats;      // para promedio y count
+    int tablaRuteo[8];
 
 public:
     Net();
@@ -37,6 +38,10 @@ Net::~Net() {
 void Net::initialize() {
     hopCountVector.setName("Hop Count");
     hopCountStats.setName("Hop Count Stats");
+
+    //inicializamos la tabla de ruteo
+    for (int i = 0; i < 8; i++) tablaRuteo[i] = -1;
+
     Packet *hello0 = new Packet("Hello");
     
     hello0->setIsHello(true);
@@ -76,6 +81,7 @@ void Net::handleMessage(cMessage *msg) {
             echo->setIsHello(false);
             echo->setDestination(pkt->getHelloOrigen());
             echo->setHopCount(pkt->getHopCount());
+            echo->setHelloDestino(pkt->getDestination());
 
             // verificamos por cual interfaz vino
             int interfaz = pkt->arrivedOn("toLnk$i", 0) ? 0 : 1;
@@ -93,6 +99,8 @@ void Net::handleMessage(cMessage *msg) {
     }
     else if (pkt->getIsEcho()){   // Si el paquete es el echo
         if (pkt->getDestination() == this->getParentModule()->getIndex()){// Si somos el destino final del echo de vuelta
+            int interfaz_que_vino = pkt->arrivedOn("toLnk$i", 0) ? 0 : 1;
+            tablaRuteo[pkt->getHelloDestino()] = interfaz_que_vino;
             // Record the hop count
             hopCountVector.record(pkt->getHopCount());  // Guardo las estadísticas del hop count de echo
             hopCountStats.collect(pkt->getHopCount());
@@ -110,11 +118,22 @@ void Net::handleMessage(cMessage *msg) {
         // We send to link interface #0, which is the
         // one connected to the clockwise side of the ring
         // Is this the best choice? are there others?
-        
-        // Increment the hop count
-        pkt->setHopCount(pkt->getHopCount() + 1);
+        if (pkt->getDestination() == this->getParentModule()->getIndex()) {
+            // el destino, mando a App
+            send(pkt, "toApp$o");
+        }
+        else { // si no somos el destino
+            pkt->setHopCount(pkt->getHopCount()+1);
+            int interfaz = tablaRuteo[pkt->getDestination()];
+            if ( interfaz == -1){ //tabla vacia, tenemos el nodo original sin enviar a nadie
+                send(pkt, "toLnk$o", 0);
+            }
+            else { //usu la interfaz aprendida
+                send(pkt, "toLnk$o", interfaz);
+            }
 
-        send(msg, "toLnk$o", 0);
+        }
+        
     }
 }
 

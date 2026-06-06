@@ -5,5 +5,6 @@ packet Packet {
     //agrego esto, para el algoritmo
     bool IsHello = false;
     bool IsEcho = false;
-    int HelloOrigen;    // para saber quien mando el hello
+    int HelloOrigen = -1;    // para saber quien mando el hello
+    int HelloDestino = -1;   // para saber a donde enviar el hello
 }
