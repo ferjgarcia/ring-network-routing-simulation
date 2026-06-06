@@ -68,11 +68,12 @@ void Net::handleMessage(cMessage *msg) {
     Packet *pkt = (Packet *) msg;
 
     // If this node is the final destination, send to App
-    if (pkt->IsHello()) {
+    if (pkt->getIsHello()) {
         if (pkt->getDestination() == this->getParentModule()->getIndex()) {
             // Record the hop count
             hopCountVector.record(pkt->getHopCount());
             hopCountStats.collect(pkt->getHopCount());
+
             //creamos el paquete echo, e inicializamos
             Packet *echo = new Packet("Echo");
             echo->setIsEcho(true);
@@ -85,14 +86,14 @@ void Net::handleMessage(cMessage *msg) {
             send(echo, "toLnk$o", interfaz);
             delete pkt;
         }
-        else [
+        else {
             pkt->setHopCount(pkt->getHopCount()+1);
             int interfaz_que_vino = pkt->arrivedOn("toLnk$i", 0) ? 0 : 1;
             //si tenemos que el nodo 0 le llega por la interfaz 1 => va a mandar a la interfaz 0, es decir, flujo horario.
             // si tenemos que el nodo 0 le llega por la interfaz 0 => va a mandar por la interfaz 1, es decir, flujo antihorario.
             int interfaz_de_salida = 1 - interfaz_que_vino;
             send(pkt, "toLnk$o", interfaz_de_salida);
-        ]
+        }
     }
     // If not, forward the packet to some else... to who?
     else {
