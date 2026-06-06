@@ -45,7 +45,7 @@ void Net::initialize() {
     hello0->setHopCount(0);
 
     //hacemos un send para saber cual llega primero, fijandonos en la cantidad de saltos
-    send(hello0, "tolnk$o", 0);
+    send(hello0, "toLnk$o", 0);
 
     //ahora para la interfaz 1
     Packet *hello1 = new Packet("Hello");
@@ -70,10 +70,6 @@ void Net::handleMessage(cMessage *msg) {
     // If this node is the final destination, send to App
     if (pkt->getIsHello()) {
         if (pkt->getDestination() == this->getParentModule()->getIndex()) {
-            // Record the hop count
-            hopCountVector.record(pkt->getHopCount());
-            hopCountStats.collect(pkt->getHopCount());
-
             //creamos el paquete echo, e inicializamos
             Packet *echo = new Packet("Echo");
             echo->setIsEcho(true);
@@ -95,7 +91,21 @@ void Net::handleMessage(cMessage *msg) {
             send(pkt, "toLnk$o", interfaz_de_salida);
         }
     }
-    // If not, forward the packet to some else... to who?
+    else if (pkt->getIsEcho()){   // Si el paquete es el echo
+        if (pkt->getDestination() == this->getParentModule()->getIndex()){// Si somos el destino final del echo de vuelta
+            // Record the hop count
+            hopCountVector.record(pkt->getHopCount());  // Guardo las estadísticas del hop count de echo
+            hopCountStats.collect(pkt->getHopCount());
+            delete pkt;
+        }
+        else{   // SI no somos el final, lo seguimos enviando
+            // verificamos por cual interfaz vino
+            int interfaz_que_vino = pkt->arrivedOn("toLnk$i", 0) ? 0 : 1;
+            int interfaz_de_salida = 1 - interfaz_que_vino;
+            pkt->setHopCount(pkt->getHopCount() + 1);
+            send(pkt, "toLnk$o", interfaz_de_salida);
+        }
+    }
     else {
         // We send to link interface #0, which is the
         // one connected to the clockwise side of the ring
