@@ -1,0 +1,554 @@
+% ============================================================
+%  POSTER CIENTÍFICO — Laboratorio 4: Red
+%  Estrategias de Enrutamiento en OMNeT++
+%  FaMAF · Universidad Nacional de Córdoba · 2026
+%
+%  Compilar con:  pdflatex poster.tex   (dos pasadas)
+% ============================================================
+
+\documentclass[final]{beamer}
+
+\usepackage[
+  orientation=portrait,
+  size=a0,
+  scale=1.25
+]{beamerposter}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, calc}
+\usepackage{tcolorbox}
+\usepackage{amsmath,amssymb}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+
+\tcbuselibrary{skins, breakable}
+
+% ── Colores institucionales FaMAF / UNC ─────────────────────
+\definecolor{uncBlue}{HTML}{003366}
+\definecolor{uncMid}{HTML}{1A5276}
+\definecolor{uncLight}{HTML}{D6E4F0}
+\definecolor{uncGold}{HTML}{B8860B}
+\definecolor{grayText}{HTML}{3A3A3A}
+\definecolor{successGreen}{HTML}{1E8449}
+\definecolor{alertRed}{HTML}{C0392B}
+\definecolor{posterBg}{HTML}{EEF2F7}
+\definecolor{pureWhite}{HTML}{FFFFFF}
+\definecolor{blockBg}{HTML}{F7FAFD}
+
+% ── Tema Beamer ──────────────────────────────────────────────
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{headline}{}
+\setbeamercolor{background canvas}{bg=posterBg}
+\setbeamercolor{block title}{fg=pureWhite, bg=uncMid}
+\setbeamercolor{block body}{fg=grayText, bg=blockBg}
+\setbeamercolor{block title alerted}{fg=pureWhite, bg=alertRed}
+\setbeamercolor{block body alerted}{fg=grayText, bg=blockBg}
+\setbeamercolor{block title example}{fg=pureWhite, bg=successGreen}
+\setbeamercolor{block body example}{fg=grayText, bg=blockBg}
+\setbeamerfont{block title}{size=\large, series=\bfseries}
+\setbeamerfont{block body}{size=\small}
+
+% ── Listas compactas ─────────────────────────────────────────
+\setlist[itemize]{
+  leftmargin=1.1em, itemsep=0.1em, parsep=0pt, topsep=0.15em,
+  label={\color{uncGold}\textbullet}
+}
+
+% ── Separador dorado ─────────────────────────────────────────
+\newcommand{\ruledivider}{%
+  \vspace{1.5mm}\noindent\textcolor{uncGold}{\rule{\linewidth}{1.2pt}}\vspace{1.5mm}}
+
+% ── Caja de métrica grande ───────────────────────────────────
+\newcommand{\bigmetric}[3]{%
+  \begin{tcolorbox}[
+    colback=uncBlue, colframe=uncBlue, coltext=pureWhite,
+    left=0.15cm, right=0.15cm, top=0.15cm, bottom=0.15cm,
+    arc=5pt, halign=center, valign=center,
+    boxsep=2pt
+  ]
+  {\fontsize{36}{38}\selectfont\bfseries\color{uncGold}#1}\\[1pt]
+  {\normalsize\color{uncLight}#2}\\[1pt]
+  {\small\color{pureWhite}#3}
+  \end{tcolorbox}}
+
+% ── Caja de mejora ───────────────────────────────────────────
+\newcommand{\improvement}[2]{%
+  \begin{center}
+  \begin{tcolorbox}[
+    colback=successGreen!15, colframe=successGreen,
+    left=0.3cm, right=0.3cm, top=0.1cm, bottom=0.1cm,
+    arc=15pt, halign=center, boxsep=2pt
+  ]
+  {\color{successGreen}\bfseries\Large #1}~{\color{grayText}\small #2}
+  \end{tcolorbox}
+  \end{center}}
+
+% ────────────────────────────────────────────────────────────
+\begin{document}
+\begin{frame}[t]{}
+
+% ════════════════════════════════════════════════════════════
+%  ENCABEZADO
+% ════════════════════════════════════════════════════════════
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[uncBlue]   (current page.north west)
+    rectangle ([yshift=-17cm]current page.north east);
+  \fill[uncGold]   ([yshift=-17cm]current page.north west)
+    rectangle ([yshift=-17.5cm]current page.north east);
+  \fill[posterBg]  ([yshift=-17.5cm]current page.north west)
+    rectangle (current page.south east);
+\end{tikzpicture}
+
+\vspace{0.2cm}
+\begin{columns}[T, totalwidth=\paperwidth]
+
+  \begin{column}{0.13\paperwidth}
+    \centering\vspace{0.5cm}
+    \includegraphics[width=0.10\paperwidth]{figuras/logos/unc-escudo.jpg}
+  \end{column}
+
+  \begin{column}{0.74\paperwidth}
+    \centering\vspace{0.4cm}
+    {\fontsize{50}{54}\selectfont\bfseries\color{pureWhite}%
+      Estrategias de Enrutamiento en Redes en Anillo}\\[0.3cm]
+    {\fontsize{28}{32}\selectfont\color{uncLight}%
+      Laboratorio 4: Red --- Simulación en OMNeT++}\\[0.4cm]
+    \textcolor{uncGold}{\rule{0.6\linewidth}{1pt}}\\[0.3cm]
+    {\large\color{uncGold}%
+      Barraud, E.\,M.\quad Ríos, L.\,J.\quad
+      Castillo, A.\,N.\quad Garcia, F.\,J.}\\[0.2cm]
+    {\normalsize\color{uncLight}%
+      Grupo 02 --- Redes y Sistemas Distribuidos 2026 ---
+      FaMAF, Universidad Nacional de Córdoba}
+    \vspace{0.2cm}
+  \end{column}
+
+  \begin{column}{0.13\paperwidth}
+    \centering\vspace{0.5cm}
+    \includegraphics[width=0.09\paperwidth]{figuras/logos/logo-famaf.png}
+  \end{column}
+
+\end{columns}
+
+\vspace{0.9cm}
+
+% ════════════════════════════════════════════════════════════
+%  TRES COLUMNAS
+% ════════════════════════════════════════════════════════════
+\begin{columns}[T, totalwidth=\paperwidth]
+
+% ────────────────────────────────────────────────────────────
+%  COLUMNA 1
+% ────────────────────────────────────────────────────────────
+\begin{column}{0.295\paperwidth}
+\hspace{0.4cm}
+\begin{minipage}[t]{0.275\paperwidth}
+
+% ── Introducción ────────────────────────────────────────────
+\begin{block}{Introducción y Motivación}
+\vspace{0.2cm}
+\justifying\small
+En redes con múltiples interfaces, la capa de red debe \textbf{decidir por cuál interfaz reenviar} cada paquete. Esta decisión define la eficiencia global del sistema.
+
+\vspace{0.25cm}
+El \textit{kickstarter} de la cátedra usa una regla \textbf{estática}: siempre reenviar por \texttt{lnk[0]}. Consecuencias:
+
+\vspace{0.1cm}
+\begin{itemize}
+  \item \textbf{Desbalance severo} de carga
+  \item \textbf{Cuellos de botella} masivos en buffers
+  \item \textbf{50\% de canales} completamente ociosos
+  \item \textbf{Retardo creciente} sin cota
+\end{itemize}
+
+\vspace{0.25cm}
+\begin{tcolorbox}[colback=uncLight, colframe=uncMid, arc=4pt,
+  left=0.3cm, right=0.3cm, top=0.2cm, bottom=0.2cm, boxsep=2pt]
+{\small\color{uncBlue}\bfseries Pregunta central:} ¿Puede un algoritmo bidireccional basado en mensajes Hello/Echo superar cuantitativamente al baseline?
+\end{tcolorbox}
+\end{block}
+
+\vspace{0.4cm}
+
+% ── Modelo de Red ────────────────────────────────────────────
+\begin{block}{Modelo de Simulación}
+\vspace{0.2cm}
+
+\begin{center}
+\begin{tikzpicture}[
+  nd/.style={circle, draw=uncBlue, fill=uncLight,
+             line width=1.2pt, minimum size=0.95cm,
+             font=\bfseries\small},
+  dst/.style={circle, draw=uncGold, fill=uncGold!25,
+              line width=2pt, minimum size=0.95cm,
+              font=\bfseries\small}
+]
+  \def\R{3.0}
+  \foreach \i/\ang in {0/90,1/45,2/0,3/315,4/270,5/225,6/180,7/135}{
+    \ifnum\i=5
+      \node[dst] (n\i) at (\ang:\R) {\i};
+    \else
+      \node[nd]  (n\i) at (\ang:\R) {\i};
+    \fi
+  }
+  \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/0}{
+    \draw[uncMid, line width=1pt, <->] (n\i) -- (n\j);
+  }
+  % Flechas de flujo Caso 1
+  \draw[->, alertRed, line width=1.8pt, dashed]
+    (n0) to[bend left=15] node[above right, font=\tiny, alertRed]{C1} (n7);
+  \draw[->, successGreen, line width=1.8pt, dashed]
+    (n2) to[bend right=15] node[below right, font=\tiny, successGreen]{C1} (n3);
+  % Etiquetas src
+  \node[font=\tiny\bfseries, alertRed, above=0.05cm of n0] {src};
+  \node[font=\tiny\bfseries, alertRed, right=0.05cm of n2] {src};
+  \node[font=\tiny\bfseries, uncGold, below left=0.05cm and 0.0cm of n5] {dst};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.15cm}
+{\footnotesize\color{grayText}\centering\textit{Anillo 8 nodos full-duplex. Flechas: rutas propuestas en Caso 1.}}
+
+\vspace{0.3cm}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\small\textbf{Parámetro} & \small\textbf{Valor} \\
+\midrule
+\small Nodos         & \small 8 (node[0]--node[7]) \\
+\small Capacidad     & \small 1 Mbps \\
+\small Prop. delay   & \small 100 $\mu$s \\
+\small Pkt size      & \small 125\,000 B \\
+\small Sim. time     & \small 200 s \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{block}
+
+\vspace{0.4cm}
+
+% ── Métricas ─────────────────────────────────────────────────
+\begin{block}{Métricas Analizadas}
+\vspace{0.15cm}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\small\textbf{Métrica} & \small\textbf{Capa} & \small\textbf{Unid.} \\
+\midrule
+\small Demora E2E      & \small app   & \small s \\
+\small Saltos/paquete  & \small net   & \small adim. \\
+\small Ocup. buffer    & \small enlace & \small pkts \\
+\small Util. enlace    & \small enlace & \small \% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+\small\textbf{Escenarios:}
+\begin{itemize}
+  \item \textbf{Caso 1:} node[0], node[2] $\to$ node[5], iat=1s
+  \item \textbf{Caso 2:} todos $\to$ node[5], iat $\in \{1\ldots7\}$ s
+\end{itemize}
+\end{block}
+
+\vspace{0.4cm}
+
+% ── Algoritmo ────────────────────────────────────────────────
+\begin{block}{Algoritmo Propuesto: Hello/Echo}
+\vspace{0.2cm}
+
+\begin{center}
+\begin{tikzpicture}[
+  fase/.style={rectangle, rounded corners=4pt,
+               draw=uncMid, fill=uncLight,
+               text width=5.5cm, align=center,
+               font=\small, inner sep=5pt, line width=1pt},
+  ok/.style={rectangle, rounded corners=4pt,
+             draw=successGreen, fill=successGreen!15,
+             text width=5.5cm, align=center,
+             font=\small, inner sep=5pt, line width=1pt},
+  arr/.style={-{Latex[length=3mm]}, uncMid, line width=1.2pt}
+]
+  \node[fase] (A) at (0,0)
+    {\textbf{Inicialización}\\Envía \texttt{Hello} por ambas\\ interfaces (hopCount=0)};
+  \node[fase] (B) at (0,-2.8)
+    {\textbf{Propagación}\\Intermedios reenvían por\\ \texttt{1 - if\_arribo}};
+  \node[fase] (C) at (0,-5.6)
+    {\textbf{Respuesta}\\node[5] devuelve \texttt{Echo}\\ con hopCount acumulado};
+  \node[fase] (D) at (0,-8.4)
+    {\textbf{Convergencia}\\Emisor llena \texttt{tablaRuteo}\\ con distancias};
+  \node[ok]   (E) at (0,-11.2)
+    {\textbf{Enrutamiento}\\Elige if de menor costo;\\ si iguales, alterna};
+
+  \draw[arr] (A)--(B); \draw[arr] (B)--(C);
+  \draw[arr] (C)--(D); \draw[arr] (D)--(E);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.2cm}
+\begin{tcolorbox}[colback=successGreen!12, colframe=successGreen,
+  arc=4pt, left=0.25cm, right=0.25cm, top=0.1cm, bottom=0.1cm, boxsep=2pt]
+{\small\color{grayText}\textbf{Generalizable:} no asume $N$ fijo. Funciona con cualquier cantidad de interfaces activas.}
+\end{tcolorbox}
+
+\end{block}
+
+\end{minipage}
+\end{column}
+
+% ────────────────────────────────────────────────────────────
+%  COLUMNA 2  — Caso 1
+% ────────────────────────────────────────────────────────────
+\begin{column}{0.37\paperwidth}
+\begin{minipage}[t]{0.355\paperwidth}
+
+\begin{alertblock}{Caso 1 — Baseline: node[0] y node[2] $\to$ node[5]}
+\vspace{0.2cm}
+\small\justifying
+Ambos flujos forzados por \texttt{lnk[0]}. El tramo node[0]$\to$7$\to$6$\to$5 acumula \textbf{2 paq/s} sobre un canal de \textbf{1 paq/s}: cuello de botella garantizado.
+
+\vspace{0.3cm}
+\begin{columns}[T]
+\begin{column}{0.48\linewidth}
+\bigmetric{51.16}{segundos}{Demora E2E media}
+\end{column}
+\begin{column}{0.48\linewidth}
+\bigmetric{105.6}{segundos}{Demora E2E máxima}
+\end{column}
+\end{columns}
+
+\vspace{0.25cm}
+\begin{columns}[T]
+\begin{column}{0.48\linewidth}
+\bigmetric{190}{paquetes}{Buffer máximo (cuello bot.)}
+\end{column}
+\begin{column}{0.48\linewidth}
+\bigmetric{50\%}{de enlaces}{Completamente ociosos}
+\end{column}
+\end{columns}
+
+\vspace{0.35cm}
+\begin{columns}[T]
+\begin{column}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{../figuras/caso1_hop_count.pdf}
+  {\footnotesize\color{grayText}\textit{Fig.\,1 --- Distribución de saltos. 106 pkts (4 hops) de node[0]; 90 pkts (6 hops) de node[2].}}
+\end{column}
+\begin{column}{0.48\linewidth}
+  \includegraphics[width=\linewidth]{../figuras/caso1_buffer_todos.pdf}
+  {\footnotesize\color{grayText}\textit{Fig.\,2 --- Buffer por nodo. Cuello de botella crece sin cota; resto permanece en $\leq$1 pkt.}}
+\end{column}
+\end{columns}
+
+\vspace{0.3cm}
+\begin{center}
+  \includegraphics[width=0.88\linewidth]{../figuras/caso1_delay_node5.pdf}
+  {\footnotesize\color{grayText}\textit{Fig.\,3 --- Retardo E2E en node[5]. Crecimiento sostenido revela el régimen inestable.}}
+\end{center}
+\end{alertblock}
+
+\vspace{0.45cm}
+
+\begin{exampleblock}{Caso 1 --- Algoritmo Propuesto: flujos por rutas disjuntas}
+\vspace{0.2cm}
+\small\justifying
+El algoritmo detecta que node[2]$\to$3$\to$4$\to$5 son solo \textbf{3 saltos físicos} (vs.\ 5 del baseline). Bifurca flujos sobre tramos \emph{disjuntos}, eliminando el cuello de botella.
+
+\vspace{0.3cm}
+\begin{columns}[T]
+\begin{column}{0.48\linewidth}
+\bigmetric{0.42}{segundos}{Demora E2E media}
+\end{column}
+\begin{column}{0.48\linewidth}
+\bigmetric{${\sim}$120$\times$}{reducción}{vs.\ baseline}
+\end{column}
+\end{columns}
+
+\vspace{0.35cm}
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\small\textbf{Métrica} &
+\small\textbf{Baseline} &
+\small\textbf{Propuesto} &
+\small\textbf{Mejora} \\
+\midrule
+\small Demora media (s) & \small 51.16 &
+  \small\textcolor{successGreen}{\bfseries 0.42} &
+  \small$\downarrow$122$\times$ \\
+\small Demora máx. (s)  & \small 105.56 &
+  \small\textcolor{successGreen}{\bfseries 1.50} &
+  \small$\downarrow$70$\times$ \\
+\small Saltos prom.     & \small 4.92 &
+  \small\textcolor{successGreen}{\bfseries 4.00} &
+  \small Óptimo \\
+\small Buffer máx. (pkts) & \small 190 &
+  \small\textcolor{successGreen}{\bfseries $\leq$2} &
+  \small$\downarrow$95$\times$ \\
+\small Pérdidas         & \small 0 & \small 0 & \small --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.15cm}
+\improvement{$\downarrow$122$\times$ demora \quad $\checkmark$ Sin bucles de enrutamiento}{}
+
+\end{exampleblock}
+
+\end{minipage}
+\end{column}
+
+% ────────────────────────────────────────────────────────────
+%  COLUMNA 3 — Caso 2 · Escalabilidad · Conclusiones · Refs
+% ────────────────────────────────────────────────────────────
+\begin{column}{0.295\paperwidth}
+\begin{minipage}[t]{0.265\paperwidth}
+
+\begin{block}{Caso 2 --- Umbral de Estabilidad}
+\vspace{0.2cm}
+\small\justifying
+Todos los nodos generan hacia node[5]. Se busca el mínimo $T^*$ para que todos los buffers sean acotados.
+
+\vspace{0.2cm}
+\begin{tcolorbox}[colback=uncLight, colframe=uncMid, arc=4pt,
+  left=0.25cm, right=0.25cm, top=0.15cm, bottom=0.15cm, boxsep=2pt]
+\small
+\textbf{Baseline:} nodo con $k$ flujos es estable si $T \geq k$.
+Node[6] acumula 7 flujos:
+\[T^*_{\text{base}} = 7\text{ s}\]
+\textbf{Propuesto} (bidireccional):
+\[T^*_{\text{prop}} = \left\lceil\tfrac{N-1}{2}\right\rceil = 4\text{ s}\]
+\end{tcolorbox}
+
+\vspace{0.3cm}
+\includegraphics[width=\linewidth]{../figuras/caso2_delay_vs_iat.pdf}
+{\footnotesize\color{grayText}\textit{Fig.\,4 --- Demora media vs.\ $T$. Caída pronunciada entre $T=6$ y $T^*=7$ s marca estabilización (baseline).}}
+
+\vspace{0.3cm}
+\includegraphics[width=\linewidth]{../figuras/caso2_buffer_max_por_nodo.pdf}
+{\footnotesize\color{grayText}\textit{Fig.\,5 --- Buffer máx.\ por nodo vs.\ $T$. Cada nodo se estabiliza cuando $T\geq k$ (sus flujos acumulados).}}
+
+\vspace{0.3cm}
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\small\textbf{iat} & \small\textbf{Base demora} & \small\textbf{Estable} & \small\textbf{Prop.} \\
+\midrule
+\small 1 s & \small 64.5 s & \small No & \small No \\
+\small 4 s & \small 50.1 s & \small No & \small\textcolor{successGreen}{\bfseries Sí} \\
+\small 6 s & \small 13.7 s & \small No & \small\textcolor{successGreen}{\bfseries Sí} \\
+\small\textbf{7 s} & \small\textbf{7.4 s} & \small\textcolor{alertRed}{\bfseries Sí} & \small\textcolor{successGreen}{\bfseries Sí} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.15cm}
+\improvement{$\downarrow$54$\times$ demora en $T=4$ s \quad Capacidad $\times$2}{}
+\end{block}
+
+\vspace{0.4cm}
+
+\begin{block}{Escalabilidad a $N$ Nodos}
+\vspace{0.2cm}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  % Ejes
+  \draw[->, thick] (0,0) -- (7.8,0)
+    node[right]{\small $N$};
+  \draw[->, thick] (0,0) -- (0,6.5)
+    node[above]{\small $T^*$};
+  % Baseline: T* = N-1
+  \draw[alertRed, line width=2pt] (1,0) -- (7,6);
+  \node[alertRed, font=\small, right] at (7,6)
+    {Base: $N-1$};
+  % Propuesto: T* = ceil((N-1)/2)
+  \draw[successGreen, line width=2pt] (1,0) -- (7,3);
+  \node[successGreen, font=\small, right] at (7,3)
+    {Prop.: $\lceil\frac{N-1}{2}\rceil$};
+  % Área de mejora
+  \fill[successGreen!20, opacity=0.6]
+    (1,0) -- (7,6) -- (7,3) -- cycle;
+  % Ticks
+  \foreach \x in {2,4,6}{
+    \draw (\x,0.08)--(\x,-0.08);
+    \node[below, font=\small] at (\x,-0.1) {\x};
+  }
+  \foreach \y in {2,4,6}{
+    \draw (0.08,\y)--(-0.08,\y);
+    \node[left, font=\small] at (-0.1,\y) {\y};
+  }
+  % Punto N=8
+  \fill[alertRed]    (6.5,5.5) circle (3.5pt);
+  \fill[successGreen](6.5,2.75) circle (3.5pt);
+  \node[font=\tiny, above left, alertRed] at (6.5,5.5) {$N=8$};
+  \node[font=\tiny, below right, successGreen] at (6.5,2.75) {$N=8$};
+\end{tikzpicture}
+\end{center}
+{\footnotesize\color{grayText}\centering\textit{Propuesto mantiene $\approx$50\% menos carga, sin hardware adicional.}}
+\end{block}
+
+\vspace{0.4cm}
+
+\begin{exampleblock}{Conclusiones}
+\vspace{0.2cm}
+\begin{itemize}\small
+  \item Baseline \textbf{subutiliza} 50\% de canales físicos; genera inestabilidad estructural.
+  \item Hello/Echo \textbf{descubre topología distribuida} sin APIs del simulador ni $N$ fijo.
+  \item \textbf{Caso 1:} demora reducida $122\times$ (51.16 s $\to$ 0.42 s). Sin bucles.
+  \item \textbf{Caso 2:} $T^*$ baja de 7 s a 4 s; \textbf{duplica} la capacidad efectiva.
+  \item Escalabilidad: carga de $N-1$ a $\lceil(N-1)/2\rceil$, independiente de $N$.
+\end{itemize}
+\ruledivider
+\small\textbf{\color{uncMid}Trabajo Futuro:}
+\begin{itemize}\small
+  \item Periodicizar Hello para \textbf{tolerancia a fallos} en tiempo de ejecución.
+  \item Generalizar a topologías arbitrarias ($N$ interfaces) con tabla por destino.
+\end{itemize}
+\end{exampleblock}
+
+\vspace{0.4cm}
+
+\begin{block}{Referencias}
+\vspace{0.1cm}
+{\footnotesize
+\begin{enumerate}[leftmargin=1.5em, label={[\arabic*]}, itemsep=2pt]
+  \item A. Varga \& R. Hornig. \textit{OMNeT++}. Simutools, 2008.
+  \item Cátedra RSD. \textit{Lab 4: kickstarter OMNeT++}. FaMAF/UNC, 2026.
+  \item A. S. Tanenbaum \& D. J. Wetherall. \textit{Computer Networks}, 5a ed. Prentice Hall, 2011.
+\end{enumerate}
+}
+\end{block}
+
+\end{minipage}
+\end{column}
+
+\end{columns}
+
+% ── Pie de página ────────────────────────────────────────────
+\vspace{0.6cm}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[uncMid] (current page.south west)
+    rectangle ([yshift=2.2cm]current page.south east);
+  \node[anchor=west, text=pureWhite, font=\normalsize] at
+    ([xshift=1.5cm, yshift=1.1cm]current page.south west)
+    {Redes y Sistemas Distribuidos 2026 --- FaMAF, UNC};
+  \node[anchor=east, text=uncLight, font=\normalsize] at
+    ([xshift=-1.5cm, yshift=1.1cm]current page.south east)
+    {Grupo 02};
+\end{tikzpicture}
+
+\end{frame}
+\end{document}
