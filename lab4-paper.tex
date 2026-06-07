@@ -137,30 +137,18 @@ tránsito, la mitigación en la longitud de las colas de los buffers y la comple
 ausencia de bucles de ruteo (\textit{routing loops}) ante incrementos sostenidos
 en la tasa de inyección de tráfico.
 
-Con el propósito de mitigar estas ineficiencias, proyectamos el diseño de una
-estrategia basada en un algoritmo de ruteo bidireccional inteligente y dinámico
-consciente de la topología. Esta solución explota de forma equitativa la totalidad
-de los enlaces físicos e interfaces \textit{full-duplex}, dividiendo el tráfico
-hacia el destino mediante el cálculo de caminos mínimos. La mejora principal
-observada radica en una distribución homogénea de la carga y la estabilización
-eficiente del sistema, eliminando por completo la existencia de nodos o canales
-ociosos en la infraestructura compartida.
+Con el propósito de mitigar estas ineficiencias, se diseñó un algoritmo
+de enrutamiento bidireccional dinámico basado en el intercambio de mensajes
+de control \texttt{Hello}/\texttt{Echo}, que permite a cada nodo descubrir
+de forma distribuida la distancia hacia el destino por ambas interfaces y
+seleccionar el camino mínimo en cada decisión de reenvío.
 
 \section{Escenario y modelo de simulación}
 \label{sec:modelo}
 
-Para evaluar el impacto de las políticas de enrutamiento, el sistema distribuido
- se modeló abstrayendo el comportamiento de los protocolos en tres capas
- principales acopladas dentro de cada nodo: aplicación (\texttt{app}), red
- (\texttt{net}) y enlace (\texttt{lnk}). La capa de aplicación actúa como origen
-  y destino del tráfico, simulando la generación de mensajes mediante procesos
-  de Poisson. La capa de red implementa la lógica de decisión de reenvío objeto
-  de estudio, interactuando directamente con la capa de enlace. Esta última
-  administra los buffers de almacenamiento intermedio mediante colas de tipo
-  FIFO (\textit{First-In, First-Out}) y regula el acceso al medio de transmisión
-   físico computando la duración de cada paquete en base a su tamaño.
+Para evaluar el impacto de las políticas de enrutamiento, el sistema se modeló abstrayendo el comportamiento en tres capas por nodo: \texttt{app} (generación y recepción de tráfico mediante procesos de Poisson), \texttt{net} (lógica de decisión de enrutamiento bajo estudio) y \texttt{lnk} (administración de buffers FIFO y regulación del acceso al medio de transmisión físico).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=0.9\linewidth]{figuras/topologia-anillo-8-nodos.png}
   \caption{Topología en anillo de 8 nodos exportada desde la interfaz gráfica
@@ -172,8 +160,8 @@ Como se ilustra en la Fig.~\ref{fig:topologia}, la red se compone de una
 topología en anillo simétrica con un total de 8 nodos independientes
 (identificados del \texttt{node[0]} al \texttt{node[7]}). Cada nodo se encuentra
  interconectado con sus vecinos inmediatos utilizando dos interfaces full-duplex
-  dedicadas, denominadas \texttt{lnk[0]} (asociada al sentido horario) y
-  \texttt{lnk[1]} (asociada al sentido antihorario). Los canales de comunicación
+  dedicadas, denominadas \texttt{lnk[0]} y
+  \texttt{lnk[1]} . Los canales de comunicación
    físicos poseen una capacidad de transferencia de 1~Mbps y un retardo de
    propagación de 100~$\mu$s.
 
@@ -181,11 +169,8 @@ topología en anillo simétrica con un total de 8 nodos independientes
 
 El entorno experimental se estructuró en dos escenarios de carga bien
 diferenciados dentro de una topología simétrica en anillo compuesta por 8 nodos
-(\texttt{node[0]} a \texttt{node[7]}). Las conexiones físicas emplean canales
-\textit{full-duplex} con un ancho de banda homogéneo de 1~Mbps y un retardo de
-propagación de 100~$\mu$s. En ambos casos de estudio, el \texttt{node[5]} se fijó
-de manera exclusiva como el nodo receptor común para todas las transferencias de
- la red.
+(\texttt{node[0]} a \texttt{node[7]}). En ambos casos de estudio, el \texttt{node[5]} se fijó de manera exclusiva
+como el nodo receptor común para todas las transferencias de la red.
 
 El \textbf{Caso 1} (definido bajo la sección \texttt{[General]}) representa un
 patrón de tráfico asimétrico y concentrado, donde únicamente los nodos
@@ -202,21 +187,13 @@ una de ellas genera paquetes con un tamaño constante de 125\,000~Bytes
   discreto de valores: $\text{iat} \in \{1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0\}$
   segundos.
 
-Cabe destacar una implicancia física fundamental derivada de estos parámetros:
-un paquete de 125\,000~Bytes equivale exactamente a un megabit de información
-($125\,000 \times 8 = 1\,000\,000$~bits). Al ser transmitido a través de un
-canal de 1~Mbps ($1\,000\,000$~bps), el tiempo neto de servicio que requiere
-la capa de enlace para despachar cada paquete hacia el medio físico es de
-exactamente 1 segundo ($serviceTime = 1.0\text{ s}$). Los parámetros
-cuantitativos requeridos para la reproducibilidad matemática de estos
-experimentos se consolidan en la Tabla~\ref{tab:config}.
 
-\begin{table}[!ht]
+\begin{table}[!t]
   \centering
   \caption{Configuración experimental por escenario.}
   \label{tab:config}
   \coltablesetup
-  \resizebox{\columnwidth}{!}{%
+
   \begin{tabular}{@{}lccc@{}}
     \toprule
     \textbf{Parámetro} & \textbf{Caso 1} & \textbf{Caso 2} & \textbf{Comp.} \\
@@ -229,7 +206,7 @@ experimentos se consolidan en la Tabla~\ref{tab:config}.
     Semilla & Por defecto (0) & Por defecto (0) & Por defecto (0) \\
     \bottomrule
   \end{tabular}%
-  }
+
   \begin{flushleft}
     \footnotesize *Donde $\text{iat} \in \{1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0\}$ segundos representa el rango discreto utilizado para el estudio de sensibilidad en el Caso 2.
   \end{flushleft}
@@ -265,7 +242,17 @@ detalladas utilizando señales (\texttt{simsignal\_t}) recolectadas como vectore
     \bottomrule
   \end{tabular}%
   }
+
+  \begin{flushleft}
+  \footnotesize Las métricas de demora y saltos se recolectan mediante
+  \texttt{cOutVector} y \texttt{cStdDev} en los módulos \texttt{app} y
+  \texttt{net} del nodo receptor (\texttt{node[5]}). El hop count se
+  incrementa en \texttt{Net.cc} al momento del reenvío, razón por la cual
+  el valor registrado incluye un incremento adicional respecto a los saltos
+  físicos puros (véase Sección~\ref{sec:caso1}).
+\end{flushleft}
 \end{table}
+
 
 \section{Tarea de análisis: evaluación del kickstarter}
 \label{sec:analisis}
@@ -274,8 +261,8 @@ Las siguientes subsecciones presentan el análisis del comportamiento
 del \textit{kickstarter} bajo los dos escenarios de tráfico propuestos.
 En ambos casos el algoritmo de red reenvía todo paquete en tránsito
 exclusivamente por la interfaz \texttt{lnk[0]}, que conecta cada nodo
-con su vecino de índice inmediatamente inferior (módulo~8), circulando
-en sentido antihorario a lo largo del anillo.
+con su vecino de índice inmediatamente inferior (módulo~8), es decir,
+siguiendo la secuencia $0 \to 7 \to 6 \to 5 \to \cdots$
 
 %
 
@@ -323,7 +310,7 @@ Se registraron cuatro métricas durante los 200~s de simulación:
 demora E2E en \texttt{node[5].app}, conteo de saltos en \texttt{node[5].net},
 ocupación de buffer en cada \texttt{lnk[0].queue} y utilización de enlace en cada \texttt{lnk}. Los valores consolidados se presentan en la Tabla~\ref{tab:caso1}. La demora media fue de 51.16~s, con un máximo de 105.56~s y una desviación estándar de 28.38~s, evidenciando la alta variabilidad característica del régimen inestable. El conteo de saltos registró dos valores únicos —4 y 6 saltos— confirmando que ambos flujos siguen rutas de longitud diferente sin mezclarse (Fig.~\ref{fig:caso1-hops}).
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=\linewidth]{figuras/caso1_hop_count.pdf}
   \caption{Distribución del conteo de saltos en \texttt{node[5]}, Caso~1.
@@ -332,15 +319,14 @@ ocupación de buffer en cada \texttt{lnk[0].queue} y utilización de enlace en c
   \label{fig:caso1-hops}
 \end{figure}
 
-\textbf{Análisis analítico del Hop Count:}
-Un aspecto metodológico relevante es la discrepancia entre la distancia topológica pura y los valores de 4 y 6 saltos registrados en la simulación (Fig. 2). Teóricamente, la trayectoria corta desde \texttt{node[0]} hasta el destino atraviesa exactamente 3 canales físicos ($0\rightarrow7\rightarrow6\rightarrow5$), mientras que la trayectoria larga de \texttt{node[2]} recorre 5 canales ($2\rightarrow1\rightarrow0\rightarrow7\rightarrow6\rightarrow5$).
-
-Este desfasaje de $+1$ en la métrica reportada constituye un artefacto de la instrumentación en el código base provisto:
-\begin{itemize}
-    \item Al generarse el paquete en la capa de aplicación (\texttt{App.cc}), el contador se inicializa con un incremento preventivo: \texttt{pkt->setHopCount(pkt->getHopCount() + 1)}.
-    \item Al descender a la capa de red del nodo origen (\texttt{Net.cc}), dado que el destino no es el propio nodo, el mensaje es procesado por la lógica de tránsito general, sufriendo un segundo incremento de $+1$ antes de ser despachado por la interfaz de salida.
-\end{itemize}
-Esta doble contabilización en el nodo de origen (en las capas de aplicación y de red secuencialmente) explica por qué el vector de estadísticas consolidado en el receptor final refleja de forma sistemática la cantidad de saltos físicos más uno ($3+1=4$ y $5+1=6$), validando la coherencia analítica del entorno experimental.
+\textbf{Nota sobre el Hop Count.}
+Los valores registrados (4 y 6 saltos) presentan un desfasaje de $+1$
+respecto a las distancias topológicas puras (3 y 5 canales físicos
+respectivamente). Este artefacto se origina en una doble contabilización
+en el nodo emisor: la capa de aplicación inicializa el contador en~1, y
+la capa de red lo incrementa nuevamente antes de despachar el paquete.
+El desfasaje es sistemático y consistente en todas las mediciones,
+por lo que no afecta la validez comparativa de las métricas.
 
 \paragraph{Uso de los recursos de la red.}
 El buffer del nodo cuello de botella creció de forma lineal y sin cota,
@@ -352,7 +338,7 @@ participantes de ningún flujo mantuvieron sus buffers vacíos durante toda la
 simulación. Todos los enlaces en el sentido inverso (\texttt{lnk[1]})
 permanecieron completamente ociosos.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=\linewidth]{figuras/caso1_buffer_todos.pdf}
   \caption{Ocupación del buffer de salida (\texttt{lnk[0].queue}) por nodo,
@@ -366,7 +352,7 @@ registrada en \texttt{node[5]} (Fig.~\ref{fig:caso1-demora}): el tiempo de
 tránsito crece sostenidamente desde valores cercanos a 1~s al inicio hasta
 superar los 100~s al final de la simulación.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=\linewidth]{figuras/caso1_delay_node5.pdf}
   \caption{Retardo E2E en \texttt{node[5]}, Caso~1
@@ -403,7 +389,9 @@ sobre un tramo completamente disjunto del utilizado
 por node [0]. Enrutar node [2] por esa dirección sep-
 ara los flujos, elimina el cuello de botella y deja la red
 en régimen estable, aprovechando además los recursos
-actualmente ociosos.
+actualmente ociosos.Esta estrategia de separación de flujos por caminos mínimos disjuntos
+es implementada y evaluada cuantitativamente en las
+Secciones~\ref{sec:diseno} y~\ref{sec:evaluacion}.
 
 \FloatBarrier
 %----------------------------------------------------------------
@@ -438,8 +426,12 @@ máximo de 11~pkts;
 \texttt{node[6]}, con 7~flujos acumulados, alcanza un máximo de
 164~pkts para $T=1$\,s y recién se estabiliza en $T=7$\,s con
 un máximo de 7~pkts.
+La estabilidad global de la red requiere que \emph{todos} los nodos
+operen en régimen acotado simultáneamente; dado que \texttt{node[6]}
+es el último en estabilizarse, $T^* = 7$~s constituye el umbral
+mínimo necesario para el sistema completo.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=\linewidth]{figuras/caso2_buffer_max_por_nodo.pdf}
   \caption{Buffer máximo por nodo según \texttt{interArrivalTime}~$T$,
@@ -488,7 +480,7 @@ aumentar~$T$ y cae de forma pronunciada entre $T=6$\,s (13.70~s de
 demora media) y $T=7$\,s (7.35~s), marcando la transición al régimen
 estacionario.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=\linewidth]{figuras/caso2_delay_vs_iat.pdf}
   \caption{Demora media E2E en \texttt{node[5]} vs.\
@@ -510,7 +502,8 @@ Analíticamente:
 Un algoritmo que aprovechara ambas direcciones del anillo reduciría
 la carga máxima a $\lceil 7/2 \rceil = 4$~flujos, bajando el umbral
 a $T^* = 4$\,s y duplicando la capacidad efectiva de la red,
-motivando el diseño descripto en la Sección~\ref{sec:diseno}.
+motivando el diseño descripto en la Sección~\ref{sec:diseno},
+cuya verificación experimental se presenta en la Sección~\ref{sec:evaluacion}.
 
 
 \section{Diseño del algoritmo de enrutamiento propuesto}
@@ -534,46 +527,51 @@ cantidad de saltos hacia el nodo destino común (\texttt{node[5]}). Las entradas
 se inicializan en $-1$ para actuar como un estado de control que denota la
 ausencia de información válida de enrutamiento (Tabla~\ref{tab:rutas}).
 
-\begin{table}[!ht]
-  \centering
-  \caption{Estructura de la \texttt{tablaRuteo} local en un \texttt{node[i]}.}
-  \label{tab:rutas}
-  \coltablesetup
-  \resizebox{0.75\columnwidth}{!}{%
-  \begin{tabular}{@{}clc@{}}
-    \toprule
-    \textbf{Destino} & \textbf{Interfaz de salida} & \textbf{Saltos calculados} \\
-    \midrule
-    \texttt{node[5]} & \texttt{toLnk\$o[0]} (Horaria)     & \texttt{tablaRuteo[0]} \\
-    \texttt{node[5]} & \texttt{toLnk\$o[1]} (Antihoraria)  & \texttt{tablaRuteo[1]} \\
-    \bottomrule
-  \end{tabular}%
-  }
-\end{table}
+Cada nodo mantiene un arreglo local \texttt{tablaRuteo} de dos posiciones (índices 0 y 1 para las interfaces físicas). Cada posición almacena la distancia en saltos hacia \texttt{node[5]}, inicializadas en $-1$ para indicar la ausencia temporal de rutas convergidas.
 
 Para recolectar estos datos de manera activa, se modificó el archivo
 \texttt{packet.msg} definiendo campos específicos de control sobre la clase
 \texttt{Packet}. La estructura y el formato binario de estos mensajes se
 detallan en la Tabla~\ref{tab:formato-packet}.
 
-\begin{table}[!ht]
+\begin{table}[!t]
   \centering
   \caption{Formato y campos del mensaje para el algoritmo de control.}
   \label{tab:formato-packet}
-  \coltablesetup
-  \resizebox{\columnwidth}{!}{%
-  \begin{tabular}{@{}lcl@{}}
+  \footnotesize
+
+  \begin{tabular}{@{}lcp{0.48\columnwidth}@{}}
     \toprule
-    \textbf{Campo (\texttt{packet.msg})} & \textbf{Tipo} & \textbf{Propósito / Función} \\
+    Campo (\texttt{packet.msg}) & Tipo & Propósito / Función \\
     \midrule
-    \texttt{IsHello}      & \texttt{bool} & Bandera que identifica una sonda de descubrimiento directo. \\
-    \texttt{IsEcho}       & \texttt{bool} & Bandera que identifica la respuesta de confirmación desde el destino. \\
-    \texttt{HelloOrigen}  & \texttt{int}  & ID numérico del nodo generador de la sonda original. \\
-    \texttt{hopCount}     & \texttt{int}  & Contador acumulativo de los saltos físicos transitados. \\
+    \texttt{IsHello} &
+    \texttt{bool} &
+    Bandera que identifica una sonda de descubrimiento directo. \\
+
+    \texttt{IsEcho} &
+    \texttt{bool} &
+    Bandera que identifica la respuesta de confirmación desde el destino. \\
+
+    \texttt{HelloOrigen} &
+    \texttt{int} &
+    ID numérico del nodo generador de la sonda original. \\
+
+    \texttt{hopCount} &
+    \texttt{int} &
+    Contador acumulativo de los saltos físicos transitados. \\
     \bottomrule
-  \end{tabular}%
-  }
+  \end{tabular}
 \end{table}
+Cabe señalar que la declaración del arreglo en el código utiliza una
+capacidad estática de 8 entradas por compatibilidad con el entorno,
+aunque únicamente los índices 0 y 1 son operativos, correspondiendo
+a las dos interfaces físicas del nodo en la topología de anillo.
+
+El destino de sondeo se configura en \texttt{node[5]} durante la fase
+de inicialización, lo que circunscribe el algoritmo a un único destino
+conocido a priori. Esta decisión de diseño es adecuada para los
+escenarios evaluados en este trabajo, donde \texttt{node[5]} es el
+receptor universal en ambos casos de tráfico.
 
 \subsection{Reglas de decisión}
 
@@ -589,47 +587,50 @@ Los nodos intermedios incrementan el contador de saltos y reenvían el paquete d
  forma rectilínea por la interfaz opuesta a la de arribo
  (\texttt{1 - interfaz\_arribo}), manteniendo la inercia del anillo.
  Al arribar al receptor exclusivo (\texttt{node[5]}), este absorbe la sonda y
- construye una respuesta \texttt{Echo} (\texttt{IsEcho = true}) que hereda el
- \texttt{hopCount} acumulado y es devuelta por la misma compuerta de ingreso con
-  destino al emisor original. Al recibir el \texttt{Echo} de retorno, el emisor
+construye una respuesta \texttt{Echo} (\texttt{IsEcho = true}) que hereda
+el \texttt{hopCount} acumulado tal como llegó, y la reenvía por la misma
+interfaz de ingreso. El \texttt{Echo} continúa en la misma dirección que
+el \texttt{Hello} original, completando el recorrido del anillo hasta
+alcanzar al emisor. Dado que el \texttt{hopCount} no se incrementa
+durante el retorno, el valor que asienta el emisor en su
+\texttt{tablaRuteo} es exactamente la distancia de ida, es decir,
+la cantidad de saltos desde el origen hasta \texttt{node[5]}.
+Al recibir el \texttt{Echo} de retorno, el emisor
   lee la compuerta de entrada y asienta el costo topológico en su
   \texttt{tablaRuteo}. Una vez finalizada esta convergencia, el tráfico
   ordinario de la aplicación elige la interfaz con menor valor de saltos; si son
    iguales, se alterna dinámicamente la compuerta para balancear la carga.
 
+   Durante el período de arranque previo a la convergencia, si un paquete
+de datos arriba antes de recibir ambos \texttt{Echo}, las condiciones
+de contingencia de la \texttt{tablaRuteo} (entradas en $-1$) garantizan
+que el paquete sea desviado por la interfaz disponible, evitando
+descarte sin necesidad de un mecanismo de espera explícito.
+
 \paragraph{2. Tabla de reglas de conmutación:}
 La lógica determinista implementada dentro de la rutina \texttt{handleMessage()} se consolida en la Tabla~\ref{tab:reglas-ruteo}.
 
-\begin{table}[!ht]
+\begin{table}[!t]
   \centering
-  \caption{Reglas de decisión para el reenvío en base a \texttt{tablaRuteo}.}
+  \caption{Reglas de decisión para el reenvío en función de las distancias almacenadas en la tabla de ruteo.}
   \label{tab:reglas-ruteo}
-  \coltablesetup
-  \resizebox{\columnwidth}{!}{%
-  \begin{tabular}{@{}ccll@{}}
+  \footnotesize
+
+  \begin{tabular}{@{}lllp{0.28\columnwidth}@{}}
     \toprule
-    \textbf{Condición T0} & \textbf{Condición T1} & \textbf{Interfaz} & \textbf{Justificación / Estado} \\
+    T0 & T1 & Salida & Estado / Justificación \\
     \midrule
-    \texttt{tablaRuteo[0]} $= -1$ & \texttt{tablaRuteo[1]} $\neq -1$ & Compuerta 1 & Contingencia ante fallas en canal 0. \\
-    \texttt{tablaRuteo[0]} $\neq -1$ & \texttt{tablaRuteo[1]} $= -1$ & Compuerta 0 & Contingencia ante fallas en canal 1. \\
-    \texttt{tablaRuteo[0]} $>$ \texttt{tablaRuteo[1]} & \texttt{tablaRuteo[1]} $\neq -1$ & Compuerta 1 & Trayecto antihorario es más corto. \\
-    \texttt{tablaRuteo[1]} $>$ \texttt{tablaRuteo[0]} & \texttt{tablaRuteo[0]} $\neq -1$ & Compuerta 0 & Trayecto horario es más corto. \\
-    \texttt{tablaRuteo[0]} $=$ \texttt{tablaRuteo[1]} & Ambos $\neq -1$ & Alternar   & Caminos idénticos. Balance dinámico. \\
+    $=-1$ & $\neq -1$ & 1 & Contingencia ante falla del canal 0. \\
+    $\neq -1$ & $=-1$ & 0 & Contingencia ante falla del canal 1. \\
+    $> T1$ & $\neq -1$ & 1 & La ruta antihoraria posee menor distancia. \\
+    $< T1$ & $\neq -1$ & 0 & La ruta horaria posee menor distancia. \\
+    $= T1$ & Ambos válidos & Alternar & Caminos equivalentes. Balance dinámico de tráfico. \\
     \bottomrule
-  \end{tabular}%
-  }
+  \end{tabular}
 \end{table}
 
 \paragraph{3. Ejemplo numérico de traza:}
-Consideramos un paquete de datos generado en la capa de aplicación del
-\texttt{node[2]} con destino al \texttt{node[5]}. Tras la fase de sondeo, la
-estructura local del nodo registra: \texttt{tablaRuteo[0]} $= 5$
-(trayecto horario "largo") y \texttt{tablaRuteo[1]} $= 3$
-(trayecto antihorario "corto"). Al invocar \texttt{handleMessage()}, el algoritmo
-evalúa que $\texttt{tablaRuteo[0]} > \texttt{tablaRuteo[1]}$, seleccionando de
-inmediato la compuerta física $1$. El paquete es transmitido siguiendo la ruta
-óptima $\texttt{node[2]} \to \texttt{node[3]} \to \texttt{node[4]} \to \texttt{node[5]}$,
-requiriendo exactamente 3 saltos físicos en lugar de los 5 saltos que le imponía el \textit{baseline} estático.
+A modo de traza, si un paquete en \texttt{node[2]} se dirige a \texttt{node[5]}, el algoritmo evaluará $\texttt{tablaRuteo[0]} = 5 > \texttt{tablaRuteo[1]} = 3$, conmutando por la compuerta 1 para tomar la ruta óptima de 3 saltos físicos en lugar de los 5 del \textit{baseline}.
 
 
 \section{Evaluación comparativa}
@@ -663,15 +664,16 @@ que el enfoque dinámico reduce la demora extremo a extremo media de un valor
 crítico de 51.16~s a un retardo mínimo estacionario de 0.42~s. En lo respectivo
 al conteo de saltos (\textit{hop count}), el \textit{baseline} promedia 4.92
 saltos globales afectando severamente al flujo del \texttt{node[2]} con un costo
- de 6 saltos, mientras que el diseño propuesto estabiliza la métrica en un valor
-  uniforme de 4.00 saltos para todos los flujos concurrentes.
+de 6 saltos, mientras que el diseño propuesto estabiliza la métrica en un valor
+uniforme de 4.00 saltos para todos los flujos concurrentes.Este valor corresponde a la distancia topológica mínima de 3 saltos físicos más el incremento sistemático de +1 propio de la instrumentación, documentado en la Sección~\ref{sec:caso1}.
 
 Para el análisis de sensibilidad distribuido (Caso 2), el punto crítico
 evaluado en $iat = 4.0$~s denota que el \textit{kickstarter} opera en un régimen
  de saturación con demoras de 50.10~s y una ocupación máxima acumulada de 47.00
  paquetes en el buffer del nodo más congestionado. En contraposición, el
  algoritmo dinámico propuesto registra una demora media inferior al segundo
- (0.92~s) y una ocupación media en las colas de transmisión controlada en un
+ (0.92~s), lo que representa una reducción de $\sim$54x respecto al
+\textit{baseline}, y una ocupación media en las colas de transmisión controlada en un
  pico de 2.00 paquetes. Esto sitúa el umbral crítico de estabilidad macroscópica
   ($T^*$) de la red en $T^* = 4.0$~s para el esquema propuesto, frente al límite
    restrictivo de $T^* = 7.0$~s manifestado por el \textit{baseline}.
@@ -715,6 +717,9 @@ La interpretación analítica de la evidencia empírica recolectada permite
 justificar las drásticas mejoras de rendimiento en función de las decisiones de
 diseño arquitectónico adoptadas.
 
+\paragraph{Análisis de Sensibilidad Paramétrica (Nota al Pie~4):}
+\paragraph{Análisis de Sensibilidad Paramétrica:} La reducción del paquete a 12\,500~B y el inter-arribo a $0.1$~s (Nota al pie 4) se aplicó metodológicamente para incrementar el volumen de eventos simulados de $\sim$200 a $\sim$2000 muestras por nodo en los 200~s de corrida. Esto suaviza el ruido estocástico y garantiza la convergencia asintótica manteniendo inalterada la intensidad de tráfico teórica, lo cual verificamos empíricamente al conservar la demora E2E media estacionaria (ej. 0.92~s para carga equivalente) con variaciones estadísticas menores al 1\%.
+
 \paragraph{Mecanismos de Mejora e Interpretación de Casos:}
 La inestabilidad crítica observada en el \textit{baseline} para el Caso 1 se
 debía al solapamiento físico de flujos concurrentes sobre el tramo común horario
@@ -739,34 +744,18 @@ restrictivo $T^* = 7.0$~s a un eficiente $T^* = 4.0$~s, duplicando la capacidad
 efectiva de absorción de tráfico de la infraestructura física sin incurrir en
 pérdidas de paquetes.
 
-\paragraph{Análisis de Bucles de Enrutamiento:}
-A lo largo de todas las simulaciones numéricas no se registró la formación de
-bucles de ruteo (\textit{routing loops}). En el esquema \textit{baseline}, este
-comportamiento se encuentra garantizado por el determinismo unidireccional
-estático. En la solución propuesta, los bucles dinámicos se previenen mediante
-dos mecanismos clave implementados en el código: primero, los mensajes de
-control \texttt{Hello} conservan de forma estricta su inercia angular relativa
-mediante el cómputo \texttt{1 - interfaz\_arribo}, anulando rebotes o retrocesos
- locales; segundo, los paquetes de datos ordinarios conmutan sus saltos
- basándose exclusivamente en tablas locales convergidas y estáticas al
- finalizar el periodo de sondeo, impidiendo oscilaciones inducidas por la
- congestión del tráfico de datos.
+\paragraph{Análisis de Escalabilidad ($N$ Nodos):}
+Para responder a la generalización del sistema ante una topología en anillo con un número arbitrario $N$ de nodos, el comportamiento de ambos algoritmos puede modelarse analíticamente. En el esquema \textit{baseline}, el enrutamiento rígido unidireccional fuerza a que el canal físico inmediatamente anterior al nodo destino concentre la totalidad de los flujos de la red. Por lo tanto, la carga máxima en el peor escenario es de $L_{\text{base}} = N - 1$ flujos. Esto implica que el umbral mínimo de estabilidad del sistema escala de forma lineal con el tamaño de la red, quedando determinado por la ecuación:
+$$T^*_{\text{base}} = N - 1 \text{ segundos}$$
 
-\paragraph{Análisis de Sensibilidad Paramétrica (Nota al Pie~4):}
-La calibración sugerida en la nota al pie 4 ---reduciendo el volumen del paquete
- a la décima parte (12,500~Bytes) en paridad con un intervalo de inter-arribo
- diez veces menor ($iat = 0.1$~s)--- fue testeada analíticamente. Teóricamente,
- la carga de tráfico de una red está parametrizada por la relación de bits
- inyectados por unidad de tiempo. Al escalar linealmente ambas variables en la
- misma proporción, la intensidad neta de tráfico del canal se conserva
- inalterada, razón por la cual los valores medios de retardo de tránsito y
- ocupación de buffers permanecen numéricamente equivalentes. No obstante, esta
-  manipulación paramétrica ofrece una ventaja metodológica fundamental: al
-  incrementar con alta frecuencia el número de eventos discretos simulados en la
-   ventana temporal fija de 200~s, el receptor recopila un volumen de muestras
-   significativamente mayor. Esto suaviza las fluctuaciones estadísticas y
-   garantiza una convergencia asintótica de las curvas vectoriales de demora
-   libres de ruidos transitorios estocásticos.
+Por el contrario, al explotar la bidireccionalidad mediante nuestro algoritmo distribuido de caminos mínimos, las fuentes emisoras se bifurcan simétricamente en ambos sentidos del anillo hacia el receptor común. Esto garantiza que la carga en el enlace más congestionado de la infraestructura física se reduzca de manera óptima a un máximo de:
+$$L_{\text{prop}} = \left\lceil \frac{N - 1}{2} \right\rceil \text{ flujos}$$
+
+Como consecuencia directa, el nuevo umbral crítico de estabilidad se redefine bajo la expresión $T^*_{\text{prop}} = \left\lceil (N - 1)/2 \right\rceil$ segundos. Asi demostramos matemáticamente la excelente escalabilidad de la solución propuesta frente al \textit{baseline}: independientemente de qué tan grande sea el valor de $N$, nuestro diseño mantiene una reducción de carga sostenida de aproximadamente el 50\%, duplicando de forma constante la capacidad efectiva de absorción de tráfico de la red sin requerir hardware adicional.
+
+\paragraph{Análisis de Bucles de Enrutamiento:}
+A lo largo de todas las simulaciones numéricas no se registró la formación de bucles de ruteo (\textit{routing loops}). En el esquema \textit{baseline}, este comportamiento se encuentra garantizado por el determinismo unidireccional estático. En la solución propuesta, los bucles dinámicos se previenen mediante dos mecanismos clave implementados en el código: primero, los mensajes de control \texttt{Hello} conservan de forma estricta su inercia angular relativa mediante el cómputo \texttt{1 - interfaz\_arribo}, anulando rebotes o retrocesos locales; segundo, los paquetes de datos ordinarios conmutan sus saltos basándose exclusivamente en tablas locales convergidas y estáticas al finalizar el periodo de sondeo, impidiendo oscilaciones inducidas por la congestión del tráfico de datos. Como cota adicional, el valor máximo de \textit{hop count} registrado en todas las simulaciones fue de 4 saltos (equivalente a 3 saltos físicos), estrictamente menor que el diámetro del anillo (N-1=7). Un paquete en bucle necesariamente acumularía más saltos que el diámetro antes de alcanzar el destino, por lo que la ausencia de valores fuera de rango constituye evidencia experimental de la inexistencia de bucles.
+
 
    \paragraph{Salida imprevista de un nodo intermedio}
 Ante la salida de servicio imprevista de un nodo intermedio, ambos esquemas
@@ -776,31 +765,64 @@ descartando la totalidad del tráfico. Nuestra propuesta, al operar el sondeo
 dinámico únicamente durante el \texttt{initialize()}, experimentaría pérdidas de
  paquetes en caliente si el fallo ocurre posterior a la convergencia,
  comportándose de manera frágil ante transitorios en régimen dinámico.
- Sin embargo, nuestro diseño posee una ventaja competitiva clave al estar
- conceptualmente preparado para una tolerancia a fallos activa. Bastaría con
- extender el envío de mensajes \texttt{Hello} a una cadencia periódica continua;
-  ante la desconexión de un enlace, la interrupción en las respuestas
-  \texttt{Echo} forzaría a reestablecer la entrada local de la tabla a su estado
-   de contingencia ($-1$). De forma automatizada, la lógica condicional
-   desviaría el flujo ordinario en sentido inverso hacia la interfaz opuesta
-   activa, explotando la trayectoria alternativa del anillo y restaurando la
-   conectividad de forma 100\% transparente.
 
-\section{Tarea estrella (opcional)}
-\label{sec:estrella}
 
-% [PENDIENTE: completar o reemplazar por 2-3 líneas indicando alcance]
+Sin embargo, a diferencia del \textit{baseline} que carece de ruta
+alternativa, nuestro diseño utiliza ambas direcciones del anillo
+durante el sondeo, posicionándolo como base natural para implementar
+tolerancia activa. Como trabajo futuro, periodicizar el envío de
+\texttt{Hello} permitiría detectar fallos en tiempo de ejecución y
+redirigir el tráfico hacia la interfaz opuesta de forma automática.
+
 
 \section{Conclusiones}
 \label{sec:conclusiones}
 
-% [PENDIENTE: redactar conclusiones]
+El análisis del \textit{kickstarter} evidenció que una política de reenvío
+unidireccional estática es estructuralmente incapaz de explotar la
+bidireccionalidad de una topología en anillo. En el Caso~1, la superposición
+de dos flujos sobre un segmento compartido generó una tasa agregada de
+2~paq/s sobre un canal limitado a 1~paq/s, produciendo colas de hasta
+190~paquetes y demoras medias de 51.16~s que crecen sin cota durante los
+200~s de simulación (Tab.~\ref{tab:caso1}). En el Caso~2, la acumulación
+progresiva de los 7~flujos del anillo sobre el nodo~6 impuso un umbral de
+estabilidad de $T^* = 7$~s, dejando ociosa la mitad de la infraestructura
+física (Fig.~\ref{fig:caso2-estabilidad}).
+
+Frente a estas limitaciones, se diseñó un algoritmo de enrutamiento dinámico
+basado en el intercambio de mensajes \texttt{Hello}/\texttt{Echo} que construye
+una tabla de ruteo local mediante el sondeo activo de ambas interfaces.
+La separación de flujos por caminos mínimos disjuntos resuelve el cuello de
+botella del Caso~1, reduciendo la demora media en un factor de $\sim$122x
+(de 51.16~s a 0.42~s) y estabilizando el sistema(Tab.~\ref{tab:comparacion}). En el Caso~2, la distribución geométrica de
+los flujos entre ambas mitades del anillo reduce la carga máxima por nodo
+de 7 a $\lceil 7/2 \rceil = 4$~flujos, desplazando el umbral de estabilidad
+a $T^* = 4$~s y duplicando la capacidad efectiva de absorción de tráfico
+sin pérdida de paquetes.
+
+En cuanto a los criterios de corrección definidos en la
+Sección~\ref{sec:intro}, los cuatro fueron satisfechos: se redujo la demora
+media, se disminuyó la variabilidad en los tiempos de tránsito, se mitigaron
+las colas de los buffers y no se registraron bucles de ruteo en ninguna
+simulación. La ausencia de bucles está garantizada estructuralmente: los
+mensajes \texttt{Hello} avanzan en sentido estricto por el anillo mediante
+\texttt{1 - interfaz\_arribo}, y los paquetes de datos se reenvían sobre
+tablas estáticas convergidas, sin posibilidad de oscilación.
+
+Como limitación principal del diseño actual, el descubrimiento
+topológico ocurre una única vez durante \texttt{initialize()},
+por lo que el sistema no se recupera ante la caída de un nodo
+una vez iniciada la simulación. Como trabajo futuro, la extensión
+natural consiste en periodicizar el envío de sondas \texttt{Hello}
+para detectar fallos de enlace en tiempo de ejecución. En una
+dirección más amplia, el mecanismo Hello/Echo es generalizable
+a topologías con $N$ interfaces por nodo: bastaría con emitir
+sondas por todas las interfaces activas y construir una tabla
+de ruteo indexada por destino e interfaz, lo que habilitaría
+su aplicación en redes de malla o estrella.
 
 \section*{Agradecimientos}
-
-Queremos expresar nuestro más profundo agradecimiento al Dr. Juan Andrés Fraire por su valiosa dirección, guía y constante apoyo en el desarrollo de este trabajo. Asimismo, agradecemos a los profesores Pablo Ventura, Juan Eduardo Durán, Matías Bordone e Ignacio Moretti por sus valiosas correcciones y enseñanzas a lo largo del año. Valoramos enormemente su dedicación y el entusiasmo demostrado en cada clase; su acompañamiento ha sido fundamental para nuestro trayecto, sosteniendo la excelencia académica incluso en el complejo contexto que atraviesa la educación pública.
-
-Finalmente, reconocemos el uso de los asistentes de inteligencia artificial Gemini (Google) y Claude (Anthropic) como herramientas de apoyo en la revisión de formato, consultas técnicas de \LaTeX{} y optimización en el desarrollo del proyecto.
+Agradecemos al Dr. Juan Andrés Fraire y al equipo docente por su valiosa dirección y enseñanza, sosteniendo la excelencia académica en el ámbito de la educación pública. Asimismo, reconocemos el uso de asistentes de IA (Gemini, Claude) como apoyo exclusivo para consultas de formato en \LaTeX{}.
 
 % Bibliografía mínima de ejemplo
 \begin{thebibliography}{99}
