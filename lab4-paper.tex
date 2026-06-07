@@ -652,24 +652,19 @@ requiriendo exactamente 3 saltos físicos en lugar de los 5 saltos que le impon�
 \section{Evaluación comparativa}
 \label{sec:evaluacion}
 
-\guia{%
-  Compare su algoritmo contra el kickstarter en los Casos~1 y~2 (y en otros
-  escenarios si lo desea). Use tablas side-by-side, gráficos de barras
-  agrupados o boxplots de demora. Cuantifique la mejora (\%, factor, absoluto).
-  Responda: ¿cuánto mejoran las métricas? ¿por qué? ¿hubo bucles de
-  enrutamiento?¿Qué pasaría si la cantidad de nodos es mucho mayor y como 
-  funcionaria con respecto al algoritmo propuesto por la cátedra?¿Qué sucedería
-  si se cae un nodo serían tolerantes a esa falla los algoritmos? Si ajustó 
-  parámetros según la nota al pie~4 del enunciado, indíquelo claramente en 
-  la metodología.
-}
-
 \subsection{Metodología de comparación}
 
-\textit{[Describa bajo qué condiciones ejecutó cada algoritmo, si usó los mismos
-escenarios, semillas y parámetros, y cómo calculó promedios o intervalos. Ejemplo:
-``Para cada \texttt{interArrivalTime} del Caso~2 se ejecutaron 5 repeticiones con
-semillas 1--5; reportamos la media y el máximo de demora extremo a extremo.'']}
+Para garantizar la reproducibilidad y validez del análisis, ambos algoritmos se 
+evaluaron bajo condiciones experimentales idénticas compartiendo la 
+infraestructura base: canales full-duplex de 1~Mbps, retardos de propagación de 
+100~$\mu$s y paquetes con un tamaño constante de 125,000~Bytes 
+(\texttt{serviceTime} = 1.0~s). Las simulaciones se extendieron por 200 segundos
+ utilizando la semilla probabilística por defecto. Para el Caso 1 se analizó el 
+ escenario asimétrico ($iat = 1.0$~s), mientras que para el Caso 2 se realizó un
+  análisis de sensibilidad barriendo de forma paramétrica el tiempo medio de 
+  inter-arribo en el rango discreto $iat \in \{1, 2, 3, 4, 5, 6, 7\}$ segundos. 
+  Las métricas reportadas corresponden a los valores medios y máximos 
+  recolectados por las señales del receptor final (\texttt{node[5]}).
 
 \subsection{Resultados cuantitativos}
 
