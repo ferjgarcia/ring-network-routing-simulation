@@ -1,14 +1,12 @@
 % =============================================================================
-% Plantilla de paper — Laboratorio 4: Capa de Red (OMNeT++)
-% Cátedra de Redes y Sistemas Distribuidos — FaMAF/UNC
+% Paper — Laboratorio 4: Capa de Red (OMNeT++)
+% Cátedra de Redes y Sistemas Distribuidos — FaMAF/UNC — Grupo 02
 %
 % Compilación:
 %   pdflatex lab4-paper.tex
 %   pdflatex lab4-paper.tex
 %
-% Carpeta figuras/: coloque ahí PDF/PNG exportados desde OMNeT++ o scripts.
-% Antes de entregar: elimine todas las cajas \guia{...} y reemplace los
-% textos de ejemplo por su contenido definitivo. Objetivo final: 6 a 8 páginas.
+% Carpeta figuras/: PDF/PNG exportados desde OMNeT++ o scripts Python.
 % =============================================================================
 
 \documentclass[10pt,letterpaper,twocolumn]{article}
@@ -32,19 +30,6 @@
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows.meta}
 
-% ---------------------------------------------------------------------------
-% Caja de instrucciones para el alumno (eliminar antes de la entrega final)
-% ---------------------------------------------------------------------------
-\newcommand{\guia}[1]{%
-  \par\smallskip\noindent
-  \fcolorbox{blue!60!black}{blue!4}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-      \small
-      \textbf{\textcolor{blue!60!black}{Guía para completar:}}~#1
-    }%
-  }%
-  \smallskip\par
-}
 
 % Tablas que deben caber dentro de una columna (formato 2 columnas)
 \newcommand{\coltablesetup}{%
@@ -82,26 +67,26 @@
 
   \begin{abstract}
   \noindent
-  This paper presents the preliminary results obtained from the evaluation of a 
-  baseline network infrastructure in an 8-node ring topology using the OMNeT++ 
-  simulation framework. At this stage of the project, our objective is to 
+  This paper presents the preliminary results obtained from the evaluation of a
+  baseline network infrastructure in an 8-node ring topology using the OMNeT++
+  simulation framework. At this stage of the project, our objective is to
   analyze the behavior of the kickstarter implementation provided by the course
-   staff and establish a reference point for future improvements. To this end, 
+   staff and establish a reference point for future improvements. To this end,
    we instrumented the network, link, and application layers in order to collect
     performance data under different traffic conditions.
 
-  Two traffic scenarios were simulated: one involving concurrent communication 
-  streams between selected nodes and another based on sustained packet 
-  generation from multiple sources with varying traffic rates. The analysis 
-  focuses on key network metrics, including packet delay, hop count, link 
+  Two traffic scenarios were simulated: one involving concurrent communication
+  streams between selected nodes and another based on sustained packet
+  generation from multiple sources with varying traffic rates. The analysis
+  focuses on key network metrics, including packet delay, hop count, link
   utilization, buffer occupancy, and overall network stability.
 
-  The results reveal important limitations of the baseline routing strategy, 
-  which relies on a static unidirectional forwarding policy. Under increasing 
-  traffic loads, the network exhibits uneven resource utilization and signs of 
-  congestion that affect overall performance. No routing loops were observed 
-  during the simulations due to the deterministic nature of the forwarding 
-  mechanism. These findings provide a foundation for the design and evaluation 
+  The results reveal important limitations of the baseline routing strategy,
+  which relies on a static unidirectional forwarding policy. Under increasing
+  traffic loads, the network exhibits uneven resource utilization and signs of
+  congestion that affect overall performance. No routing loops were observed
+  during the simulations due to the deterministic nature of the forwarding
+  mechanism. These findings provide a foundation for the design and evaluation
   of more efficient routing solutions in subsequent stages of the project.
 
   \end{abstract}
@@ -130,102 +115,102 @@ aprovechamiento físico de la infraestructura en topologías simétricas, el
 objetivo específico de nuestro grupo radica en instrumentar métricas precisas
 en las capas de red, enlace y aplicación para diagnosticar de forma cuantitativa
 el rendimiento del modelo base provisto por la cátedra. La comprensión analítica
-de este comportamiento establecerá el marco de referencia empírico necesario para 
+de este comportamiento establecerá el marco de referencia empírico necesario para
 proponer una solución optimizada.La organización del \textit{paper} se detalla a
- continuación: la Sección~\ref{sec:modelo} describe el modelo de red y la 
- instrumentación realizada; las Secciones~\ref{sec:caso1} y~\ref{sec:caso2} 
- detallan el análisis de los escenarios experimentales del \textit{baseline}; 
- la Sección~\ref{sec:diseno} expone el diseño del algoritmo 
-propuesto junto con su evaluación; y finalmente, 
-la Sección~\ref{sec:conclusiones} resume las conclusiones principales 
+ continuación: la Sección~\ref{sec:modelo} describe el modelo de red y la
+ instrumentación realizada; las Secciones~\ref{sec:caso1} y~\ref{sec:caso2}
+ detallan el análisis de los escenarios experimentales del \textit{baseline};
+ la Sección~\ref{sec:diseno} expone el diseño del algoritmo
+propuesto junto con su evaluación; y finalmente,
+la Sección~\ref{sec:conclusiones} resume las conclusiones principales
 del estudio.
 
-La arquitectura base (\textit{kickstarter}) simula una red en anillo de 8 nodos, 
-pero exhibe una limitación crítica en su lógica de decisión al implementar una 
-regla estática que desvía todo el tráfico de tránsito exclusivamente a través de 
-la interfaz horaria (\texttt{toLnk\$o[0]}). Esta política restrictiva provoca un 
-desbalance severo de carga, cuellos de botella masivos en los buffers de los nodos 
-intermedios y una total inactividad en la mitad opuesta de los canales físicos de 
-la topología, degradando el retardo general. Para determinar de forma rigurosa si 
-una nueva estrategia de enrutamiento es cuantitativamente ``mejor'' que este 
-\textit{baseline}, definimos como criterios científicos de éxito la reducción de 
-la demora media de entrega de paquetes, una menor variabilidad en los tiempos de 
-tránsito, la mitigación en la longitud de las colas de los buffers y la completa 
-ausencia de bucles de ruteo (\textit{routing loops}) ante incrementos sostenidos 
+La arquitectura base (\textit{kickstarter}) simula una red en anillo de 8 nodos,
+pero exhibe una limitación crítica en su lógica de decisión al implementar una
+regla estática que desvía todo el tráfico de tránsito exclusivamente a través de
+la interfaz horaria (\texttt{toLnk\$o[0]}). Esta política restrictiva provoca un
+desbalance severo de carga, cuellos de botella masivos en los buffers de los nodos
+intermedios y una total inactividad en la mitad opuesta de los canales físicos de
+la topología, degradando el retardo general. Para determinar de forma rigurosa si
+una nueva estrategia de enrutamiento es cuantitativamente ``mejor'' que este
+\textit{baseline}, definimos como criterios científicos de éxito la reducción de
+la demora media de entrega de paquetes, una menor variabilidad en los tiempos de
+tránsito, la mitigación en la longitud de las colas de los buffers y la completa
+ausencia de bucles de ruteo (\textit{routing loops}) ante incrementos sostenidos
 en la tasa de inyección de tráfico.
 
-Con el propósito de mitigar estas ineficiencias, proyectamos el diseño de una 
-estrategia basada en un algoritmo de ruteo bidireccional inteligente y dinámico 
-consciente de la topología. Esta solución explota de forma equitativa la totalidad 
-de los enlaces físicos e interfaces \textit{full-duplex}, dividiendo el tráfico 
-hacia el destino mediante el cálculo de caminos mínimos. La mejora principal 
-observada radica en una distribución homogénea de la carga y la estabilización 
-eficiente del sistema, eliminando por completo la existencia de nodos o canales 
+Con el propósito de mitigar estas ineficiencias, proyectamos el diseño de una
+estrategia basada en un algoritmo de ruteo bidireccional inteligente y dinámico
+consciente de la topología. Esta solución explota de forma equitativa la totalidad
+de los enlaces físicos e interfaces \textit{full-duplex}, dividiendo el tráfico
+hacia el destino mediante el cálculo de caminos mínimos. La mejora principal
+observada radica en una distribución homogénea de la carga y la estabilización
+eficiente del sistema, eliminando por completo la existencia de nodos o canales
 ociosos en la infraestructura compartida.
 
 \section{Escenario y modelo de simulación}
 \label{sec:modelo}
 
 Para evaluar el impacto de las políticas de enrutamiento, el sistema distribuido
- se modeló abstrayendo el comportamiento de los protocolos en tres capas 
- principales acopladas dentro de cada nodo: aplicación (\texttt{app}), red 
+ se modeló abstrayendo el comportamiento de los protocolos en tres capas
+ principales acopladas dentro de cada nodo: aplicación (\texttt{app}), red
  (\texttt{net}) y enlace (\texttt{lnk}). La capa de aplicación actúa como origen
-  y destino del tráfico, simulando la generación de mensajes mediante procesos 
-  de Poisson. La capa de red implementa la lógica de decisión de reenvío objeto 
-  de estudio, interactuando directamente con la capa de enlace. Esta última 
-  administra los buffers de almacenamiento intermedio mediante colas de tipo 
+  y destino del tráfico, simulando la generación de mensajes mediante procesos
+  de Poisson. La capa de red implementa la lógica de decisión de reenvío objeto
+  de estudio, interactuando directamente con la capa de enlace. Esta última
+  administra los buffers de almacenamiento intermedio mediante colas de tipo
   FIFO (\textit{First-In, First-Out}) y regula el acceso al medio de transmisión
    físico computando la duración de cada paquete en base a su tamaño.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.9\linewidth]{figuras/topologia-anillo-8-nodos.png}
-  \caption{Topología en anillo de 8 nodos exportada desde la interfaz gráfica 
+  \caption{Topología en anillo de 8 nodos exportada desde la interfaz gráfica
             del entorno de simulación OMNeT++.}
   \label{fig:topologia}
 \end{figure}
 
-Como se ilustra en la Fig.~\ref{fig:topologia}, la red se compone de una 
-topología en anillo simétrica con un total de 8 nodos independientes 
+Como se ilustra en la Fig.~\ref{fig:topologia}, la red se compone de una
+topología en anillo simétrica con un total de 8 nodos independientes
 (identificados del \texttt{node[0]} al \texttt{node[7]}). Cada nodo se encuentra
  interconectado con sus vecinos inmediatos utilizando dos interfaces full-duplex
-  dedicadas, denominadas \texttt{lnk[0]} (asociada al sentido horario) y 
+  dedicadas, denominadas \texttt{lnk[0]} (asociada al sentido horario) y
   \texttt{lnk[1]} (asociada al sentido antihorario). Los canales de comunicación
-   físicos poseen una capacidad de transferencia de 1~Mbps y un retardo de 
+   físicos poseen una capacidad de transferencia de 1~Mbps y un retardo de
    propagación de 100~$\mu$s.
 
 \subsection{Topología y configuración de tráfico}
 
-El entorno experimental se estructuró en dos escenarios de carga bien 
-diferenciados dentro de una topología simétrica en anillo compuesta por 8 nodos 
-(\texttt{node[0]} a \texttt{node[7]}). Las conexiones físicas emplean canales 
-\textit{full-duplex} con un ancho de banda homogéneo de 1~Mbps y un retardo de 
-propagación de 100~$\mu$s. En ambos casos de estudio, el \texttt{node[5]} se fijó 
+El entorno experimental se estructuró en dos escenarios de carga bien
+diferenciados dentro de una topología simétrica en anillo compuesta por 8 nodos
+(\texttt{node[0]} a \texttt{node[7]}). Las conexiones físicas emplean canales
+\textit{full-duplex} con un ancho de banda homogéneo de 1~Mbps y un retardo de
+propagación de 100~$\mu$s. En ambos casos de estudio, el \texttt{node[5]} se fijó
 de manera exclusiva como el nodo receptor común para todas las transferencias de
  la red.
 
-El \textbf{Caso 1} (definido bajo la sección \texttt{[General]}) representa un 
-patrón de tráfico asimétrico y concentrado, donde únicamente los nodos 
-\texttt{node[0]} y \texttt{node[2]} actúan como fuentes emisoras activas. Cada 
+El \textbf{Caso 1} (definido bajo la sección \texttt{[General]}) representa un
+patrón de tráfico asimétrico y concentrado, donde únicamente los nodos
+\texttt{node[0]} y \texttt{node[2]} actúan como fuentes emisoras activas. Cada
 una de ellas genera paquetes con un tamaño constante de 125\,000~Bytes
- (\texttt{packetByteSize}) y una tasa de inyección gobernada por una 
- distribución exponencial con un tiempo medio de inter-arribo de 1 segundo 
- ($\text{iat} = 1.0$). Por otro lado, el \textbf{Caso 2} 
+ (\texttt{packetByteSize}) y una tasa de inyección gobernada por una
+ distribución exponencial con un tiempo medio de inter-arribo de 1 segundo
+ ($\text{iat} = 1.0$). Por otro lado, el \textbf{Caso 2}
  (\texttt{[Config Caso2]}) modela un escenario de alta demanda distribuida en el
-  cual la totalidad de los nodos restantes del sistema 
-  (\texttt{node[0,1,2,3,4,6,7]}) transmiten de forma concurrente hacia el 
-  destino común. Para este último escenario, se realiza un análisis de 
-  sensibilidad barriendo el parámetro de inter-arribo exponencial en un rango 
-  discreto de valores: $\text{iat} \in \{1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0\}$ 
-  segundos. 
+  cual la totalidad de los nodos restantes del sistema
+  (\texttt{node[0,1,2,3,4,6,7]}) transmiten de forma concurrente hacia el
+  destino común. Para este último escenario, se realiza un análisis de
+  sensibilidad barriendo el parámetro de inter-arribo exponencial en un rango
+  discreto de valores: $\text{iat} \in \{1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0\}$
+  segundos.
 
-Cabe destacar una implicancia física fundamental derivada de estos parámetros: 
-un paquete de 125\,000~Bytes equivale exactamente a un megabit de información 
-($125\,000 \times 8 = 1\,000\,000$~bits). Al ser transmitido a través de un 
-canal de 1~Mbps ($1\,000\,000$~bps), el tiempo neto de servicio que requiere 
-la capa de enlace para despachar cada paquete hacia el medio físico es de 
-exactamente 1 segundo ($serviceTime = 1.0\text{ s}$). Los parámetros 
-cuantitativos requeridos para la reproducibilidad matemática de estos 
+Cabe destacar una implicancia física fundamental derivada de estos parámetros:
+un paquete de 125\,000~Bytes equivale exactamente a un megabit de información
+($125\,000 \times 8 = 1\,000\,000$~bits). Al ser transmitido a través de un
+canal de 1~Mbps ($1\,000\,000$~bps), el tiempo neto de servicio que requiere
+la capa de enlace para despachar cada paquete hacia el medio físico es de
+exactamente 1 segundo ($serviceTime = 1.0\text{ s}$). Los parámetros
+cuantitativos requeridos para la reproducibilidad matemática de estos
 experimentos se consolidan en la Tabla~\ref{tab:config}.
 
 \begin{table}[!ht]
@@ -254,15 +239,15 @@ experimentos se consolidan en la Tabla~\ref{tab:config}.
 
 \subsection{Métricas registradas}
 
-Para evaluar cuantitativamente el comportamiento del sistema y contrastar el 
-desempeño de los algoritmos de enrutamiento, se instrumentaron estadísticas 
+Para evaluar cuantitativamente el comportamiento del sistema y contrastar el
+desempeño de los algoritmos de enrutamiento, se instrumentaron estadísticas
 detalladas utilizando señales (\texttt{simsignal\_t}) recolectadas como vectores
  de tiempo (\textit{vectors}) a lo largo de los 200 segundos de simulación.
-  La recolección de datos abarca tres dimensiones fundamentales del rendimiento 
+  La recolección de datos abarca tres dimensiones fundamentales del rendimiento
   de la red: la experiencia de la capa de aplicación del usuario final
-   (calidad de servicio), la eficiencia del enrutamiento lógico y el nivel de 
-   estrés físico en los buffers de comunicación de la infraestructura. 
-   La descripción de cada métrica, su localización modular y sus unidades 
+   (calidad de servicio), la eficiencia del enrutamiento lógico y el nivel de
+   estrés físico en los buffers de comunicación de la infraestructura.
+   La descripción de cada métrica, su localización modular y sus unidades
    de medida se consolidan en la Tabla~\ref{tab:metricas}.
 
 \begin{table}[!ht]
@@ -294,7 +279,7 @@ exclusivamente por la interfaz \texttt{lnk[0]}, que conecta cada nodo
 con su vecino de índice inmediatamente inferior (módulo~8), circulando
 en sentido antihorario a lo largo del anillo.
 
-% 
+%
 
 % \guia{%
 %   Esta sección responde la \textbf{Tarea de Análisis} del enunciado. Presente
@@ -327,7 +312,7 @@ exclusivamente por \texttt{lnk[0]}, un único sentido del anillo concentra la
 totalidad del tráfico.
 
 Esto obliga a que ambos flujos compartan un mismo segmento físico:
-\texttt{node[0]} transmite recorriendo la trayectoria corta node $[0]\rightarrow7\rightarrow6\rightarrow5$ (4 saltos registrados), 
+\texttt{node[0]} transmite recorriendo la trayectoria corta node $[0]\rightarrow7\rightarrow6\rightarrow5$ (4 saltos registrados),
 mientras que node [2] inyecta sus paquetes por la trayectoria
  de mayor longitud node $[2]\rightarrow1\rightarrow0\rightarrow7\rightarrow
 6\rightarrow5$ (6 saltos registrados). Ambas rutas comparten el segmento
@@ -349,8 +334,8 @@ ocupación de buffer en cada \texttt{lnk[0].queue} y utilización de enlace en c
   \label{fig:caso1-hops}
 \end{figure}
 
-\textbf{Análisis analítico del Hop Count:} 
-Un aspecto metodológico relevante es la discrepancia entre la distancia topológica pura y los valores de 4 y 6 saltos registrados en la simulación (Fig. 2). Teóricamente, la trayectoria corta desde \texttt{node[0]} hasta el destino atraviesa exactamente 3 canales físicos ($0\rightarrow7\rightarrow6\rightarrow5$), mientras que la trayectoria larga de \texttt{node[2]} recorre 5 canales ($2\rightarrow1\rightarrow0\rightarrow7\rightarrow6\rightarrow5$). 
+\textbf{Análisis analítico del Hop Count:}
+Un aspecto metodológico relevante es la discrepancia entre la distancia topológica pura y los valores de 4 y 6 saltos registrados en la simulación (Fig. 2). Teóricamente, la trayectoria corta desde \texttt{node[0]} hasta el destino atraviesa exactamente 3 canales físicos ($0\rightarrow7\rightarrow6\rightarrow5$), mientras que la trayectoria larga de \texttt{node[2]} recorre 5 canales ($2\rightarrow1\rightarrow0\rightarrow7\rightarrow6\rightarrow5$).
 
 Este desfasaje de $+1$ en la métrica reportada constituye un artefacto de la instrumentación en el código base provisto:
 \begin{itemize}
@@ -427,13 +412,13 @@ actualmente ociosos.
 \subsection{Caso 2: tráfico sostenido hacia \texttt{node[5]}}
 \label{sec:caso2}
 % ----------------------------------------------------------------
- 
+
 Los siete nodos \texttt{node[0,1,2,3,4,6,7]} generan paquetes hacia
 \texttt{node[5]} con igual \texttt{packetByteSize} (125\,000~B) e
 igual \texttt{interArrivalTime}~$T$.
 Se barrió $T \in \{1,2,3,4,5,6,7\}$~s para identificar a partir de
 qué valor la red deja de saturarse.
- 
+
 Con \texttt{lnk[0]} como única interfaz de reenvío, todos los flujos
 circulan en sentido antihorario y se acumulan progresivamente sobre
 el mismo tramo del anillo: el enlace
@@ -441,7 +426,7 @@ el mismo tramo del anillo: el enlace
 mientras que \texttt{node[4]~$\to$~node[3]} solo lleva 1.
 Un nodo con $k$~flujos es estable si y solo si $k/T \leq 1$,
 es decir, $T \geq k$.
- 
+
 La Fig.~\ref{fig:caso2-buffer} muestra el buffer máximo alcanzado
 por cada nodo para cada valor de~$T$, evidenciando una estabilización
 progresiva en orden creciente de carga:
@@ -455,7 +440,7 @@ máximo de 11~pkts;
 \texttt{node[6]}, con 7~flujos acumulados, alcanza un máximo de
 164~pkts para $T=1$\,s y recién se estabiliza en $T=7$\,s con
 un máximo de 7~pkts.
- 
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{figuras/caso2_buffer_max_por_nodo.pdf}
@@ -465,7 +450,7 @@ un máximo de 7~pkts.
            hacerlo.}
   \label{fig:caso2-buffer}
 \end{figure}
- 
+
 La Tabla~\ref{tab:caso2-sweep} consolida las métricas observadas para
 cada valor de~$T$.
 No se registraron pérdidas de paquetes en ninguna corrida, dado que
@@ -473,7 +458,7 @@ el \textit{kickstarter} no descarta paquetes sino que los acumula
 indefinidamente en buffer.
 El criterio de estabilidad utilizado es buffer acotado y demora
 estacionaria durante los 200~s de simulación.
- 
+
 \begin{table}[!ht]
   \centering
   \caption{Caso~2: métricas vs.\ \texttt{interArrivalTime}.
@@ -498,13 +483,13 @@ estacionaria durante los 200~s de simulación.
   \end{tabular}%
   }
 \end{table}
- 
+
 La Fig.~\ref{fig:caso2-estabilidad} confirma estos resultados: el
 retardo promedio en \texttt{node[5]} disminuye progresivamente al
 aumentar~$T$ y cae de forma pronunciada entre $T=6$\,s (13.70~s de
 demora media) y $T=7$\,s (7.35~s), marcando la transición al régimen
 estacionario.
- 
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{figuras/caso2_delay_vs_iat.pdf}
@@ -514,7 +499,7 @@ estacionario.
            la transición al régimen estacionario.}
   \label{fig:caso2-estabilidad}
 \end{figure}
- 
+
 A partir de \texttt{interArrivalTime} $= 7$\,s la red permanece
 estable porque el nodo de mayor carga, \texttt{node[6]}, que agrega
 los 7~flujos de la red, recibe exactamente 1~paq/s igualando sin
@@ -533,22 +518,22 @@ motivando el diseño descripto en la Sección~\ref{sec:diseno}.
 \section{Diseño del algoritmo de enrutamiento propuesto}
 \label{sec:diseno}
 
-Para resolver las ineficiencias estructurales de congestión y desbalance de 
-carga identificadas en el \textit{baseline}, se diseñó un protocolo de 
-enrutamiento dinámico bidireccional basado en el sondeo activo del entorno 
-mediante mensajes de control acoplados (\texttt{Hello} y \texttt{Echo}). 
+Para resolver las ineficiencias estructurales de congestión y desbalance de
+carga identificadas en el \textit{baseline}, se diseñó un protocolo de
+enrutamiento dinámico bidireccional basado en el sondeo activo del entorno
+mediante mensajes de control acoplados (\texttt{Hello} y \texttt{Echo}).
 
-  El algoritmo opera de forma distribuida y rigiéndose exclusivamente por la 
+  El algoritmo opera de forma distribuida y rigiéndose exclusivamente por la
 información intercambiada a través de los canales físicos de la red.
 
 \subsection{Información disponible y estructuras de datos}
 
-Cada nodo mantiene una estructura de datos local minimalista denominada 
-\texttt{tablaRuteo}, modelada en el código como un arreglo estático de dos 
-entradas indexadas por la interfaz física de salida 0 o 1. 
-Cada casillero almacena un número entero que representa la distancia exacta en 
-cantidad de saltos hacia el nodo destino común (\texttt{node[5]}). Las entradas 
-se inicializan en $-1$ para actuar como un estado de control que denota la 
+Cada nodo mantiene una estructura de datos local minimalista denominada
+\texttt{tablaRuteo}, modelada en el código como un arreglo estático de dos
+entradas indexadas por la interfaz física de salida 0 o 1.
+Cada casillero almacena un número entero que representa la distancia exacta en
+cantidad de saltos hacia el nodo destino común (\texttt{node[5]}). Las entradas
+se inicializan en $-1$ para actuar como un estado de control que denota la
 ausencia de información válida de enrutamiento (Tabla~\ref{tab:rutas}).
 
 \begin{table}[!ht]
@@ -568,9 +553,9 @@ ausencia de información válida de enrutamiento (Tabla~\ref{tab:rutas}).
   }
 \end{table}
 
-Para recolectar estos datos de manera activa, se modificó el archivo 
-\texttt{packet.msg} definiendo campos específicos de control sobre la clase 
-\texttt{Packet}. La estructura y el formato binario de estos mensajes se 
+Para recolectar estos datos de manera activa, se modificó el archivo
+\texttt{packet.msg} definiendo campos específicos de control sobre la clase
+\texttt{Packet}. La estructura y el formato binario de estos mensajes se
 detallan en la Tabla~\ref{tab:formato-packet}.
 
 \begin{table}[!ht]
@@ -594,23 +579,23 @@ detallan en la Tabla~\ref{tab:formato-packet}.
 
 \subsection{Reglas de decisión}
 
-El funcionamiento lógico del algoritmo se desglosa en tres niveles 
-complementarios: descripción conceptual en prosa, modelado lógico algorítmico y 
+El funcionamiento lógico del algoritmo se desglosa en tres niveles
+complementarios: descripción conceptual en prosa, modelado lógico algorítmico y
 un ejemplo de traza numérica.
 
 \paragraph{1. Descripción en prosa:}
-En la fase de inicialización (\texttt{initialize()}), cada nodo inyecta en 
-paralelo dos sondas con la bandera \texttt{IsHello = true} y 
-\texttt{hopCount = 0} por ambas interfaces físicas ($0$ y $1$). 
+En la fase de inicialización (\texttt{initialize()}), cada nodo inyecta en
+paralelo dos sondas con la bandera \texttt{IsHello = true} y
+\texttt{hopCount = 0} por ambas interfaces físicas ($0$ y $1$).
 Los nodos intermedios incrementan el contador de saltos y reenvían el paquete de
- forma rectilínea por la interfaz opuesta a la de arribo 
- (\texttt{1 - interfaz\_arribo}), manteniendo la inercia del anillo. 
- Al arribar al receptor exclusivo (\texttt{node[5]}), este absorbe la sonda y 
- construye una respuesta \texttt{Echo} (\texttt{IsEcho = true}) que hereda el 
+ forma rectilínea por la interfaz opuesta a la de arribo
+ (\texttt{1 - interfaz\_arribo}), manteniendo la inercia del anillo.
+ Al arribar al receptor exclusivo (\texttt{node[5]}), este absorbe la sonda y
+ construye una respuesta \texttt{Echo} (\texttt{IsEcho = true}) que hereda el
  \texttt{hopCount} acumulado y es devuelta por la misma compuerta de ingreso con
-  destino al emisor original. Al recibir el \texttt{Echo} de retorno, el emisor 
-  lee la compuerta de entrada y asienta el costo topológico en su 
-  \texttt{tablaRuteo}. Una vez finalizada esta convergencia, el tráfico 
+  destino al emisor original. Al recibir el \texttt{Echo} de retorno, el emisor
+  lee la compuerta de entrada y asienta el costo topológico en su
+  \texttt{tablaRuteo}. Una vez finalizada esta convergencia, el tráfico
   ordinario de la aplicación elige la interfaz con menor valor de saltos; si son
    iguales, se alterna dinámicamente la compuerta para balancear la carga.
 
@@ -638,14 +623,14 @@ La lógica determinista implementada dentro de la rutina \texttt{handleMessage()
 \end{table}
 
 \paragraph{3. Ejemplo numérico de traza:}
-Consideramos un paquete de datos generado en la capa de aplicación del 
-\texttt{node[2]} con destino al \texttt{node[5]}. Tras la fase de sondeo, la 
-estructura local del nodo registra: \texttt{tablaRuteo[0]} $= 5$ 
-(trayecto horario "largo") y \texttt{tablaRuteo[1]} $= 3$ 
-(trayecto antihorario "corto"). Al invocar \texttt{handleMessage()}, el algoritmo 
-evalúa que $\texttt{tablaRuteo[0]} > \texttt{tablaRuteo[1]}$, seleccionando de 
-inmediato la compuerta física $1$. El paquete es transmitido siguiendo la ruta 
-óptima $\texttt{node[2]} \to \texttt{node[3]} \to \texttt{node[4]} \to \texttt{node[5]}$, 
+Consideramos un paquete de datos generado en la capa de aplicación del
+\texttt{node[2]} con destino al \texttt{node[5]}. Tras la fase de sondeo, la
+estructura local del nodo registra: \texttt{tablaRuteo[0]} $= 5$
+(trayecto horario "largo") y \texttt{tablaRuteo[1]} $= 3$
+(trayecto antihorario "corto"). Al invocar \texttt{handleMessage()}, el algoritmo
+evalúa que $\texttt{tablaRuteo[0]} > \texttt{tablaRuteo[1]}$, seleccionando de
+inmediato la compuerta física $1$. El paquete es transmitido siguiendo la ruta
+óptima $\texttt{node[2]} \to \texttt{node[3]} \to \texttt{node[4]} \to \texttt{node[5]}$,
 requiriendo exactamente 3 saltos físicos en lugar de los 5 saltos que le imponía el \textit{baseline} estático.
 
 
@@ -654,41 +639,41 @@ requiriendo exactamente 3 saltos físicos en lugar de los 5 saltos que le impon�
 
 \subsection{Metodología de comparación}
 
-Para garantizar la reproducibilidad y validez del análisis, ambos algoritmos se 
-evaluaron bajo condiciones experimentales idénticas compartiendo la 
-infraestructura base: canales full-duplex de 1~Mbps, retardos de propagación de 
-100~$\mu$s y paquetes con un tamaño constante de 125,000~Bytes 
+Para garantizar la reproducibilidad y validez del análisis, ambos algoritmos se
+evaluaron bajo condiciones experimentales idénticas compartiendo la
+infraestructura base: canales full-duplex de 1~Mbps, retardos de propagación de
+100~$\mu$s y paquetes con un tamaño constante de 125,000~Bytes
 (\texttt{serviceTime} = 1.0~s). Las simulaciones se extendieron por 200 segundos
- utilizando la semilla probabilística por defecto. Para el Caso 1 se analizó el 
+ utilizando la semilla probabilística por defecto. Para el Caso 1 se analizó el
  escenario asimétrico ($iat = 1.0$~s), mientras que para el Caso 2 se realizó un
-  análisis de sensibilidad barriendo de forma paramétrica el tiempo medio de 
-  inter-arribo en el rango discreto $iat \in \{1, 2, 3, 4, 5, 6, 7\}$ segundos. 
-  Las métricas reportadas corresponden a los valores medios y máximos 
+  análisis de sensibilidad barriendo de forma paramétrica el tiempo medio de
+  inter-arribo en el rango discreto $iat \in \{1, 2, 3, 4, 5, 6, 7\}$ segundos.
+  Las métricas reportadas corresponden a los valores medios y máximos
   recolectados por las señales del receptor final (\texttt{node[5]}).
 
 \subsection{Resultados cuantitativos}
 
-Los datos estadísticos consolidados de manera comparativa entre el esquema 
-estático de la cátedra y la solución dinámica propuesta se exponen 
-detalladamente en la Tabla~\ref{tab:comparacion}. Asimismo, 
-la Fig.~\ref{fig:comparacion-barras} ilustra las magnitudes medias de las 
-métricas de rendimiento clave obtenidas mediante la instrumentación de 
+Los datos estadísticos consolidados de manera comparativa entre el esquema
+estático de la cátedra y la solución dinámica propuesta se exponen
+detalladamente en la Tabla~\ref{tab:comparacion}. Asimismo,
+la Fig.~\ref{fig:comparacion-barras} ilustra las magnitudes medias de las
+métricas de rendimiento clave obtenidas mediante la instrumentación de
 los receptores en escala lineal.
 
-En el escenario asimétrico del Caso 1 ($iat = 1.0$~s), los registros reflejan 
-que el enfoque dinámico reduce la demora extremo a extremo media de un valor 
-crítico de 51.16~s a un retardo mínimo estacionario de 0.42~s. En lo respectivo 
-al conteo de saltos (\textit{hop count}), el \textit{baseline} promedia 4.92 
+En el escenario asimétrico del Caso 1 ($iat = 1.0$~s), los registros reflejan
+que el enfoque dinámico reduce la demora extremo a extremo media de un valor
+crítico de 51.16~s a un retardo mínimo estacionario de 0.42~s. En lo respectivo
+al conteo de saltos (\textit{hop count}), el \textit{baseline} promedia 4.92
 saltos globales afectando severamente al flujo del \texttt{node[2]} con un costo
  de 6 saltos, mientras que el diseño propuesto estabiliza la métrica en un valor
   uniforme de 4.00 saltos para todos los flujos concurrentes.
 
-Para el análisis de sensibilidad distribuido (Caso 2), el punto crítico 
+Para el análisis de sensibilidad distribuido (Caso 2), el punto crítico
 evaluado en $iat = 4.0$~s denota que el \textit{kickstarter} opera en un régimen
- de saturación con demoras de 50.10~s y una ocupación máxima acumulada de 47.00 
- paquetes en el buffer del nodo más congestionado. En contraposición, el 
- algoritmo dinámico propuesto registra una demora media inferior al segundo 
- (0.92~s) y una ocupación media en las colas de transmisión controlada en un 
+ de saturación con demoras de 50.10~s y una ocupación máxima acumulada de 47.00
+ paquetes en el buffer del nodo más congestionado. En contraposición, el
+ algoritmo dinámico propuesto registra una demora media inferior al segundo
+ (0.92~s) y una ocupación media en las colas de transmisión controlada en un
  pico de 2.00 paquetes. Esto sitúa el umbral crítico de estabilidad macroscópica
   ($T^*$) de la red en $T^* = 4.0$~s para el esquema propuesto, frente al límite
    restrictivo de $T^* = 7.0$~s manifestado por el \textit{baseline}.
@@ -719,8 +704,8 @@ evaluado en $iat = 4.0$~s denota que el \textit{kickstarter} opera en un régime
 \begin{figure}[!ht]
   \centering
   \includegraphics[width=\linewidth]{figuras/comparacion_algoritmos.png}
-  \caption{Evaluación comparativa de desempeño entre el algoritmo de la 
-  cátedra (\textit{Kickstarter}) y nuestro diseño propuesto. Se evidencia la 
+  \caption{Evaluación comparativa de desempeño entre el algoritmo de la
+  cátedra (\textit{Kickstarter}) y nuestro diseño propuesto. Se evidencia la
   drástica reducción de las demoras y de la ocupación de buffers al explotar la
    bidireccionalidad.}
   \label{fig:comparacion-barras}
@@ -728,300 +713,90 @@ evaluado en $iat = 4.0$~s denota que el \textit{kickstarter} opera en un régime
 
 \subsection{Discusión de resultados}
 
-La interpretación analítica de la evidencia empírica recolectada permite 
-justificar las drásticas mejoras de rendimiento en función de las decisiones de 
+La interpretación analítica de la evidencia empírica recolectada permite
+justificar las drásticas mejoras de rendimiento en función de las decisiones de
 diseño arquitectónico adoptadas.
 
 \paragraph{Mecanismos de Mejora e Interpretación de Casos:}
-La inestabilidad crítica observada en el \textit{baseline} para el Caso 1 se 
+La inestabilidad crítica observada en el \textit{baseline} para el Caso 1 se
 debía al solapamiento físico de flujos concurrentes sobre el tramo común horario
- ($\texttt{node[0]} \to 7 \to 6 \to 5$), concentrando una tasa de arribo 
- agregada de 2~paq/s sobre un canal full-duplex limitado a una capacidad de 
+ ($\texttt{node[0]} \to 7 \to 6 \to 5$), concentrando una tasa de arribo
+ agregada de 2~paq/s sobre un canal full-duplex limitado a una capacidad de
  servicio de 1~paq/s. Nuestra propuesta resuelve este cuello de botella mediante
-  la bifurcación topológica. Al explotar la bidireccionalidad por medio de las 
-  sondas iniciales, el sistema detecta que el trayecto antihorario desde el 
+  la bifurcación topológica. Al explotar la bidireccionalidad por medio de las
+  sondas iniciales, el sistema detecta que el trayecto antihorario desde el
   \texttt{node[2]} demanda únicamente 3 saltos físicos frente a los 5 requeridos
-   en sentido horario, desviando dicho flujo por la izquierda. Esta separación 
-   de trayectorias distribuye la carga equitativamente, reduciendo la demora 
-   extremo a extremo en un factor de $\sim$120x al mitigar los retardos por 
+   en sentido horario, desviando dicho flujo por la izquierda. Esta separación
+   de trayectorias distribuye la carga equitativamente, reduciendo la demora
+   extremo a extremo en un factor de $\sim$120x al mitigar los retardos por
    encolamiento en los nodos intermedios.
 
-En el Caso 2, el enrutamiento rígido unidireccional concentraba los 7 flujos 
-distribuidos del anillo de forma sucesiva sobre el canal del \texttt{node[6]}, 
-saturando los buffers de manera lineal. Nuestra estrategia distribuida de 
-caminos mínimos segmenta geográficamente los flujos, reduciendo la carga 
-simultánea en el nodo más congestionado a un máximo de $\lceil 7/2 \rceil = 4$ 
-flujos. Esto desplaza el umbral de estabilidad operativa del sistema desde un 
-restrictivo $T^* = 7.0$~s a un eficiente $T^* = 4.0$~s, duplicando la capacidad 
-efectiva de absorción de tráfico de la infraestructura física sin incurrir en 
+En el Caso 2, el enrutamiento rígido unidireccional concentraba los 7 flujos
+distribuidos del anillo de forma sucesiva sobre el canal del \texttt{node[6]},
+saturando los buffers de manera lineal. Nuestra estrategia distribuida de
+caminos mínimos segmenta geográficamente los flujos, reduciendo la carga
+simultánea en el nodo más congestionado a un máximo de $\lceil 7/2 \rceil = 4$
+flujos. Esto desplaza el umbral de estabilidad operativa del sistema desde un
+restrictivo $T^* = 7.0$~s a un eficiente $T^* = 4.0$~s, duplicando la capacidad
+efectiva de absorción de tráfico de la infraestructura física sin incurrir en
 pérdidas de paquetes.
 
 \paragraph{Análisis de Bucles de Enrutamiento:}
-A lo largo de todas las simulaciones numéricas no se registró la formación de 
-bucles de ruteo (\textit{routing loops}). En el esquema \textit{baseline}, este 
-comportamiento se encuentra garantizado por el determinismo unidireccional 
-estático. En la solución propuesta, los bucles dinámicos se previenen mediante 
-dos mecanismos clave implementados en el código: primero, los mensajes de 
-control \texttt{Hello} conservan de forma estricta su inercia angular relativa 
+A lo largo de todas las simulaciones numéricas no se registró la formación de
+bucles de ruteo (\textit{routing loops}). En el esquema \textit{baseline}, este
+comportamiento se encuentra garantizado por el determinismo unidireccional
+estático. En la solución propuesta, los bucles dinámicos se previenen mediante
+dos mecanismos clave implementados en el código: primero, los mensajes de
+control \texttt{Hello} conservan de forma estricta su inercia angular relativa
 mediante el cómputo \texttt{1 - interfaz\_arribo}, anulando rebotes o retrocesos
- locales; segundo, los paquetes de datos ordinarios conmutan sus saltos 
- basándose exclusivamente en tablas locales convergidas y estáticas al 
- finalizar el periodo de sondeo, impidiendo oscilaciones inducidas por la 
+ locales; segundo, los paquetes de datos ordinarios conmutan sus saltos
+ basándose exclusivamente en tablas locales convergidas y estáticas al
+ finalizar el periodo de sondeo, impidiendo oscilaciones inducidas por la
  congestión del tráfico de datos.
 
 \paragraph{Análisis de Sensibilidad Paramétrica (Nota al Pie~4):}
 La calibración sugerida en la nota al pie 4 ---reduciendo el volumen del paquete
- a la décima parte (12,500~Bytes) en paridad con un intervalo de inter-arribo 
- diez veces menor ($iat = 0.1$~s)--- fue testeada analíticamente. Teóricamente, 
- la carga de tráfico de una red está parametrizada por la relación de bits 
- inyectados por unidad de tiempo. Al escalar linealmente ambas variables en la 
- misma proporción, la intensidad neta de tráfico del canal se conserva 
- inalterada, razón por la cual los valores medios de retardo de tránsito y 
+ a la décima parte (12,500~Bytes) en paridad con un intervalo de inter-arribo
+ diez veces menor ($iat = 0.1$~s)--- fue testeada analíticamente. Teóricamente,
+ la carga de tráfico de una red está parametrizada por la relación de bits
+ inyectados por unidad de tiempo. Al escalar linealmente ambas variables en la
+ misma proporción, la intensidad neta de tráfico del canal se conserva
+ inalterada, razón por la cual los valores medios de retardo de tránsito y
  ocupación de buffers permanecen numéricamente equivalentes. No obstante, esta
-  manipulación paramétrica ofrece una ventaja metodológica fundamental: al 
+  manipulación paramétrica ofrece una ventaja metodológica fundamental: al
   incrementar con alta frecuencia el número de eventos discretos simulados en la
-   ventana temporal fija de 200~s, el receptor recopila un volumen de muestras 
-   significativamente mayor. Esto suaviza las fluctuaciones estadísticas y 
-   garantiza una convergencia asintótica de las curvas vectoriales de demora 
+   ventana temporal fija de 200~s, el receptor recopila un volumen de muestras
+   significativamente mayor. Esto suaviza las fluctuaciones estadísticas y
+   garantiza una convergencia asintótica de las curvas vectoriales de demora
    libres de ruidos transitorios estocásticos.
 
    \paragraph{Salida imprevista de un nodo intermedio}
-Ante la salida de servicio imprevista de un nodo intermedio, ambos esquemas 
-demuestran comportamientos diferenciados. El algoritmo \textit{kickstarter} 
-carece de resiliencia, interrumpiendo permanentemente el canal horario y 
-descartando la totalidad del tráfico. Nuestra propuesta, al operar el sondeo 
+Ante la salida de servicio imprevista de un nodo intermedio, ambos esquemas
+demuestran comportamientos diferenciados. El algoritmo \textit{kickstarter}
+carece de resiliencia, interrumpiendo permanentemente el canal horario y
+descartando la totalidad del tráfico. Nuestra propuesta, al operar el sondeo
 dinámico únicamente durante el \texttt{initialize()}, experimentaría pérdidas de
- paquetes en caliente si el fallo ocurre posterior a la convergencia, 
- comportándose de manera frágil ante transitorios en régimen dinámico. 
- Sin embargo, nuestro diseño posee una ventaja competitiva clave al estar 
- conceptualmente preparado para una tolerancia a fallos activa. Bastaría con 
+ paquetes en caliente si el fallo ocurre posterior a la convergencia,
+ comportándose de manera frágil ante transitorios en régimen dinámico.
+ Sin embargo, nuestro diseño posee una ventaja competitiva clave al estar
+ conceptualmente preparado para una tolerancia a fallos activa. Bastaría con
  extender el envío de mensajes \texttt{Hello} a una cadencia periódica continua;
-  ante la desconexión de un enlace, la interrupción en las respuestas 
+  ante la desconexión de un enlace, la interrupción en las respuestas
   \texttt{Echo} forzaría a reestablecer la entrada local de la tabla a su estado
-   de contingencia ($-1$). De forma automatizada, la lógica condicional 
-   desviaría el flujo ordinario en sentido inverso hacia la interfaz opuesta 
-   activa, explotando la trayectoria alternativa del anillo y restaurando la 
+   de contingencia ($-1$). De forma automatizada, la lógica condicional
+   desviaría el flujo ordinario en sentido inverso hacia la interfaz opuesta
+   activa, explotando la trayectoria alternativa del anillo y restaurando la
    conectividad de forma 100\% transparente.
 
 \section{Tarea estrella (opcional)}
 \label{sec:estrella}
 
-\guia{%
-  Si realizaron la tarea opcional, documente la generalización a topologías
-  arbitrarias y $N$ interfaces (p.\,ej.\ \texttt{networkStar}). Explique cómo
-  detectan interfaces activas y gates desconectadas. Incluya al menos un
-  experimento adicional con figura o tabla. Si no la realizaron, elimine esta
-  sección o indique brevemente por qué quedó fuera de alcance.
-}
-
-\textit{[Contenido opcional: topología estrella, desafíos de implementación,
-resultados comparativos con el anillo.]}
-
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[scale=0.9, every node/.style={circle, draw, minimum size=5mm, font=\scriptsize}]
-    \node (c) at (0,0) {C};
-    \node (a) at (-1.5,1) {A};
-    \node (b) at (1.5,1) {B};
-    \node (d) at (-1.5,-1) {D};
-    \node (e) at (1.5,-1) {E};
-    \draw (c) -- (a) (c) -- (b) (c) -- (d) (c) -- (e);
-  \end{tikzpicture}
-  \caption{Ejemplo esquemático de topología estrella (\texttt{networkStar}).
-  Reemplace por su figura y describa cómo se adapta el algoritmo a $N$ interfaces.}
-  \label{fig:estrella}
-\end{figure}
-
-\appendix
-
-\section{Guía para tablas y gráficos con datos de OMNeT++}
-\label{ap:graficos}
-
-\guia{%
-  Este apéndice es \textbf{solo orientativo}: Les tiene que servir para saber
-  cómo pasar de la simulación a evidencia publicable. Pueden eliminarlo en 
-  la entrega final.
-}
-
-\subsection{Exportar resultados}
-
-\begin{enumerate}
-  \item Ejecute cada escenario con \textbf{semillas distintas} o repeticiones
-        suficientes si busca intervalos de confianza.
-  \item Exporte \textbf{escalares} (promedio, máximo, conteo) y \textbf{vectores}
-        (series temporales) desde el IDE o con \texttt{scavetool}.
-  \item Guarde los CSV en \texttt{figuras/datos/} y documente en el paper la
-        configuración (\texttt{omnetpp.ini}, tiempo de simulación, semilla).
-\end{enumerate}
-
-\guia{%
-  Ejemplo de flujo de trabajo: (1)~simular $\rightarrow$ (2)~exportar
-  \texttt{.sca} y \texttt{.vec} $\rightarrow$ (3)~procesar con script propio o
-  planilla $\rightarrow$ (4)~generar PDF/PNG $\rightarrow$ (5)~incluir con
-  \texttt{\textbackslash includegraphics}. Mantenga los scripts en el repositorio
-  junto al paper para reproducibilidad.
-}
-
-\subsection{Ejemplo de tabla de mejoras porcentuales}
-
-Cuando compare algoritmos, una tabla de mejoras complementa la Tab.~\ref{tab:comparacion}:
-
-\begin{table}[!ht]
-  \centering
-  \caption{Mejora relativa del algoritmo propuesto vs.\ kickstarter (ejemplo).}
-  \label{tab:mejoras}
-  \coltablesetup
-  \resizebox{\columnwidth}{!}{%
-  \begin{tabular}{@{}lrr@{}}
-    \toprule
-    \textbf{Métrica (escenario)} & \textbf{Base} & \textbf{Mej. (\%)} \\
-    \midrule
-    Demora media (Caso 1) & 0.82\,s & $-43\%$ \\
-    Saltos promedio (Caso 1) & 4.0 & $-50\%$ \\
-    Demora media (Caso 2) & 1.85\,s & $-50\%$ \\
-    Ocup. máx.\ buffer (Caso 2) & 25 pkts & $-80\%$ \\
-    \bottomrule
-  \end{tabular}%
-  }
-\end{table}
-
-\guia{%
-  Calcule mejora como $(\mathrm{baseline} - \mathrm{propuesto}) / \mathrm{baseline}
-  \times 100$ para métricas donde \textbf{menor es mejor} (demora, saltos,
-  pérdidas). Para throughput, invierta la fórmula. Explique en el texto si un
-  $-43\%$ en demora es significativo en términos absolutos.
-}
-
-\subsection{Cuándo usar cada recurso gráfico}
-
-\begin{table}[!ht]
-  \centering
-  \caption{Recursos recomendados según el tipo de evidencia.}
-  \label{tab:recursos-graficos}
-  \coltablesetup
-  \resizebox{\columnwidth}{!}{%
-  \begin{tabular}{@{}p{0.28\columnwidth}p{0.30\columnwidth}p{0.34\columnwidth}@{}}
-    \toprule
-    \textbf{Objetivo} & \textbf{Recurso} & \textbf{Ejemplo} \\
-    \midrule
-    Comparar escenarios & Tabla + barras & Tab.~\ref{tab:comparacion} \\
-    Sensibilidad param. & Curva $x$ vs.\ métrica & Fig.~\ref{fig:caso2-estabilidad} \\
-    Evolución temporal & Serie de tiempo & Fig.~\ref{fig:buffer-tiempo} \\
-    Distrib. demoras & Histograma & \textit{[si aplica]} \\
-    Topología & Diagrama de red & Fig.~\ref{fig:topologia} \\
-    \bottomrule
-  \end{tabular}%
-  }
-\end{table}
-
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=\linewidth,
-      height=4.2cm,
-      xlabel={Tiempo de simulación (s)},
-      ylabel={Ocupación buffer (pkts)},
-      xmin=0, xmax=100,
-      ymin=0,
-      grid=major,
-      legend style={font=\scriptsize},
-    ]
-      \addplot[thick, blue] coordinates {
-        (0,0)(10,2)(20,5)(30,8)(40,12)(50,15)(60,18)(70,20)(80,22)(90,24)(100,25)
-      };
-      \addlegendentry{Kickstarter}
-      \addplot[thick, orange] coordinates {
-        (0,0)(10,1)(20,2)(30,3)(40,4)(50,4)(60,5)(70,5)(80,5)(90,5)(100,5)
-      };
-      \addlegendentry{Propuesto}
-    \end{axis}
-  \end{tikzpicture}
-  \caption{Ejemplo de serie temporal: ocupación de buffer. Útil para mostrar
-  saturación o estabilidad en el Caso~2.}
-  \label{fig:buffer-tiempo}
-\end{figure}
-
-\subsection{Incluir figuras externas en \LaTeX}
-
-Para gráficos generados con Python, R, Matplotlib o el IDE de OMNeT++:
-
-\begin{small}
-\begin{verbatim}
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{figuras/mi-grafico.pdf}
-  \caption{Demora media por escenario.}
-  \label{fig:mi-grafico}
-\end{figure}
-\end{verbatim}
-\end{small}
-
-\guia{%
-  Prefiera PDF o PNG de alta resolución. En el texto, \textbf{siempre} referencie
-  la figura \textbf{antes} de que aparezca y explique qué se ve: no basta con
-  insertar el gráfico sin interpretación.
-}
-
-\section{Checklist de entrega del paper}
-\label{ap:checklist}
-
-\guia{%
-  Revise este listado antes de subir al repositorio. Borre el apéndice si ya no
-  lo necesita.
-}
-
-\begin{itemize}
-  \item Título, autores, \emph{abstract} e \emph{index terms} en inglés.
-  \item Cuerpo del artículo en español, sin cajas \texttt{\textbackslash guia\{\}}.
-  \item Respuestas explícitas a Caso~1, Caso~2 y evaluación comparativa.
-  \item Al menos \textbf{3 figuras} y \textbf{2 tablas} con datos propios
-        (no solo los ejemplos de la plantilla).
-  \item Cada conclusión respaldada por una tabla o figura citada.
-  \item Descripción del algoritmo, decisiones de diseño y detección de bucles.
-  \item Extensión final entre 6 y 8 páginas en formato de dos columnas.
-  \item Figuras con ejes, unidades, leyenda y caption descriptivo.
-  \item Bibliografía en formato consistente (IEEE-like o APA).
-\end{itemize}
-
-\subsection{Mapa entre tareas del laboratorio y secciones del paper}
-
-\begin{table}[!ht]
-  \centering
-  \caption{Correspondencia entre el enunciado y las secciones de este documento.}
-  \label{tab:mapa-enunciado}
-  \coltablesetup
-  \resizebox{\columnwidth}{!}{%
-  \begin{tabular}{@{}p{0.46\columnwidth}p{0.48\columnwidth}@{}}
-    \toprule
-    \textbf{Tarea / pregunta} & \textbf{Sección del paper} \\
-    \midrule
-    Instrumentar métricas & Sec.~\ref{sec:modelo}, Tab.~\ref{tab:metricas} \\
-    Caso 1: métricas y recursos & Sec.~\ref{sec:analisis}, Tab.~\ref{tab:caso1} \\
-    Caso 2: estabilidad & Sec.~\ref{sec:analisis}, Fig.~\ref{fig:caso2-estabilidad} \\
-    Diseño del algoritmo & Sec.~\ref{sec:diseno} \\
-    Comparación y bucles & Sec.~\ref{sec:evaluacion} \\
-    Tarea estrella (opcional) & Sec.~\ref{sec:estrella} \\
-    \bottomrule
-  \end{tabular}%
-  }
-\end{table}
+% [PENDIENTE: completar o reemplazar por 2-3 líneas indicando alcance]
 
 \section{Conclusiones}
 \label{sec:conclusiones}
 
-\guia{%
-  Sintetice en un párrafo los hallazgos del análisis (Sección~\ref{sec:analisis}),
-  las ventajas de su algoritmo (Sección~\ref{sec:evaluacion}) y aprendizajes
-  del laboratorio. Evite introducir datos nuevos; apóyese en lo ya mostrado.
-}
-
-\textit{[Conclusiones concisas y respaldadas por las figuras/tablas del paper.]}
-
-\textit{[Párrafo sugerido: ``En el análisis del kickstarter (Sección~\ref{sec:analisis})
-observamos [...] (Tab.~\ref{tab:caso1}, Fig.~\ref{fig:caso2-estabilidad}). Nuestro
-algoritmo (Sección~\ref{sec:diseno}) redujo la demora media en un X\% y evitó
-bucles mediante [...]. Como trabajo futuro proponemos [...].'']}
+% [PENDIENTE: redactar conclusiones]
 
 \section*{Agradecimientos}
 
