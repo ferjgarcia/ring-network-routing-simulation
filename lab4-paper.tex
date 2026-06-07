@@ -728,14 +728,34 @@ evaluado en $iat = 4.0$~s denota que el \textit{kickstarter} opera en un régime
 
 \subsection{Discusión de resultados}
 
-\guia{%
-  Interprete las tablas y figuras anteriores. Relacione mejoras con decisiones
-  concretas de su diseño (p.\,ej.\ balanceo de carga, ruta más corta). Mencione
-  mejoras posibles no implementadas por limitaciones de tiempo o alcance.
-}
+La interpretación analítica de la evidencia empírica recolectada permite 
+justificar las drásticas mejoras de rendimiento en función de las decisiones de 
+diseño arquitectónico adoptadas.
 
-\textit{[Discusión basada en evidencia. ¿Se observaron bucles? ¿En qué
-condiciones? ¿Cómo los detectó o evitó?]}
+\paragraph{Mecanismos de Mejora e Interpretación de Casos:}
+La inestabilidad crítica observada en el \textit{baseline} para el Caso 1 se 
+debía al solapamiento físico de flujos concurrentes sobre el tramo común horario
+ ($\texttt{node[0]} \to 7 \to 6 \to 5$), concentrando una tasa de arribo 
+ agregada de 2~paq/s sobre un canal full-duplex limitado a una capacidad de 
+ servicio de 1~paq/s. Nuestra propuesta resuelve este cuello de botella mediante
+  la bifurcación topológica. Al explotar la bidireccionalidad por medio de las 
+  sondas iniciales, el sistema detecta que el trayecto antihorario desde el 
+  \texttt{node[2]} demanda únicamente 3 saltos físicos frente a los 5 requeridos
+   en sentido horario, desviando dicho flujo por la izquierda. Esta separación 
+   de trayectorias distribuye la carga equitativamente, reduciendo la demora 
+   extremo a extremo en un factor de $\sim$120x al mitigar los retardos por 
+   encolamiento en los nodos intermedios.
+
+En el Caso 2, el enrutamiento rígido unidireccional concentraba los 7 flujos 
+distribuidos del anillo de forma sucesiva sobre el canal del \texttt{node[6]}, 
+saturando los buffers de manera lineal. Nuestra estrategia distribuida de 
+caminos mínimos segmenta geográficamente los flujos, reduciendo la carga 
+simultánea en el nodo más congestionado a un máximo de $\lceil 7/2 \rceil = 4$ 
+flujos. Esto desplaza el umbral de estabilidad operativa del sistema desde un 
+restrictivo $T^* = 7.0$~s a un eficiente $T^* = 4.0$~s, duplicando la capacidad 
+efectiva de absorción de tráfico de la infraestructura física sin incurrir en 
+pérdidas de paquetes.
+
 
 \section{Tarea estrella (opcional)}
 \label{sec:estrella}
