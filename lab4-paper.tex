@@ -785,7 +785,23 @@ La calibración sugerida en la nota al pie 4 ---reduciendo el volumen del paquet
    garantiza una convergencia asintótica de las curvas vectoriales de demora 
    libres de ruidos transitorios estocásticos.
 
-
+   \paragraph{Salida imprevista de un nodo intermedio}
+Ante la salida de servicio imprevista de un nodo intermedio, ambos esquemas 
+demuestran comportamientos diferenciados. El algoritmo \textit{kickstarter} 
+carece de resiliencia, interrumpiendo permanentemente el canal horario y 
+descartando la totalidad del tráfico. Nuestra propuesta, al operar el sondeo 
+dinámico únicamente durante el \texttt{initialize()}, experimentaría pérdidas de
+ paquetes en caliente si el fallo ocurre posterior a la convergencia, 
+ comportándose de manera frágil ante transitorios en régimen dinámico. 
+ Sin embargo, nuestro diseño posee una ventaja competitiva clave al estar 
+ conceptualmente preparado para una tolerancia a fallos activa. Bastaría con 
+ extender el envío de mensajes \texttt{Hello} a una cadencia periódica continua;
+  ante la desconexión de un enlace, la interrupción en las respuestas 
+  \texttt{Echo} forzaría a reestablecer la entrada local de la tabla a su estado
+   de contingencia ($-1$). De forma automatizada, la lógica condicional 
+   desviaría el flujo ordinario en sentido inverso hacia la interfaz opuesta 
+   activa, explotando la trayectoria alternativa del anillo y restaurando la 
+   conectividad de forma 100\% transparente.
 
 \section{Tarea estrella (opcional)}
 \label{sec:estrella}
