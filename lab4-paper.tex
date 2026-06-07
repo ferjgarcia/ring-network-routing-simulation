@@ -637,44 +637,17 @@ La lógica determinista implementada dentro de la rutina \texttt{handleMessage()
   }
 \end{table}
 
-\guia{%
-  Presente el algoritmo en tres niveles: (1)~descripción en prosa, (2)~tabla de
-  reglas o pseudocódigo, (3)~ejemplo numérico con un paquete concreto que atraviesa
-  varios nodos. Si intercambian mensajes de control, muestre el formato del
-  paquete hello/echo en una tabla.
-}
+\paragraph{3. Ejemplo numérico de traza:}
+Consideramos un paquete de datos generado en la capa de aplicación del 
+\texttt{node[2]} con destino al \texttt{node[5]}. Tras la fase de sondeo, la 
+estructura local del nodo registra: \texttt{tablaRuteo[0]} $= 5$ 
+(trayecto horario "largo") y \texttt{tablaRuteo[1]} $= 3$ 
+(trayecto antihorario "corto"). Al invocar \texttt{handleMessage()}, el algoritmo 
+evalúa que $\texttt{tablaRuteo[0]} > \texttt{tablaRuteo[1]}$, seleccionando de 
+inmediato la compuerta física $1$. El paquete es transmitido siguiendo la ruta 
+óptima $\texttt{node[2]} \to \texttt{node[3]} \to \texttt{node[4]} \to \texttt{node[5]}$, 
+requiriendo exactamente 3 saltos físicos en lugar de los 5 saltos que le imponía el \textit{baseline} estático.
 
-\textit{[Detalle el algoritmo. Ejemplo de pseudocódigo:]}
-
-\begin{table}[!ht]
-  \centering
-  \caption{Ejemplo de tabla de rutas locales en un nodo (complete con su diseño).}
-  \label{tab:rutas}
-  \coltablesetup
-  \resizebox{\columnwidth}{!}{%
-  \begin{tabular}{@{}clc@{}}
-    \toprule
-    \textbf{Destino} & \textbf{Interfaz} & \textbf{Saltos} \\
-    \midrule
-    \texttt{node[5]} & \texttt{lnk[1]} & 2 \\
-    \texttt{node[0]} & \texttt{lnk[0]} & 3 \\
-    \texttt{node[2]} & \texttt{lnk[0]} & 1 \\
-    \textit{[...]}   & \textit{[...]}  & \textit{[...]} \\
-    \bottomrule
-  \end{tabular}%
-  }
-\end{table}
-
-\begin{small}
-\begin{verbatim}
-al recibir paquete p en interfaz i:
-  si dest(p) == id_local:
-    entregar a capa app
-  sino:
-    j <- elegir_interfaz(p, tablas_locales)
-    reenviar p por interfaz j
-\end{verbatim}
-\end{small}
 
 \section{Evaluación comparativa}
 \label{sec:evaluacion}
