@@ -668,6 +668,31 @@ infraestructura base: canales full-duplex de 1~Mbps, retardos de propagación de
 
 \subsection{Resultados cuantitativos}
 
+Los datos estadísticos consolidados de manera comparativa entre el esquema 
+estático de la cátedra y la solución dinámica propuesta se exponen 
+detalladamente en la Tabla~\ref{tab:comparacion}. Asimismo, 
+la Fig.~\ref{fig:comparacion-barras} ilustra las magnitudes medias de las 
+métricas de rendimiento clave obtenidas mediante la instrumentación de 
+los receptores en escala lineal.
+
+En el escenario asimétrico del Caso 1 ($iat = 1.0$~s), los registros reflejan 
+que el enfoque dinámico reduce la demora extremo a extremo media de un valor 
+crítico de 51.16~s a un retardo mínimo estacionario de 0.42~s. En lo respectivo 
+al conteo de saltos (\textit{hop count}), el \textit{baseline} promedia 4.92 
+saltos globales afectando severamente al flujo del \texttt{node[2]} con un costo
+ de 6 saltos, mientras que el diseño propuesto estabiliza la métrica en un valor
+  uniforme de 4.00 saltos para todos los flujos concurrentes.
+
+Para el análisis de sensibilidad distribuido (Caso 2), el punto crítico 
+evaluado en $iat = 4.0$~s denota que el \textit{kickstarter} opera en un régimen
+ de saturación con demoras de 50.10~s y una ocupación máxima acumulada de 47.00 
+ paquetes en el buffer del nodo más congestionado. En contraposición, el 
+ algoritmo dinámico propuesto registra una demora media inferior al segundo 
+ (0.92~s) y una ocupación media en las colas de transmisión controlada en un 
+ pico de 2.00 paquetes. Esto sitúa el umbral crítico de estabilidad macroscópica
+  ($T^*$) de la red en $T^* = 4.0$~s para el esquema propuesto, frente al límite
+   restrictivo de $T^* = 7.0$~s manifestado por el \textit{baseline}.
+
 \begin{table*}[!ht]
   \centering
   \caption{Comparación cuantitativa: Esquema Baseline (\textit{Kickstarter}) vs. Algoritmo Propuesto.}
