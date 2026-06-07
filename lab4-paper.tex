@@ -756,6 +756,36 @@ restrictivo $T^* = 7.0$~s a un eficiente $T^* = 4.0$~s, duplicando la capacidad
 efectiva de absorción de tráfico de la infraestructura física sin incurrir en 
 pérdidas de paquetes.
 
+\paragraph{Análisis de Bucles de Enrutamiento:}
+A lo largo de todas las simulaciones numéricas no se registró la formación de 
+bucles de ruteo (\textit{routing loops}). En el esquema \textit{baseline}, este 
+comportamiento se encuentra garantizado por el determinismo unidireccional 
+estático. En la solución propuesta, los bucles dinámicos se previenen mediante 
+dos mecanismos clave implementados en el código: primero, los mensajes de 
+control \texttt{Hello} conservan de forma estricta su inercia angular relativa 
+mediante el cómputo \texttt{1 - interfaz\_arribo}, anulando rebotes o retrocesos
+ locales; segundo, los paquetes de datos ordinarios conmutan sus saltos 
+ basándose exclusivamente en tablas locales convergidas y estáticas al 
+ finalizar el periodo de sondeo, impidiendo oscilaciones inducidas por la 
+ congestión del tráfico de datos.
+
+\paragraph{Análisis de Sensibilidad Paramétrica (Nota al Pie~4):}
+La calibración sugerida en la nota al pie 4 ---reduciendo el volumen del paquete
+ a la décima parte (12,500~Bytes) en paridad con un intervalo de inter-arribo 
+ diez veces menor ($iat = 0.1$~s)--- fue testeada analíticamente. Teóricamente, 
+ la carga de tráfico de una red está parametrizada por la relación de bits 
+ inyectados por unidad de tiempo. Al escalar linealmente ambas variables en la 
+ misma proporción, la intensidad neta de tráfico del canal se conserva 
+ inalterada, razón por la cual los valores medios de retardo de tránsito y 
+ ocupación de buffers permanecen numéricamente equivalentes. No obstante, esta
+  manipulación paramétrica ofrece una ventaja metodológica fundamental: al 
+  incrementar con alta frecuencia el número de eventos discretos simulados en la
+   ventana temporal fija de 200~s, el receptor recopila un volumen de muestras 
+   significativamente mayor. Esto suaviza las fluctuaciones estadísticas y 
+   garantiza una convergencia asintótica de las curvas vectoriales de demora 
+   libres de ruidos transitorios estocásticos.
+
+
 
 \section{Tarea estrella (opcional)}
 \label{sec:estrella}
