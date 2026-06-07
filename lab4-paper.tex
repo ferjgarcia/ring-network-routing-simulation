@@ -614,6 +614,29 @@ Los nodos intermedios incrementan el contador de saltos y reenvían el paquete d
   ordinario de la aplicación elige la interfaz con menor valor de saltos; si son
    iguales, se alterna dinámicamente la compuerta para balancear la carga.
 
+\paragraph{2. Tabla de reglas de conmutación:}
+La lógica determinista implementada dentro de la rutina \texttt{handleMessage()} se consolida en la Tabla~\ref{tab:reglas-ruteo}.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Reglas de decisión para el reenvío en base a \texttt{tablaRuteo}.}
+  \label{tab:reglas-ruteo}
+  \coltablesetup
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}ccll@{}}
+    \toprule
+    \textbf{Condición T0} & \textbf{Condición T1} & \textbf{Interfaz} & \textbf{Justificación / Estado} \\
+    \midrule
+    \texttt{tablaRuteo[0]} $= -1$ & \texttt{tablaRuteo[1]} $\neq -1$ & Compuerta 1 & Contingencia ante fallas en canal 0. \\
+    \texttt{tablaRuteo[0]} $\neq -1$ & \texttt{tablaRuteo[1]} $= -1$ & Compuerta 0 & Contingencia ante fallas en canal 1. \\
+    \texttt{tablaRuteo[0]} $>$ \texttt{tablaRuteo[1]} & \texttt{tablaRuteo[1]} $\neq -1$ & Compuerta 1 & Trayecto antihorario es más corto. \\
+    \texttt{tablaRuteo[1]} $>$ \texttt{tablaRuteo[0]} & \texttt{tablaRuteo[0]} $\neq -1$ & Compuerta 0 & Trayecto horario es más corto. \\
+    \texttt{tablaRuteo[0]} $=$ \texttt{tablaRuteo[1]} & Ambos $\neq -1$ & Alternar   & Caminos idénticos. Balance dinámico. \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
 \guia{%
   Presente el algoritmo en tres niveles: (1)~descripción en prosa, (2)~tabla de
   reglas o pseudocódigo, (3)~ejemplo numérico con un paquete concreto que atraviesa
