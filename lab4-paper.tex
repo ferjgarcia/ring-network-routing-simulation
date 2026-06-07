@@ -67,27 +67,25 @@
 
   \begin{abstract}
   \noindent
-  This paper presents the preliminary results obtained from the evaluation of a
-  baseline network infrastructure in an 8-node ring topology using the OMNeT++
-  simulation framework. At this stage of the project, our objective is to
-  analyze the behavior of the kickstarter implementation provided by the course
-   staff and establish a reference point for future improvements. To this end,
-   we instrumented the network, link, and application layers in order to collect
-    performance data under different traffic conditions.
 
-  Two traffic scenarios were simulated: one involving concurrent communication
-  streams between selected nodes and another based on sustained packet
-  generation from multiple sources with varying traffic rates. The analysis
-  focuses on key network metrics, including packet delay, hop count, link
-  utilization, buffer occupancy, and overall network stability.
+  This paper presents the analysis and design of routing strategies for an
+  8-node ring network simulated in OMNeT++. We evaluate two algorithms under
+  two traffic scenarios: a baseline unidirectional strategy provided by the
+  course staff, and a dynamic bidirectional algorithm based on Hello/Echo
+  probing that computes shortest paths through both ring directions.
 
-  The results reveal important limitations of the baseline routing strategy,
-  which relies on a static unidirectional forwarding policy. Under increasing
-  traffic loads, the network exhibits uneven resource utilization and signs of
-  congestion that affect overall performance. No routing loops were observed
-  during the simulations due to the deterministic nature of the forwarding
-  mechanism. These findings provide a foundation for the design and evaluation
-  of more efficient routing solutions in subsequent stages of the project.
+  Four performance metrics were instrumented across the network, link, and
+  application layers: end-to-end packet delay, hop count, buffer occupancy,
+  and link utilization. Under the asymmetric Scenario~1, the baseline reaches
+  an average delay of 51.16\,s with unbounded buffer growth, while the proposed
+  algorithm reduces this to 0.42\,s by separating competing flows onto disjoint
+  paths. In the distributed Scenario~2, the baseline requires an inter-arrival
+  time of $T^{*}=7$\,s to achieve network stability; the proposed algorithm
+  lowers this threshold to $T^{*}=4$\,s, effectively doubling the network's
+  traffic absorption capacity. No routing loops were observed in either
+  algorithm. These results demonstrate that exploiting bidirectionality through
+  distributed topology discovery yields significant, quantifiable improvements
+  in delay, buffer utilization, and overall network stability.
 
   \end{abstract}
 
