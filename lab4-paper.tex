@@ -594,6 +594,26 @@ detallan en la Tabla~\ref{tab:formato-packet}.
 
 \subsection{Reglas de decisión}
 
+El funcionamiento lógico del algoritmo se desglosa en tres niveles 
+complementarios: descripción conceptual en prosa, modelado lógico algorítmico y 
+un ejemplo de traza numérica.
+
+\paragraph{1. Descripción en prosa:}
+En la fase de inicialización (\texttt{initialize()}), cada nodo inyecta en 
+paralelo dos sondas con la bandera \texttt{IsHello = true} y 
+\texttt{hopCount = 0} por ambas interfaces físicas ($0$ y $1$). 
+Los nodos intermedios incrementan el contador de saltos y reenvían el paquete de
+ forma rectilínea por la interfaz opuesta a la de arribo 
+ (\texttt{1 - interfaz\_arribo}), manteniendo la inercia del anillo. 
+ Al arribar al receptor exclusivo (\texttt{node[5]}), este absorbe la sonda y 
+ construye una respuesta \texttt{Echo} (\texttt{IsEcho = true}) que hereda el 
+ \texttt{hopCount} acumulado y es devuelta por la misma compuerta de ingreso con
+  destino al emisor original. Al recibir el \texttt{Echo} de retorno, el emisor 
+  lee la compuerta de entrada y asienta el costo topológico en su 
+  \texttt{tablaRuteo}. Una vez finalizada esta convergencia, el tráfico 
+  ordinario de la aplicación elige la interfaz con menor valor de saltos; si son
+   iguales, se alterna dinámicamente la compuerta para balancear la carga.
+
 \guia{%
   Presente el algoritmo en tres niveles: (1)~descripción en prosa, (2)~tabla de
   reglas o pseudocódigo, (3)~ejemplo numérico con un paquete concreto que atraviesa
