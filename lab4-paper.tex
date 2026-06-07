@@ -533,14 +533,13 @@ motivando el diseño descripto en la Sección~\ref{sec:diseno}.
 \section{Diseño del algoritmo de enrutamiento propuesto}
 \label{sec:diseno}
 
-\guia{%
-  Corresponde a la \textbf{Tarea de Diseño}. Explique \textbf{qué información}
-  usa cada nodo, \textbf{cómo} la obtiene (p.\,ej.\ paquetes hello/echo, tablas
-  locales) y \textbf{cómo} decide la interfaz de salida. Describa decisiones de
-  diseño, limitaciones y por qué su enfoque supera al baseline. Puede usar
-  pseudocódigo, diagrama de flujo o tabla de reglas. Recuerde: no use
-  \texttt{cTopology} ni iteradores de \texttt{cGate} para descubrir vecinos.
-}
+Para resolver las ineficiencias estructurales de congestión y desbalance de 
+carga identificadas en el \textit{baseline}, se diseñó un protocolo de 
+enrutamiento dinámico bidireccional basado en el sondeo activo del entorno 
+mediante mensajes de control acoplados (\texttt{Hello} y \texttt{Echo}). 
+
+  El algoritmo opera de forma distribuida y rigiéndose exclusivamente por la 
+información intercambiada a través de los canales físicos de la red.
 
 \subsection{Información disponible y estructuras de datos}
 
