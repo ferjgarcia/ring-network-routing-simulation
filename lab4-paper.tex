@@ -568,6 +568,30 @@ ausencia de información válida de enrutamiento (Tabla~\ref{tab:rutas}).
   }
 \end{table}
 
+Para recolectar estos datos de manera activa, se modificó el archivo 
+\texttt{packet.msg} definiendo campos específicos de control sobre la clase 
+\texttt{Packet}. La estructura y el formato binario de estos mensajes se 
+detallan en la Tabla~\ref{tab:formato-packet}.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Formato y campos del mensaje para el algoritmo de control.}
+  \label{tab:formato-packet}
+  \coltablesetup
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lcl@{}}
+    \toprule
+    \textbf{Campo (\texttt{packet.msg})} & \textbf{Tipo} & \textbf{Propósito / Función} \\
+    \midrule
+    \texttt{IsHello}      & \texttt{bool} & Bandera que identifica una sonda de descubrimiento directo. \\
+    \texttt{IsEcho}       & \texttt{bool} & Bandera que identifica la respuesta de confirmación desde el destino. \\
+    \texttt{HelloOrigen}  & \texttt{int}  & ID numérico del nodo generador de la sonda original. \\
+    \texttt{hopCount}     & \texttt{int}  & Contador acumulativo de los saltos físicos transitados. \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
 \subsection{Reglas de decisión}
 
 \guia{%
