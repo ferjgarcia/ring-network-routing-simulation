@@ -696,33 +696,13 @@ semillas 1--5; reportamos la media y el máximo de demora extremo a extremo.'']}
   \end{tabular}
 \end{table*}
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=\linewidth,
-      height=4.5cm,
-      ybar,
-      bar width=10pt,
-      ymin=0,
-      symbolic x coords={Caso1-Demora,Caso1-Saltos,Caso2-Demora,Caso2-Buffer},
-      xtick=data,
-      x tick label style={font=\scriptsize, rotate=30, anchor=east},
-      ylabel={Valor},
-      legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=-1},
-      enlarge x limits=0.15,
-    ]
-      \addplot coordinates {
-        (Caso1-Demora,0.72) (Caso1-Saltos,4.0) (Caso2-Demora,1.85) (Caso2-Buffer,0.65)
-      };
-      \addplot coordinates {
-        (Caso1-Demora,0.41) (Caso1-Saltos,2.0) (Caso2-Demora,0.92) (Caso2-Buffer,0.28)
-      };
-      \legend{Kickstarter, Propuesto}
-    \end{axis}
-  \end{tikzpicture}
-  \caption{Ejemplo de barras agrupadas para comparar algoritmos. Todo
-  gráfico debe tener ejes etiquetados, unidades y leyenda.}
+  \includegraphics[width=\linewidth]{figuras/comparacion_algoritmos.png}
+  \caption{Evaluación comparativa de desempeño entre el algoritmo de la 
+  cátedra (\textit{Kickstarter}) y nuestro diseño propuesto. Se evidencia la 
+  drástica reducción de las demoras y de la ocupación de buffers al explotar la
+   bidireccionalidad.}
   \label{fig:comparacion-barras}
 \end{figure}
 
