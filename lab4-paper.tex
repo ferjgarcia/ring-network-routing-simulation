@@ -543,7 +543,30 @@ información intercambiada a través de los canales físicos de la red.
 
 \subsection{Información disponible y estructuras de datos}
 
-\textit{[Describa tablas de rutas, métricas locales, mensajes de control, etc.]}
+Cada nodo mantiene una estructura de datos local minimalista denominada 
+\texttt{tablaRuteo}, modelada en el código como un arreglo estático de dos 
+entradas indexadas por la interfaz física de salida 0 o 1. 
+Cada casillero almacena un número entero que representa la distancia exacta en 
+cantidad de saltos hacia el nodo destino común (\texttt{node[5]}). Las entradas 
+se inicializan en $-1$ para actuar como un estado de control que denota la 
+ausencia de información válida de enrutamiento (Tabla~\ref{tab:rutas}).
+
+\begin{table}[!ht]
+  \centering
+  \caption{Estructura de la \texttt{tablaRuteo} local en un \texttt{node[i]}.}
+  \label{tab:rutas}
+  \coltablesetup
+  \resizebox{0.75\columnwidth}{!}{%
+  \begin{tabular}{@{}clc@{}}
+    \toprule
+    \textbf{Destino} & \textbf{Interfaz de salida} & \textbf{Saltos calculados} \\
+    \midrule
+    \texttt{node[5]} & \texttt{toLnk\$o[0]} (Horaria)     & \texttt{tablaRuteo[0]} \\
+    \texttt{node[5]} & \texttt{toLnk\$o[1]} (Antihoraria)  & \texttt{tablaRuteo[1]} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
 
 \subsection{Reglas de decisión}
 
