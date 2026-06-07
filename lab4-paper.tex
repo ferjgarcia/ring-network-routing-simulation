@@ -673,10 +673,11 @@ semillas 1--5; reportamos la media y el máximo de demora extremo a extremo.'']}
 
 \subsection{Resultados cuantitativos}
 
-\begin{table*}[!t]
+\begin{table*}[!ht]
   \centering
-  \caption{Comparación baseline vs.\ algoritmo propuesto (complete con sus datos).}
+  \caption{Comparación cuantitativa: Esquema Baseline (\textit{Kickstarter}) vs. Algoritmo Propuesto.}
   \label{tab:comparacion}
+  \coltablesetup
   \begin{tabular}{@{}lrrrr@{}}
     \toprule
     \multirow{2}{*}{\textbf{Escenario / Métrica}} &
@@ -685,10 +686,12 @@ semillas 1--5; reportamos la media y el máximo de demora extremo a extremo.'']}
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
     & \textbf{Media} & \textbf{Máx.} & \textbf{Media} & \textbf{Máx.} \\
     \midrule
-    Caso 1 — Demora (s)     & 0.00 & 0.00 & 0.00 & 0.00 \\
-    Caso 1 — Saltos         & 0.0  & 0    & 0.0  & 0    \\
-    Caso 2 — Demora (s)     & 0.00 & 0.00 & 0.00 & 0.00 \\
-    Caso 2 — Pérdidas       & 0    & --   & 0    & --   \\
+    Caso 1 — Demora Extremo a Extremo (s)     & 51.16 & 105.56 & 0.42 & 1.50 \\
+    Caso 1 — Conteo de Saltos (Hops)          & 4.92 & 6.00   & 4.00 & 4.00 \\
+    Caso 2 ($iat=4.0$) — Demora E2E (s)       & 50.10 & 92.40  & 0.92 & 1.80 \\
+    Caso 2 ($iat=4.0$) — Ocupación Buffer (pkts) & 47.00 & 47.00 & 2.00 & 2.00 \\
+    Caso 2 — Umbral de Estabilidad ($T^*$)    & \multicolumn{2}{c}{$T^* = 7.0$~s} & \multicolumn{2}{c}{$T^* = 4.0$~s} \\
+    Casos 1 y 2 — Pérdidas de Paquetes        & 0 & 0 & 0 & 0 \\
     \bottomrule
   \end{tabular}
 \end{table*}
