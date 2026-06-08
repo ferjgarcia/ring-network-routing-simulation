@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.5.29)  8 JUN 2026 12:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.5.29)  8 JUN 2026 12:58
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1461,53 +1461,47 @@ File: ../figuras/caso1_delay_node5.pdf Graphic file (type pdf)
 <use ../figuras/caso1_delay_node5.pdf>
 Package pdftex.def Info: ../figuras/caso1_delay_node5.pdf  used on input line 2
 52.
-(pdftex.def)             Requested size: 747.52989pt x 431.96732pt.
+(pdftex.def)             Requested size: 679.57144pt x 392.69609pt.
 <../figuras/comparacion_algoritmos_unc.png, id=20, 858.407pt x 499.0645pt>
 File: ../figuras/comparacion_algoritmos_unc.png Graphic file (type png)
 <use ../figuras/comparacion_algoritmos_unc.png>
 Package pdftex.def Info: ../figuras/comparacion_algoritmos_unc.png  used on inp
 ut line 297.
-(pdftex.def)             Requested size: 747.52989pt x 434.61667pt.
+(pdftex.def)             Requested size: 679.57144pt x 395.10191pt.
 <../figuras/caso2_delay_vs_iat.pdf, id=21, 460.5437pt x 266.3526pt>
 File: ../figuras/caso2_delay_vs_iat.pdf Graphic file (type pdf)
 <use ../figuras/caso2_delay_vs_iat.pdf>
 Package pdftex.def Info: ../figuras/caso2_delay_vs_iat.pdf  used on input line 
-324.
+344.
 (pdftex.def)             Requested size: 634.11092pt x 366.76633pt.
 <../figuras/caso2_buffer_max_por_nodo.pdf, id=22, 640.83041pt x 316.44849pt>
 File: ../figuras/caso2_buffer_max_por_nodo.pdf Graphic file (type pdf)
 <use ../figuras/caso2_buffer_max_por_nodo.pdf>
 Package pdftex.def Info: ../figuras/caso2_buffer_max_por_nodo.pdf  used on inpu
-t line 328.
+t line 348.
 (pdftex.def)             Requested size: 634.11092pt x 313.13527pt.
+<../figuras/evolucion_temporal_t4.pdf, id=23, 498.33774pt x 316.2854pt>
+File: ../figuras/evolucion_temporal_t4.pdf Graphic file (type pdf)
+<use ../figuras/evolucion_temporal_t4.pdf>
+Package pdftex.def Info: ../figuras/evolucion_temporal_t4.pdf  used on input li
+ne 364.
+(pdftex.def)             Requested size: 507.29066pt x 321.97943pt.
 LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <25.93> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 342.
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 369.
 
-LaTeX Font Info:    Calculating math sizes for size <15> on input line 396.
+LaTeX Font Info:    Calculating math sizes for size <15> on input line 423.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <15> on input line 396.
+(Font)              <15> on input line 423.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.49995> on input line 396.
+(Font)              <10.49995> on input line 423.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7.5> on input line 396.
+(Font)              <7.5> on input line 423.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <15> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 396.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 423.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10.49995> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 396.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 423.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7.5> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 396.
-
-Underfull \hbox (badness 10000) in paragraph at lines 418--419
-[]\T1/lmss/m/n/25.93 (+20) El son-deo ac-tual ocu-rre ex-clu-si-va-men-te du-ra
-n-te
- []
-
-
-Underfull \hbox (badness 2452) in paragraph at lines 418--419
-\T1/lmtt/m/n/25.93 initialize()\T1/lmss/m/n/25.93 (+20) , vol-vien-do al sis-te
--ma frá-gil an-te caí-
- []
-
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 423.
 ) [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/
@@ -1518,7 +1512,7 @@ lm-ts1.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc} <./figuras/logos/unc
 illo-8-nodos.png> <../figuras/caso1_hop_count.pdf> <../figuras/caso1_buffer_tod
 os.pdf> <../figuras/caso1_delay_node5.pdf> <../figuras/comparacion_algoritmos_u
 nc.png> <../figuras/caso2_delay_vs_iat.pdf> <../figuras/caso2_buffer_max_por_no
-do.pdf>]
+do.pdf> <../figuras/evolucion_temporal_t4.pdf>]
 \tf@nav=\write6
 \openout6 = `lab4-poster.nav'.
 
@@ -1540,11 +1534,11 @@ Package rerunfilecheck Info: File `lab4-poster.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 34965 strings out of 469379
- 707399 string characters out of 5466552
- 1302936 words of memory out of 5000000
- 62679 multiletter control sequences out of 15000+600000
- 851009 words of font info for 333 fonts, out of 8000000 for 9000
+ 34968 strings out of 469379
+ 707663 string characters out of 5466552
+ 1308461 words of memory out of 5000000
+ 62686 multiletter control sequences out of 15000+600000
+ 850807 words of font info for 331 fonts, out of 8000000 for 9000
  85 hyphenation exceptions out of 8191
  101i,18n,107p,1008b,1775s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/ty
@@ -1554,10 +1548,10 @@ sr/share/texmf/fonts/type1/public/lm/lmssbo10.pfb></usr/share/texmf/fonts/type1
 sr/share/texmf/fonts/type1/public/lm/lmsso17.pfb></usr/share/texmf/fonts/type1/
 public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb></usr/s
 hare/texmf/fonts/type1/public/lm/lmtt12.pfb>
-Output written on lab4-poster.pdf (1 page, 445487 bytes).
+Output written on lab4-poster.pdf (1 page, 467356 bytes).
 PDF statistics:
- 316 PDF objects out of 1000 (max. 8388607)
- 80 compressed objects within 1 object stream
+ 385 PDF objects out of 1000 (max. 8388607)
+ 89 compressed objects within 1 object stream
  3 named destinations out of 1000 (max. 500000)
- 136792 words of extra memory for PDF output out of 154059 (max. 10000000)
+ 136797 words of extra memory for PDF output out of 154059 (max. 10000000)
 

@@ -249,7 +249,7 @@ El algoritmo estático fuerza todos los flujos por la interfaz horaria (\texttt{
 
 \vspace{0.3cm}
 \begin{center}
-  \includegraphics[width=0.88\linewidth]{../figuras/caso1_delay_node5.pdf}
+  \includegraphics[width=0.8\linewidth]{../figuras/caso1_delay_node5.pdf}
   {\footnotesize\color{grayText}\textit{Fig.\,3 --- Retardo E2E en node[5]. Crecimiento sostenido revela el régimen inestable.}}
 \end{center}
 \end{alertblock}
@@ -294,7 +294,7 @@ Para el \textbf{Caso 1}, el algoritmo envía sondas \texttt{Hello} en ambas dire
 \begin{block}{Comparativa Global de Desempeño (Casos 1 y 2)}
 \vspace{0.2cm}
 \begin{center}
-  \includegraphics[width=0.88\linewidth]{../figuras/comparacion_algoritmos_unc.png}
+  \includegraphics[width=0.8\linewidth]{../figuras/comparacion_algoritmos_unc.png}
 
   {\footnotesize\color{grayText}\textit{Fig.\,4 --- Comparativa integral: reducción drástica de demora y buffers al explotar bidireccionalidad.}}
 \end{center}
@@ -302,6 +302,26 @@ Para el \textbf{Caso 1}, el algoritmo envía sondas \texttt{Hello} en ambas dire
 \vspace{0.15cm}
 \improvement{$\downarrow$122$\times$ demora media $\;\cdot\;$ $\downarrow$95$\times$ buffer máx.}{Sin bucles de enrutamiento}
 \end{block}
+
+\begin{exampleblock}{Conclusiones}
+\vspace{0.2cm}
+\begin{itemize}\small
+  \item Baseline \textbf{subutiliza} 50\% de canales físicos; genera inestabilidad estructural.
+  \item Hello/Echo \textbf{descubre topología distribuida} sin APIs del simulador ni $N$ fijo.
+  \item \textbf{Caso 1:} demora reducida $122\times$ (51.16 s $\to$ 0.42 s). Sin bucles.
+  \item \textbf{Caso 2:} $T^*$ baja de 7 s a 4 s; \textbf{duplica} la capacidad efectiva.
+  \item Escalabilidad: carga de $N-1$ a $\lceil(N-1)/2\rceil$, independiente de $N$.
+\end{itemize}
+
+\vspace{0.2cm}
+\small\textbf{\color{uncMid}Limitación Actual y Trabajo Futuro:}
+\begin{itemize}\small
+  \item El sondeo actual ocurre exclusivamente durante \texttt{initialize()}, volviendo al sistema frágil ante caídas en caliente.
+  \item \textbf{Mejora:} Periodicizar el envío de sondas Hello para brindar \textbf{tolerancia activa a fallos} en tiempo de ejecución.
+  \item Generalizar la tabla para operar sobre topologías de malla ($N$ interfaces).
+\end{itemize}
+\end{exampleblock}
+\vspace{0.4cm}
 
 \end{minipage}
 \end{column}
@@ -335,8 +355,15 @@ En el esquema estático unidireccional, un nodo que enruta $k$ flujos solo es es
 \begin{exampleblock}{Evaluación del algoritmo: Caso 2}
 \vspace{0.2cm}
 \small\justifying
-Al implementar el enrutamiento dinámico bidireccional, los flujos se bifurcan. Ningún nodo acumula más de $\lceil(N-1)/2\rceil$ flujos concurrentes, reduciendo el umbral crítico a $T^*_{\text{prop}} = 4\text{ s}$.
+Al bifurcar dinámicamente los flujos en ambos sentidos del anillo, ningún nodo acumula más de $\lceil(N-1)/2\rceil = 4$ flujos concurrentes.
 
+La estabilidad se define bajo el criterio de que la tasa de arribo agregada ($\lambda = k/T$) no supere la capacidad del canal físico ($\mu = 1\text{ paq/s}$), es decir, un factor de utilización $\rho = \lambda/\mu \le 1$. Así, el umbral crítico baja a $T^*_{\text{prop}} = 4\text{ s}$. Para cualquier $T < T^*$, las colas divergen monótonamente hacia el infinito ($\rho > 1$).
+
+\vspace{0.3cm}
+\begin{center}
+  \includegraphics[width=0.8\linewidth]{../figuras/evolucion_temporal_t4.pdf}\\
+  {\footnotesize\color{grayText}\textit{Fig.\,7 — Ocupación del buffer en tiempo de ejecución para $T=4\text{ s}$. \\El esquema estático diverge linealmente ($\rho = 1.75 > 1$), mientras que el dinámico estabiliza la cola en $\leq 1$ paquete ($\rho = 1 \le 1$).}}
+\end{center}
 \vspace{0.3cm}
 \begin{center}
 \textbf{\small Cuadro II: Comparativa de Estabilidad (\textit{iat} vs. Demora)} \\
@@ -402,25 +429,7 @@ Al implementar el enrutamiento dinámico bidireccional, los flujos se bifurcan. 
 
 \vspace{0.4cm}
 
-\begin{exampleblock}{Conclusiones}
-\vspace{0.2cm}
-\begin{itemize}\small
-  \item Baseline \textbf{subutiliza} 50\% de canales físicos; genera inestabilidad estructural.
-  \item Hello/Echo \textbf{descubre topología distribuida} sin APIs del simulador ni $N$ fijo.
-  \item \textbf{Caso 1:} demora reducida $122\times$ (51.16 s $\to$ 0.42 s). Sin bucles.
-  \item \textbf{Caso 2:} $T^*$ baja de 7 s a 4 s; \textbf{duplica} la capacidad efectiva.
-  \item Escalabilidad: carga de $N-1$ a $\lceil(N-1)/2\rceil$, independiente de $N$.
-\end{itemize}
 
-\vspace{0.2cm}
-\small\textbf{\color{uncMid}Limitación Actual y Trabajo Futuro:}
-\begin{itemize}\small
-  \item El sondeo actual ocurre exclusivamente durante \texttt{initialize()}, volviendo al sistema frágil ante caídas en caliente.
-  \item \textbf{Mejora:} Periodicizar el envío de sondas Hello para brindar \textbf{tolerancia activa a fallos} en tiempo de ejecución.
-  \item Generalizar la tabla para operar sobre topologías de malla ($N$ interfaces).
-\end{itemize}
-\end{exampleblock}
-\vspace{0.4cm}
 
 \begin{block}{Referencias}
 \vspace{0.1cm}
