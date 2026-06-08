@@ -6,7 +6,7 @@
 %   pdflatex lab4-paper.tex
 %   pdflatex lab4-paper.tex
 %
-% Carpeta figuras/: PDF/PNG exportados desde OMNeT++ o scripts Python.
+% Carpeta ../figuras/: PDF/PNG exportados desde OMNeT++ o scripts Python.
 % =============================================================================
 
 \documentclass[10pt,letterpaper,twocolumn]{article}
@@ -150,7 +150,7 @@ Para evaluar el impacto de las políticas de enrutamiento, el sistema se modeló
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.8\linewidth]{figuras/topologia-anillo-8-nodos.png}
+  \includegraphics[width=0.8\linewidth]{../figuras/topologia-anillo-8-nodos.png}
   \caption{Topología en anillo de 8 nodos exportada desde la interfaz gráfica
             del entorno de simulación OMNeT++.}
   \label{fig:topologia}
@@ -311,7 +311,7 @@ ocupación de buffer en cada \texttt{lnk[0].queue} y utilización de enlace en c
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.90\linewidth]{figuras/caso1_hop_count.pdf}
+  \includegraphics[width=0.90\linewidth]{../figuras/caso1_hop_count.pdf}
   \caption{Distribución del conteo de saltos en \texttt{node[5]}, Caso~1.
            Los 106~paquetes con 4~saltos provienen de \texttt{node[0]};
            los 90~con 6~saltos, de \texttt{node[2]}.}
@@ -332,7 +332,7 @@ permanecieron completamente ociosos.
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.90\linewidth]{figuras/caso1_buffer_todos.pdf}
+  \includegraphics[width=0.90\linewidth]{../figuras/caso1_buffer_todos.pdf}
   \caption{Ocupación del buffer de salida (\texttt{lnk[0].queue}) por nodo,
            Caso~1. El nodo cuello de botella crece sin cota
            (máx.\ 190~pkts); el resto permanece acotado en 1~pkt.}
@@ -346,7 +346,7 @@ superar los 100~s al final de la simulación.
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.90\linewidth]{figuras/caso1_delay_node5.pdf}
+  \includegraphics[width=0.90\linewidth]{../figuras/caso1_delay_node5.pdf}
   \caption{Retardo E2E en \texttt{node[5]}, Caso~1
            (media: 51.16~s, máx.: 105.56~s).
            El crecimiento sostenido refleja la acumulación indefinida
@@ -425,7 +425,7 @@ mínimo necesario para el sistema completo.
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.90\linewidth]{figuras/caso2_buffer_max_por_nodo.pdf}
+  \includegraphics[width=0.90\linewidth]{../figuras/caso2_buffer_max_por_nodo.pdf}
   \caption{Buffer máximo por nodo según \texttt{interArrivalTime}~$T$,
            Caso~2. Cada nodo se estabiliza cuando $T$ iguala su número
            de flujos acumulados; \texttt{node[6]} es el último en
@@ -474,7 +474,7 @@ estacionario.
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.90\linewidth]{figuras/caso2_delay_vs_iat.pdf}
+  \includegraphics[width=0.90\linewidth]{../figuras/caso2_delay_vs_iat.pdf}
   \caption{Demora media E2E en \texttt{node[5]} vs.\
            \texttt{interArrivalTime}~$T$, Caso~2.
            La caída pronunciada entre $T=6$\,s y $T^*=7$\,s marca
@@ -695,7 +695,7 @@ evaluado en $iat = 4.0$~s denota que el \textit{kickstarter} opera en un régime
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.90\linewidth]{figuras/comparacion_algoritmos.png}
+  \includegraphics[width=0.90\linewidth]{../figuras/comparacion_algoritmos.png}
   \caption{Evaluación comparativa de desempeño entre el algoritmo de la
   cátedra (\textit{Kickstarter}) y nuestro diseño propuesto. Se evidencia la
   drástica reducción de las demoras y de la ocupación de buffers al explotar la
