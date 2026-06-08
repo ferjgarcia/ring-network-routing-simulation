@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.5.29)  8 JUN 2026 02:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.5.29)  8 JUN 2026 12:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1103,8 +1103,8 @@ Package pdfcol Info: New color stack `tcb@breakable' = 1 on input line 23.
 \tcb@totalupperbox=\box98
 \tcb@totallowerbox=\box99
 )
-LaTeX Font Info:    Trying to load font information for T1+lmss on input line 1
-04.
+LaTeX Font Info:    Trying to load font information for T1+lmss on input line 9
+9.
 
 (/usr/share/texmf/tex/latex/lm/t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -1121,24 +1121,24 @@ Package babel Info: 'spanish' activates 'spanish' shorthands.
 )
 \openout1 = `lab4-poster.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1196,58 +1196,58 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring OFF on input line 104.
+Package hyperref Info: Link coloring OFF on input line 99.
 
 (./lab4-poster.out) (./lab4-poster.out)
 \@outlinefile=\write5
 \openout5 = `lab4-poster.out'.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/lmr/m/n --> OT1/cmss/m/n on input line 104.
+(Font)                  OT1/lmr/m/n --> OT1/cmss/m/n on input line 99.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/lmr/bx/n --> OT1/cmss/b/n on input line 104.
+(Font)                  OT1/lmr/bx/n --> OT1/cmss/b/n on input line 99.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 104.
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 99.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/lmss/b/n on input line 104.
+(Font)                  OT1/cmss/b/n --> OT1/lmss/b/n on input line 99.
 \symnumbers=\mathgroup6
 \sympureletters=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/lmss/m/n --> T1/lmr/m/n on input line 104.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 104.
+(Font)                  OT1/lmss/m/n --> T1/lmr/m/n on input line 99.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/lmr/bx/n --> T1/lmss/b/n on input line 104.
+(Font)                  OT1/lmr/bx/n --> T1/lmss/b/n on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/lmr/bx/n --> T1/lmss/b/n on input line 104.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 104.
+(Font)                  OT1/lmr/bx/n --> T1/lmss/b/n on input line 99.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/lmss/m/n --> T1/lmss/m/n on input line 104.
+(Font)                  OT1/lmss/m/n --> T1/lmss/m/n on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/lmss/bx/n --> T1/lmss/m/n on input line 104.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 104.
+(Font)                  OT1/lmss/bx/n --> T1/lmss/m/n on input line 99.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/lmr/m/it --> T1/lmss/m/it on input line 104.
+(Font)                  OT1/lmr/m/it --> T1/lmss/m/it on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/lmr/bx/it --> T1/lmss/m/it on input line 104.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 104.
+(Font)                  OT1/lmr/bx/it --> T1/lmss/m/it on input line 99.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 104.
+(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 104.
+(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 99.
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 104.
+(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 99.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 104.
+(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/lmss/b/n --> T1/lmr/b/n on input line 104.
+(Font)                  OT1/lmss/b/n --> T1/lmr/b/n on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  T1/lmss/b/n --> T1/lmss/b/n on input line 104.
+(Font)                  T1/lmss/b/n --> T1/lmss/b/n on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 104.
+(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 104.
+(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  T1/lmtt/m/n --> T1/lmtt/b/n on input line 104.
+(Font)                  T1/lmtt/m/n --> T1/lmtt/b/n on input line 99.
 
 (/usr/share/texlive/texmf-dist/tex/latex/translator/translator-basic-dictionary
 -English.dict
@@ -1273,15 +1273,15 @@ Dictionary: translator-numbers-dictionary, Language: English
 ry-English.dict
 Dictionary: translator-theorem-dictionary, Language: English 
 )
-LaTeX Info: Redefining \. on input line 104.
-LaTeX Info: Redefining \% on input line 104.
-LaTeX Info: Redefining \microtypecontext on input line 104.
-Package microtype Info: Applying patch `item' on input line 104.
-Package microtype Info: Applying patch `toc' on input line 104.
-Package microtype Info: Applying patch `eqnum' on input line 104.
-Package microtype Info: Applying patch `footnote' on input line 104.
-Package microtype Info: Applying patch `verbatim' on input line 104.
-LaTeX Info: Redefining \microtypesetup on input line 104.
+LaTeX Info: Redefining \. on input line 99.
+LaTeX Info: Redefining \% on input line 99.
+LaTeX Info: Redefining \microtypecontext on input line 99.
+Package microtype Info: Applying patch `item' on input line 99.
+Package microtype Info: Applying patch `toc' on input line 99.
+Package microtype Info: Applying patch `eqnum' on input line 99.
+Package microtype Info: Applying patch `footnote' on input line 99.
+Package microtype Info: Applying patch `verbatim' on input line 99.
+LaTeX Info: Redefining \microtypesetup on input line 99.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1351,22 +1351,22 @@ LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <15.55> not available
 <figuras/logos/unc-escudo-0.png, id=13, 398.9304pt x 126.7134pt>
 File: figuras/logos/unc-escudo-0.png Graphic file (type png)
 <use figuras/logos/unc-escudo-0.png>
-Package pdftex.def Info: figuras/logos/unc-escudo-0.png  used on input line 14.
+Package pdftex.def Info: figuras/logos/unc-escudo-0.png  used on input line 13.
 
 (pdftex.def)             Requested size: 469.8149pt x 149.23627pt.
 <figuras/logos/Logo_FAMAF_blanco.png, id=15, 881.2925pt x 517.935pt>
 File: figuras/logos/Logo_FAMAF_blanco.png Graphic file (type png)
 <use figuras/logos/Logo_FAMAF_blanco.png>
 Package pdftex.def Info: figuras/logos/Logo_FAMAF_blanco.png  used on input lin
-e 25.
+e 22.
 (pdftex.def)             Requested size: 469.8149pt x 276.10855pt.
 
-Overfull \hbox (56.90549pt too wide) in paragraph at lines 27--27
+Overfull \hbox (56.90549pt too wide) in paragraph at lines 24--24
 [][]  
  []
 
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5
-6.
+2.
 (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -1374,29 +1374,29 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Calculating math sizes for size <25.93> on input line 58.
+LaTeX Font Info:    Calculating math sizes for size <25.93> on input line 54.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <25.93> on input line 58.
+(Font)              <25.93> on input line 54.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <18.15091> on input line 58.
+(Font)              <18.15091> on input line 54.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12.965> on input line 58.
+(Font)              <12.965> on input line 54.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <25.93> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 58.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 54.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <18.15091> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 58.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 54.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <12.965> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 58.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 54.
 <../figuras/topologia-anillo-8-nodos.png, id=16, 289.08pt x 285.065pt>
 File: ../figuras/topologia-anillo-8-nodos.png Graphic file (type png)
 <use ../figuras/topologia-anillo-8-nodos.png>
 Package pdftex.def Info: ../figuras/topologia-anillo-8-nodos.png  used on input
- line 67.
+ line 63.
 (pdftex.def)             Requested size: 493.51991pt x 486.69196pt.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <21.6> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 71.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 67.
 LaTeX Font Info:    Trying to load font information for TS1+lmss on input line 
-108.
+104.
 
 (/usr/share/texmf/tex/latex/lm/ts1lmss.fd
 File: ts1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -1406,101 +1406,104 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <25.93> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 131.
-LaTeX Font Info:    Calculating math sizes for size <21.6> on input line 159.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 127.
+LaTeX Font Info:    Calculating math sizes for size <21.6> on input line 155.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <21.6> on input line 159.
+(Font)              <21.6> on input line 155.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <15.11993> on input line 159.
+(Font)              <15.11993> on input line 155.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.8> on input line 159.
+(Font)              <10.8> on input line 155.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <15.11993> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 159.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 155.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10.8> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 159.
-LaTeX Font Info:    Calculating math sizes for size <37.33> on input line 214.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 155.
+LaTeX Font Info:    Calculating math sizes for size <37.33> on input line 206.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <37.33> on input line 214.
+(Font)              <37.33> on input line 206.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <26.13087> on input line 214.
+(Font)              <26.13087> on input line 206.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <18.665> on input line 214.
+(Font)              <18.665> on input line 206.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <37.33> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 214.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 206.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <26.13087> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 214.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 206.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <18.665> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 214.
-LaTeX Font Info:    Calculating math sizes for size <34> on input line 242.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 206.
+LaTeX Font Info:    Calculating math sizes for size <34> on input line 234.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <34> on input line 242.
+(Font)              <34> on input line 234.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <23.7999> on input line 242.
+(Font)              <23.7999> on input line 234.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <17> on input line 242.
+(Font)              <17> on input line 234.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <34> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 242.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 234.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <23.7999> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 242.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 234.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <17> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 242.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 234.
 <../figuras/caso1_hop_count.pdf, id=17, 388.16895pt x 244.1785pt>
 File: ../figuras/caso1_hop_count.pdf Graphic file (type pdf)
 <use ../figuras/caso1_hop_count.pdf>
-Package pdftex.def Info: ../figuras/caso1_hop_count.pdf  used on input line 249
+Package pdftex.def Info: ../figuras/caso1_hop_count.pdf  used on input line 241
 .
 (pdftex.def)             Requested size: 407.73769pt x 256.49557pt.
 <../figuras/caso1_buffer_todos.pdf, id=18, 496.57394pt x 280.26707pt>
 File: ../figuras/caso1_buffer_todos.pdf Graphic file (type pdf)
 <use ../figuras/caso1_buffer_todos.pdf>
 Package pdftex.def Info: ../figuras/caso1_buffer_todos.pdf  used on input line 
-253.
+245.
 (pdftex.def)             Requested size: 407.73769pt x 230.12839pt.
 <../figuras/caso1_delay_node5.pdf, id=19, 460.43895pt x 266.06905pt>
 File: ../figuras/caso1_delay_node5.pdf Graphic file (type pdf)
 <use ../figuras/caso1_delay_node5.pdf>
 Package pdftex.def Info: ../figuras/caso1_delay_node5.pdf  used on input line 2
-60.
+52.
 (pdftex.def)             Requested size: 747.52989pt x 431.96732pt.
 <../figuras/comparacion_algoritmos_unc.png, id=20, 858.407pt x 499.0645pt>
 File: ../figuras/comparacion_algoritmos_unc.png Graphic file (type png)
 <use ../figuras/comparacion_algoritmos_unc.png>
 Package pdftex.def Info: ../figuras/comparacion_algoritmos_unc.png  used on inp
-ut line 305.
-(pdftex.def)             Requested size: 722.04709pt x 419.79768pt.
+ut line 297.
+(pdftex.def)             Requested size: 747.52989pt x 434.61667pt.
 <../figuras/caso2_delay_vs_iat.pdf, id=21, 460.5437pt x 266.3526pt>
 File: ../figuras/caso2_delay_vs_iat.pdf Graphic file (type pdf)
 <use ../figuras/caso2_delay_vs_iat.pdf>
 Package pdftex.def Info: ../figuras/caso2_delay_vs_iat.pdf  used on input line 
-338.
+324.
 (pdftex.def)             Requested size: 634.11092pt x 366.76633pt.
 <../figuras/caso2_buffer_max_por_nodo.pdf, id=22, 640.83041pt x 316.44849pt>
 File: ../figuras/caso2_buffer_max_por_nodo.pdf Graphic file (type pdf)
 <use ../figuras/caso2_buffer_max_por_nodo.pdf>
 Package pdftex.def Info: ../figuras/caso2_buffer_max_por_nodo.pdf  used on inpu
-t line 342.
+t line 328.
 (pdftex.def)             Requested size: 634.11092pt x 313.13527pt.
-LaTeX Font Info:    Calculating math sizes for size <15> on input line 399.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <15> on input line 399.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.49995> on input line 399.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7.5> on input line 399.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <15> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 399.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10.49995> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 399.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7.5> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 399.
+LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <25.93> not available
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 342.
 
-Underfull \hbox (badness 10000) in paragraph at lines 421--422
+LaTeX Font Info:    Calculating math sizes for size <15> on input line 396.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <15> on input line 396.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.49995> on input line 396.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7.5> on input line 396.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <15> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 396.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10.49995> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 396.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7.5> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 396.
+
+Underfull \hbox (badness 10000) in paragraph at lines 418--419
 []\T1/lmss/m/n/25.93 (+20) El son-deo ac-tual ocu-rre ex-clu-si-va-men-te du-ra
 n-te
  []
 
 
-Underfull \hbox (badness 2452) in paragraph at lines 421--422
+Underfull \hbox (badness 2452) in paragraph at lines 418--419
 \T1/lmtt/m/n/25.93 initialize()\T1/lmss/m/n/25.93 (+20) , vol-vien-do al sis-te
 -ma frá-gil an-te caí-
  []
@@ -1510,12 +1513,12 @@ Underfull \hbox (badness 2452) in paragraph at lines 421--422
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/
 dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/sha
 re/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/
-lm-ts1.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fon
-ts/enc/dvips/lm/lm-mathex.enc} <./figuras/logos/unc-escudo-0.png> <./figuras/lo
-gos/Logo_FAMAF_blanco.png> <../figuras/topologia-anillo-8-nodos.png> <../figura
-s/caso1_hop_count.pdf> <../figuras/caso1_buffer_todos.pdf> <../figuras/caso1_de
-lay_node5.pdf> <../figuras/comparacion_algoritmos_unc.png> <../figuras/caso2_de
-lay_vs_iat.pdf> <../figuras/caso2_buffer_max_por_nodo.pdf>]
+lm-ts1.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc} <./figuras/logos/unc
+-escudo-0.png> <./figuras/logos/Logo_FAMAF_blanco.png> <../figuras/topologia-an
+illo-8-nodos.png> <../figuras/caso1_hop_count.pdf> <../figuras/caso1_buffer_tod
+os.pdf> <../figuras/caso1_delay_node5.pdf> <../figuras/comparacion_algoritmos_u
+nc.png> <../figuras/caso2_delay_vs_iat.pdf> <../figuras/caso2_buffer_max_por_no
+do.pdf>]
 \tf@nav=\write6
 \openout6 = `lab4-poster.nav'.
 
@@ -1525,8 +1528,7 @@ lay_vs_iat.pdf> <../figuras/caso2_buffer_max_por_nodo.pdf>]
 \tf@snm=\write8
 \openout8 = `lab4-poster.snm'.
 
-
-(./lab4-poster.aux
+ (./lab4-poster.aux
 LaTeX Info: Redefining \. on input line 7.
 LaTeX Info: Redefining \% on input line 7.
 )
@@ -1538,24 +1540,24 @@ Package rerunfilecheck Info: File `lab4-poster.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 34969 strings out of 469379
- 707543 string characters out of 5466552
- 1297059 words of memory out of 5000000
- 62685 multiletter control sequences out of 15000+600000
- 848057 words of font info for 331 fonts, out of 8000000 for 9000
+ 34965 strings out of 469379
+ 707399 string characters out of 5466552
+ 1302936 words of memory out of 5000000
+ 62679 multiletter control sequences out of 15000+600000
+ 851009 words of font info for 333 fonts, out of 8000000 for 9000
  85 hyphenation exceptions out of 8191
  101i,18n,107p,1008b,1775s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/ty
-pe1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/lmss12.pfb></u
-sr/share/texmf/fonts/type1/public/lm/lmss17.pfb></usr/share/texmf/fonts/type1/p
-ublic/lm/lmssbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsso12.pfb></usr
-/share/texmf/fonts/type1/public/lm/lmsso17.pfb></usr/share/texmf/fonts/type1/pu
-blic/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb></usr/sha
-re/texmf/fonts/type1/public/lm/lmtt12.pfb>
-Output written on lab4-poster.pdf (1 page, 416738 bytes).
+</usr/share/texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/ty
+pe1/public/lm/lmss12.pfb></usr/share/texmf/fonts/type1/public/lm/lmss17.pfb></u
+sr/share/texmf/fonts/type1/public/lm/lmssbo10.pfb></usr/share/texmf/fonts/type1
+/public/lm/lmssbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsso12.pfb></u
+sr/share/texmf/fonts/type1/public/lm/lmsso17.pfb></usr/share/texmf/fonts/type1/
+public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb></usr/s
+hare/texmf/fonts/type1/public/lm/lmtt12.pfb>
+Output written on lab4-poster.pdf (1 page, 445487 bytes).
 PDF statistics:
- 317 PDF objects out of 1000 (max. 8388607)
- 81 compressed objects within 1 object stream
+ 316 PDF objects out of 1000 (max. 8388607)
+ 80 compressed objects within 1 object stream
  3 named destinations out of 1000 (max. 500000)
- 134744 words of extra memory for PDF output out of 154059 (max. 10000000)
+ 136792 words of extra memory for PDF output out of 154059 (max. 10000000)
 

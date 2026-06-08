@@ -55,7 +55,7 @@
 \setbeamercolor{block title}{fg=pureWhite, bg=uncMid}
 \setbeamercolor{block body}{fg=grayText, bg=blockBg}
 
-% Bloques de alerta (Caso 1 - Azul oscuro)
+% Bloques de alerta (Caso 1 y 2 - Azul oscuro)
 \setbeamercolor{block title alerted}{fg=pureWhite, bg=uncBlue}
 \setbeamercolor{block body alerted}{fg=grayText, bg=blockBg}
 
@@ -72,25 +72,20 @@
   label={\color{uncGold}\textbullet}
 }
 
-% ── Separador dorado ─────────────────────────────────────────
-\newcommand{\ruledivider}{%
-  \vspace{1.5mm}\noindent\textcolor{uncGold}{\rule{\linewidth}{1.2pt}}\vspace{1.5mm}}
-
-% ── Caja de métrica grande (Ajustada para mayor espaciado) ──
+% ── Caja de métrica grande ──────────────────────────────────
 \newcommand{\bigmetric}[3]{%
   \begin{tcolorbox}[
     colback=uncBlue, colframe=uncBlue, coltext=pureWhite,
-    left=0.4cm, right=0.4cm, top=0.3cm, bottom=0.3cm, % Aumentamos el padding
+    left=0.4cm, right=0.4cm, top=0.3cm, bottom=0.3cm,
     arc=6pt, halign=center, valign=center,
-    boxsep=4pt % Aumentamos la separación del contenido respecto al borde
+    boxsep=4pt
   ]
-  {\fontsize{34}{36}\selectfont\bfseries\color{uncGold}#1}\\[4pt] % Aumentamos el espacio bajo el número
-  {\normalsize\color{uncLight}#2}\\[2pt] % Espacio bajo el subtítulo
+  {\fontsize{34}{36}\selectfont\bfseries\color{uncGold}#1}\\[4pt]
+  {\normalsize\color{uncLight}#2}\\[2pt]
   {\small\color{pureWhite}#3}
   \end{tcolorbox}}
 
 % ── Caja de mejora ───────────────────────────────────────────
-% ── Línea de Impacto (Reemplaza al anterior \improvement) ──
 \newcommand{\improvement}[2]{%
   \begin{tcolorbox}[
     colback=successGreen!5, colframe=successGreen!70!black,
@@ -117,9 +112,7 @@
 \centering
 \begin{tabular}{m{0.22\textwidth} m{0.54\textwidth} m{0.22\textwidth}}
 
-
   \centering \includegraphics[width=0.9\linewidth]{figuras/logos/unc-escudo-0.png} &
-
 
   \centering
   {\fontsize{50}{55}\selectfont\bfseries\color{pureWhite} Estrategias de Enrutamiento en Redes en Anillo}\\[0.3cm]
@@ -128,10 +121,10 @@
   {\Large\color{uncGold} Barraud, E.\,M.\quad Castillo, A.\,N.\quad Garcia, F.\,J.\quad Ríos, L.\,J.}\\[0.2cm]
   {\small\color{uncLight} Grupo 02 --- Redes y Sistemas Distribuidos 2026 --- FaMAF, UNC} &
 
-
   \centering \includegraphics[width=0.9\linewidth]{figuras/logos/Logo_FAMAF_blanco.png}
 \end{tabular}
 \end{tcolorbox}
+
 % ════════════════════════════════════════════════════════════
 %  TRES COLUMNAS
 % ════════════════════════════════════════════════════════════
@@ -140,8 +133,6 @@
 % ────────────────────────────────────────────────────────────
 %  COLUMNA 1
 % ────────────────────────────────────────────────────────────
-
-% ── Introducción ────────────────────────────────────────────
 \begin{column}{0.295\paperwidth}
 \hspace{0.4cm}
 \begin{minipage}[t]{0.275\paperwidth}
@@ -150,9 +141,9 @@
 \begin{block}{Introducción y Motivación}
 \vspace{0.2cm}
 \justifying
-{\fontsize{20}{24}\selectfont % Abrimos llave aquí
+{\fontsize{20}{24}\selectfont % Llave cerrada correctamente
 En arquitecturas distribuidas con múltiples interfaces de salida, las políticas de la capa de red definen directamente la eficiencia global del sistema. El esquema estático tradicional desvía el tráfico de manera unidireccional, lo que genera desbalances de carga severos, saturación crítica en los buffers intermedios e infraestructura física ociosa.
-} % Cerramos la llave aquí
+}
 
 \vspace{0.7cm}
 \begin{tcolorbox}[colback=uncLight, colframe=uncMid, arc=4pt,
@@ -215,6 +206,7 @@ Demostramos cuantitativamente que nuestro diseño elimina los cuellos de botella
   \item \textbf{Caso 1:} node[0], node[2] $\to$ node[5], iat=1s
   \item \textbf{Caso 2:} todos $\to$ node[5], iat $\in \{1\ldots7\}$ s
 \end{itemize}
+{\footnotesize\color{grayText} *iat: \textit{interArrivalTime} (tasa inversa de inyección).}
 \end{block}
 
 \vspace{0.4cm}
@@ -223,7 +215,6 @@ Demostramos cuantitativamente que nuestro diseño elimina los cuellos de botella
 \begin{block}{Algoritmo Propuesto: Hello/Echo}
 \vspace{0.2cm}
 
-% ── Diagrama de flujo ──
 \begin{center}
 \begin{tikzpicture}[
   fase/.style={rectangle, rounded corners=4pt, draw=uncMid, fill=uncLight,
@@ -235,7 +226,7 @@ Demostramos cuantitativamente que nuestro diseño elimina los cuellos de botella
   arr/.style={-{Latex[length=3mm]}, uncMid, line width=1.5pt},
   etiq/.style={font=\footnotesize\bfseries, inner sep=3pt}
 ]
-\node[fase]  (A) at (0,  0.0) {1.~Inicialización: Envío de \texttt{Hello}};
+  \node[fase]  (A) at (0,  0.0) {1.~Inicialización: Envío de \texttt{Hello}};
   \node[fase]  (B) at (0, -2.0) {2.~Propagación: Reenvío distribuido};
   \node[fase]  (C) at (0, -4.0) {3.~Respuesta: Retorno de \texttt{Echo}};
   \node[fase]  (D) at (0, -6.0) {4.~Convergencia: Actualización de tabla};
@@ -269,7 +260,6 @@ $-1$ indica ruta \textbf{no convergida}
 \end{tcolorbox}
 \vspace{0.2cm}
 
-% ── Tabla de decisión ──
 \begin{center}
 \small
 \begin{tabular}{@{}c@{\hspace{0.5cm}}c@{\hspace{0.5cm}}c@{\hspace{0.5cm}}l@{}}
@@ -277,7 +267,7 @@ $-1$ indica ruta \textbf{no convergida}
 \textbf{T0} & \textbf{T1} & \textbf{Interfaz} & \textbf{Acción} \\
 \midrule
 $-1$          & $\neq -1$ & \texttt{lnk[1]}  & Contingencia: solo antihorario     \\
-$\neq -1$     & $-1$      & \texttt{lnk[0]}  & Contingencia: solo horario          \\
+$\neq -1$     & $-1$      & \texttt{lnk[0]}  & Contingencia: solo horario         \\
 $> \text{T1}$ & $\neq -1$ & \texttt{lnk[1]}  & Ruta antihoraria (menos saltos)     \\
 $< \text{T1}$ & $\neq -1$ & \texttt{lnk[0]}  & Ruta horaria (menos saltos)         \\
 $= \text{T1}$ & $\neq -1$ & Alternar         & Balanceo de carga                   \\
@@ -287,17 +277,13 @@ $= \text{T1}$ & $\neq -1$ & Alternar         & Balanceo de carga                
 
 \vspace{0.25cm}
 
-% ── Caja resumen ──
 \begin{tcolorbox}[
   colback=successGreen!12, colframe=successGreen,
   arc=4pt, boxrule=1pt,
   left=0.3cm, right=0.3cm, top=0.2cm, bottom=0.2cm
 ]
 \small\color{grayText}
-\textbf{Atributos Clave:}
-Generalizable a $N$ nodos
-$\;\cdot\;$ Mensajes livianos
-$\;\cdot\;$ \textbf{Libre de bucles} (inercia angular estricta)
+\textbf{Atributos Clave:} Generalizable a $N$ nodos $\;\cdot\;$ Mensajes livianos $\;\cdot\;$ \textbf{Libre de bucles} (inercia angular estricta)
 \end{tcolorbox}
 
 \begin{tcolorbox}[colback=alertRed!8, colframe=alertRed,
@@ -312,6 +298,7 @@ $\;\cdot\;$ \textbf{Libre de bucles} (inercia angular estricta)
 
 \end{minipage}
 \end{column}
+
 % ────────────────────────────────────────────────────────────
 %  COLUMNA 2  — Caso 1
 % ────────────────────────────────────────────────────────────
@@ -369,20 +356,16 @@ El algoritmo estático fuerza todos los flujos por la interfaz horaria (\texttt{
 \end{center}
 \end{alertblock}
 
-\vspace{0.45cm}
+\vspace{0.4cm}
 
-\vspace{0.45cm}
-
-\begin{exampleblock}{Evaluación Caso 1 — Algoritmo Propuesto}
+\begin{exampleblock}{Evaluación del Algoritmo: Caso 1}
 \vspace{0.2cm}
 \small\justifying
-El algoritmo envía sondas \texttt{Hello} en ambas direcciones y registra
-\textbf{T0\,=\,5 saltos} (horario) y \textbf{T1\,=\,3 saltos} (antihorario)
-para node[2]$\to$node[5]. Como T0\,$>$\,T1, reenvía por \texttt{lnk[1]},
-bifurcando los flujos sobre tramos \emph{disjuntos} y eliminando el cuello de botella.
+Para el \textbf{Caso 1}, el algoritmo envía sondas \texttt{Hello} en ambas direcciones y registra \textbf{T0\,=\,5 saltos} (horario) y \textbf{T1\,=\,3 saltos} (antihorario) para node[2]$\to$node[5]. Como T0\,$>$\,T1, reenvía por \texttt{lnk[1]}, bifurcando los flujos sobre tramos \emph{disjuntos} y eliminando el cuello de botella.
 
 \vspace{0.3cm}
 \begin{center}
+\textbf{\small Cuadro I: Resultados exclusivos del Caso 1} \\[0.1cm]
 \begin{tabular}{@{}lccc@{}}
 \toprule
 \small\textbf{Métrica} &
@@ -406,69 +389,78 @@ bifurcando los flujos sobre tramos \emph{disjuntos} y eliminando el cuello de bo
 \bottomrule
 \end{tabular}
 \end{center}
+\end{exampleblock}
 
-\vspace{0.3cm}
+\vspace{0.4cm}
+
+\begin{block}{Comparativa Global de Desempeño (Casos 1 y 2)}
+\vspace{0.2cm}
 \begin{center}
-  \includegraphics[width=0.85\linewidth]{../figuras/comparacion_algoritmos_unc.png}
+  \includegraphics[width=0.88\linewidth]{../figuras/comparacion_algoritmos_unc.png}
 
-  {\footnotesize\color{grayText}\textit{Fig.\,4 --- Comparativa de desempeño: reducción drástica de demora y buffers al explotar bidireccionalidad.}}
+  {\footnotesize\color{grayText}\textit{Fig.\,4 --- Comparativa integral: reducción drástica de demora y buffers al explotar bidireccionalidad.}}
 \end{center}
 
 \vspace{0.15cm}
 \improvement{$\downarrow$122$\times$ demora media $\;\cdot\;$ $\downarrow$95$\times$ buffer máx.}{Sin bucles de enrutamiento}
-\end{exampleblock}
+\end{block}
 
 \end{minipage}
 \end{column}
+
 % ────────────────────────────────────────────────────────────
-%  COLUMNA 3 — Caso 2 · Escalabilidad · Conclusiones · Refs
+%  COLUMNA 3 — Caso 2 · Escalabilidad · Conclusiones
 % ────────────────────────────────────────────────────────────
 \begin{column}{0.295\paperwidth}
 \begin{minipage}[t]{0.265\paperwidth}
 
-\begin{block}{Caso 2 --- Umbral de Estabilidad}
+% ── Caso 2 --- Baseline (Diagnóstico) ──────────────────────────
+\begin{alertblock}{Caso 2 — Límite de Estabilidad (Baseline)}
 \vspace{0.2cm}
 \small\justifying
-Todos los nodos generan hacia node[5], concentrando el tráfico en un único destino. Se busca el mínimo $T^*$ para que todos los buffers sean acotados.
+Todos los nodos generan tráfico hacia \texttt{node[5]}. Se busca el umbral mínimo $T^*$ para garantizar la estabilidad de las colas.
 
-\vspace{0.2cm}
-\begin{tcolorbox}[colback=uncLight, colframe=uncMid, arc=4pt,
-  left=0.25cm, right=0.25cm, top=0.15cm, bottom=0.15cm, boxsep=2pt]
-\small
-\textbf{Baseline:} nodo con $k$ flujos es estable si $T \geq k$. Node[6] acumula 7 flujos:
-\[T^*_{\text{base}} = 7\text{ s}\]
-\textbf{Propuesto} (bidireccional): al bifurcar flujos en ambos sentidos, ningún nodo acumula más de $\lceil(N-1)/2\rceil$ flujos:
-\[T^*_{\text{prop}} = \left\lceil\tfrac{N-1}{2}\right\rceil = 4\text{ s}\]
-\end{tcolorbox}
+En el esquema estático unidireccional, un nodo que enruta $k$ flujos solo es estable si $T \geq k$. Al forzar el tráfico horario, \texttt{node[6]} acumula 7 flujos, provocando que el sistema colapse sistemáticamente para tasas de inyección menores a $7\text{ s}$.
 
 \vspace{0.3cm}
 \includegraphics[width=\linewidth]{../figuras/caso2_delay_vs_iat.pdf}
-{\footnotesize\color{grayText}\textit{Fig.\,4 --- Demora media vs.\ $T$. Caída pronunciada entre $T=6$ y $T^*=7$ s marca estabilización (baseline).}}
+{\footnotesize\color{grayText}\textit{Fig.\,5 — Demora media vs.\ $T$. La estabilización del baseline recién ocurre en $T^*_{\text{base}}=7\text{ s}$.}}
 
 \vspace{0.3cm}
 \includegraphics[width=\linewidth]{../figuras/caso2_buffer_max_por_nodo.pdf}
-{\footnotesize\color{grayText}\textit{Fig.\,5 --- Buffer máx.\ por nodo vs.\ $T$. Cada nodo se estabiliza cuando $T\geq k$ (sus flujos acumulados).}}
+{\footnotesize\color{grayText}\textit{Fig.\,6 — Buffer máx.\ por nodo vs.\ $T$. Crecimiento sin cota (saturación) antes de los $7\text{ s}$.}}
+\end{alertblock}
+
+\vspace{0.4cm}
+
+% ── Caso 2 --- Algoritmo Propuesto (Solución) ──────────────────
+\begin{exampleblock}{Evaluación del algoritmo: Caso 2}
+\vspace{0.2cm}
+\small\justifying
+Al implementar el enrutamiento dinámico bidireccional, los flujos se bifurcan. Ningún nodo acumula más de $\lceil(N-1)/2\rceil$ flujos concurrentes, reduciendo el umbral crítico a $T^*_{\text{prop}} = 4\text{ s}$.
 
 \vspace{0.3cm}
 \begin{center}
-\small
-\begin{tabular}{@{}cccc@{}}
+\textbf{\small Cuadro II: Comparativa de Estabilidad (\textit{iat} vs. Demora)} \\
+\vspace{0.1cm}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-\small\textbf{iat} & \small\textbf{Base demora} & \small\textbf{Estable} & \small\textbf{Prop.} \\
+\textbf{iat} & \textbf{Demora} & \textbf{Demora} & \textbf{Estable} & \textbf{Estable} \\
+\textbf{(s)} & \textbf{Base (s)} & \textbf{Prop. (s)} & \textbf{Base} & \textbf{Prop.} \\
 \midrule
-\small 1 s & \small 64.5 s & \small No & \small No \\
-\small 4 s & \small 50.1 s & \small No & \small\textcolor{successGreen}{\bfseries Sí} \\
-\small 6 s & \small 13.7 s & \small No & \small\textcolor{successGreen}{\bfseries Sí} \\
-\small\textbf{7 s} & \small\textbf{7.4 s} & \small\textcolor{alertRed}{\bfseries Sí} & \small\textcolor{successGreen}{\bfseries Sí} \\
+1 & 64.5 & --- & No & No \\
+\textbf{4} & 50.1 & \textcolor{successGreen}{\bfseries 6.68} & No & \textcolor{successGreen}{\bfseries Sí} \\
+6 & 13.7 & \textcolor{successGreen}{\bfseries 2.97} & No & \textcolor{successGreen}{\bfseries Sí} \\
+7 & \textbf{7.4}  & \textcolor{successGreen}{\bfseries 2.78} & \textcolor{alertRed}{\bfseries Sí} & \textcolor{successGreen}{\bfseries Sí} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \vspace{0.15cm}
-\improvement{$\downarrow$54$\times$ demora en $T=4$ s \quad Capacidad $\times$2}{}
-\end{block}
-
-\vspace{0.4cm}
+\improvement{$\downarrow$7.5$\times$ demora en $T=4$ s \quad Capacidad $\times$2}{}
+\end{exampleblock}
 
 \begin{block}{Escalabilidad a $N$ Nodos}
 \vspace{0.2cm}
